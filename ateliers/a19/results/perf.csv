@@ -1,0 +1,4 @@
+snr_db,rmse_range_m,rmse_speed_mps,comm_throughput_loss
+0,61.617,32.114,0.125
+10,56.656,30.857,0.125
+20,7.643,3.628,0.125
