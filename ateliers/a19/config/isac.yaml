@@ -1,0 +1,15 @@
+# Radar OFDM monostatique gNB-RSU (atelier 19, ISAC). Réalisme : SIMULÉ.
+# Forme d'onde OFDM 5G NR mmWave (numérologie μ=3), traitement radar par carte distance-Doppler.
+carrier_hz: 28.0e+9           # porteuse mmWave 28 GHz (bonne résolution radar pour V2X)
+bandwidth_hz: 100.0e+6        # bande -> résolution distance c/(2B) ≈ 1,5 m
+n_subcarriers: 1024          # sous-porteuses (dimension distance)
+n_symbols: 256               # symboles OFDM (dimension Doppler/vitesse)
+subcarrier_spacing_hz: 120.0e+3   # μ=3 (NR mmWave)
+tx_power_dbm: 30.0
+snr_db: [0, 10, 20]          # 3 niveaux de SNR (cartes distance-Doppler demandées)
+n_frames_per_class: 300      # trames par classe et par SNR (jeu D isac_obs)
+max_range_m: 150.0
+seed: 19
+targets:                     # classes (trajectoires SIMULÉES en l'absence de SUMO) : RCS et vitesse
+  vehicle:    {rcs_dbsm_mean: 10.0, rcs_dbsm_std: 3.0, speed_mps: [5, 30],  micro_doppler_hz: 20}
+  pedestrian: {rcs_dbsm_mean: -8.0, rcs_dbsm_std: 3.0, speed_mps: [0.5, 2], micro_doppler_hz: 120}

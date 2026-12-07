@@ -1,0 +1,24 @@
+source: Sionna RT (SINR) + Sionna PHY (BLER/SE) 2.2.1
+realism: SIMULE
+slices:
+  embb:
+    L0_ms: 7.001
+    bler_floor: 1.0e-06
+    cap_headroom: 1.0
+    operating_sinr_db: 19.33
+    radio_capacity_mbps: 60.0
+    spectral_eff_bps_hz: 3.0
+  v2x:
+    L0_ms: 1.501
+    bler_floor: 1.0e-06
+    cap_headroom: 0.5
+    operating_sinr_db: 5.24
+    radio_capacity_mbps: 10.0
+    spectral_eff_bps_hz: 1.0
+  miot:
+    L0_ms: 14.001
+    bler_floor: 1.0e-06
+    cap_headroom: 0.66
+    operating_sinr_db: 13.53
+    radio_capacity_mbps: 3.3
+    spectral_eff_bps_hz: 0.66
