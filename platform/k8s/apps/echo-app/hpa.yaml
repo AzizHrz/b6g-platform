@@ -1,4 +1,4 @@
-# Auto-scaling horizontal (T08.4) : 1 à 10 répliques, cible 50 % de la requête CPU (200m)
+# Auto-scaling horizontal : 1 à 10 répliques, cible 50 % de la requête CPU (200m)
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:

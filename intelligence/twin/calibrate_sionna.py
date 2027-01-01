@@ -1,10 +1,10 @@
-"""Calibration radio du jumeau par Sionna (atelier 20) — produit `calibration.yaml`. SIMULÉ.
+"""Calibration radio du jumeau par Sionna (expérience digital-twin) — produit `calibration.yaml`. SIMULÉ.
 
 À lancer dans le venv Sionna :
     ~/b6g-sim/sionna-venv/bin/python intelligence/twin/calibrate_sionna.py
 
 Pour chaque slice, dérive de la physique Sionna les constantes du modèle de file du jumeau :
-  - SINR d'exploitation : percentile de la carte radio Sionna RT (`rem.csv`, atelier 15) ;
+  - SINR d'exploitation : percentile de la carte radio Sionna RT (`rem.csv`, expérience handover) ;
   - bler_floor : BLER d'un lien LDPC 5G + QAM (Sionna PHY, canal AWGN) au SINR d'exploitation, après 1 HARQ ;
   - cap_headroom : efficacité spectrale (bits/s/Hz) × bande de la slice / débit politique (la radio dépasse la politique) ;
   - L0_ms : latence radio de base (numérologie : HARQ × durée de slot + traitement + propagation Sionna RT).
@@ -18,7 +18,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-REM = ROOT / "ateliers" / "a15" / "results" / "rem.csv"
+REM = ROOT / "experiments" / "handover" / "results" / "rem.csv"
 OUT = ROOT / "intelligence" / "twin" / "calibration.yaml"
 
 # Paramètres radio par slice : 5QI -> numérologie, modulation/codage, bande allouée, percentile SINR.

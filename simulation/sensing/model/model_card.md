@@ -1,6 +1,6 @@
 # Modele isac-class 1.0.0
 
-- **Usage** : classer une detection de la carte distance-Doppler en `vehicle` ou `pedestrian` (atelier 19, M15).
+- **Usage** : classer une detection de la carte distance-Doppler en `vehicle` ou `pedestrian`.
 - **Entrees** : peak_snr_db, abs_speed_est, doppler_spread_mps, range_spread_m, n_cells_above, peak_to_mean_db.
 - **Donnees** : **SIMULEES** (echos OFDM a points brillants, intelligence/isac/isac_sim.py) ; separation par realisation 70 / 30.
 - **Resultats (test)** :

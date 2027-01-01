@@ -1,11 +1,11 @@
-"""Synchronisation du jumeau sur le réel (atelier 20, T20.2) — recalage périodique. SIMULÉ/RÉEL.
+"""Synchronisation du jumeau sur le réel (expérience digital-twin) — recalage périodique. SIMULÉ/RÉEL.
 
 Échantillonne l'état réel (Prometheus si disponible, sinon les snapshots d'exemple en repli SIMULÉ),
 mesure l'écart jumeau / réel sur la latence p95 par slice en régime stable, et écrit
 `intelligence/services/twin/sync_state.json` (lu par l'endpoint I-06 /state : `calibration_error_pct`).
 
     python intelligence/twin/sync.py            # un cycle (repli snapshots si pas de Prometheus)
-    python intelligence/twin/sync.py --loop 30  # recalage toutes les 30 s (T20.2)
+    python intelligence/twin/sync.py --loop 30  # recalage toutes les 30 s
 """
 from __future__ import annotations
 

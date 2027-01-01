@@ -1,4 +1,4 @@
-# Environnement Python SÉPARÉ pour la simulation Sionna (ateliers 15, 19, 20).
+# Environnement Python SÉPARÉ pour la simulation Sionna (expériences handover, sensing et digital-twin).
 # Python >= 3.11. Installé hors du dépôt dans ~/b6g-sim/sionna-venv (voir install_sionna.sh).
 sionna==2.2.1
 pyarrow

@@ -1,8 +1,8 @@
-"""make check / make env-check : vérifie l'environnement (T01.6).
+"""make check / make env-check : vérifie l'environnement.
 
-INT0 n'exige que Python et les modules du dépôt (code de sortie 1 en cas d'échec). Les autres lignes sont
-indicatives : elles disent ce qui manque pour les jalons suivants, sans rien installer.
-Seuils matériels : plan maître § 4.2 et docs/setup/ENVIRONMENT.md (étape 0).
+La partie obligatoire n'exige que Python et les modules du dépôt (code de sortie 1 en cas d'échec). Les autres lignes sont
+indicatives : elles disent ce qui manque pour la plateforme complète, sans rien installer.
+Seuils matériels : docs/setup/ENVIRONMENT.md (étape 0).
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def http_ok(url: str) -> bool:
         return False
 
 
-print("== INT0 (obligatoire) ==")
+print("== Base (obligatoire) ==")
 if sys.version_info >= (3, 11):
     line(OK, "Python", pf.python_version())
 else:
@@ -65,16 +65,16 @@ except Exception as e:  # noqa: BLE001
     line(KO, "config/scenario.yaml", str(e))
     fail += 1
 
-print("\n== Matériel (plan maître § 4.2 : 16 Go de RAM minimum, 32 conseillés ; 60 Go de disque libre minimum) ==")
+print("\n== Matériel (16 Go de RAM minimum, 32 conseillés ; 60 Go de disque libre minimum) ==")
 mem_gb = int(next(x for x in open("/proc/meminfo") if x.startswith("MemTotal")).split()[1]) / 1024 / 1024
 line(OK if mem_gb >= 15 else INFO, "RAM", f"{mem_gb:.1f} Gio")
 line(OK if (os.cpu_count() or 0) >= 8 else INFO, "CPU", f"{os.cpu_count()} cœurs logiques")
 free_gb = shutil.disk_usage(".").free / 1e9
 line(OK if free_gb >= 60 else INFO, "disque libre", f"{free_gb:.0f} Go" + ("" if free_gb >= 60 else " (< 60 Go)"))
 kvm = os.path.exists("/dev/kvm")
-line(OK if kvm else INFO, "/dev/kvm", "présent" if kvm else "absent (VM de l'atelier 7)")
+line(OK if kvm else INFO, "/dev/kvm", "présent" if kvm else "absent (VM de l'expérience upf-virtualization)")
 
-print("\n== Plateforme (INT1 et suivants ; indicatif, rien n'est installé) ==")
+print("\n== Plateforme (indicatif, rien n'est installé) ==")
 for tool in ("git", "docker", "tc", "iperf3", "tcpdump", "tshark", "qemu-system-x86_64", "virsh", "virt-install",
              "k3d", "kubectl", "helm"):
     found = which(tool)

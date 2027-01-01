@@ -1,4 +1,4 @@
-"""Politique de sobriété énergétique (M09, T25.3) : met en veille les fonctions sous-utilisées par l'API Actionneur.
+"""Politique de sobriété énergétique : met en veille les fonctions sous-utilisées par l'API Actionneur.
 
     .venv/bin/python platform/energy/green_policy.py [--once]      (make up-green / stop-green)
 

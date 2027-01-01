@@ -1,4 +1,4 @@
-"""Service Jumeau numérique (I-06), W2.3 / atelier 20 — remplace `mocks.intelligence.mock_twin`.
+"""Service Jumeau numérique (I-06), expérience digital-twin — remplace `mocks.intelligence.mock_twin`.
 
 Même contrat I-06 (`contracts/openapi/twin.yaml`), même port 8091. Le cœur de prédiction est le modèle de
 file calibré par Sionna (`intelligence/twin/model.py` + `calibration.yaml`). Réalisme : SIMULÉ.
@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse
 
 from intelligence.twin.model import load_calibration, whatif
 
-# État de synchronisation produit par intelligence/twin/sync.py (recalage sur Prometheus, T20.2).
+# État de synchronisation produit par intelligence/twin/sync.py (recalage sur Prometheus).
 _SYNC_STATE = Path(__file__).resolve().parent / "sync_state.json"
 
 

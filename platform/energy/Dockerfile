@@ -1,4 +1,4 @@
-# Exporteur énergie (M09) conteneurisé, sur le réseau b6g-obs (collecte par Prometheus sans passer par le pare-feu).
+# Exporteur énergie conteneurisé, sur le réseau b6g-obs (collecte par Prometheus sans passer par le pare-feu).
 FROM python:3.12-alpine
 WORKDIR /app
 RUN pip install --no-cache-dir "httpx>=0.27" "pyyaml>=6" "fastapi>=0.110" "uvicorn>=0.29"

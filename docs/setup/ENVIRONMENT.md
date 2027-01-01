@@ -1,23 +1,23 @@
 # Préparation de l'environnement B6G
 
-Ce guide installe l'environnement de travail **par étapes, au rythme des jalons**. On n'installe un outil qu'au moment où un atelier en a besoin, et on vérifie chaque étape avant de passer à la suivante.
+Ce guide installe l'environnement de travail **par étapes**. On n'installe un outil qu'au moment où une expérience en a besoin, et on vérifie chaque étape avant de passer à la suivante.
 
 - **Système de référence** : Debian 13 (trixie), en natif. Ubuntu 22.04 / 24.04 convient aussi, avec les mêmes commandes, sauf le dépôt APT de Docker (`ubuntu` au lieu de `debian`).
 - **Dossier du projet** : un seul dossier, par exemple `~/Projects/B6G`.
 - **Hors du dépôt** : les données et outils lourds restent dans `~/b6g-data`, `~/b6g-ext` et `~/b6g-sim`.
 - **Traçabilité** : chaque étape réalisée est consignée dans [SETUP_LOG.md](SETUP_LOG.md). Chaque version installée est notée dans [../versions.lock](../versions.lock).
 
-| Étape | Jalon | Ateliers | Contenu | Obligatoire |
+| Étape | Validation | Expériences | Contenu | Obligatoire |
 | --- | --- | --- | --- | --- |
 | 0 | Avant tout | — | Vérification du matériel | Oui |
-| 1 | INT0 | 1 | Git, SSH, Python, dépôt | Oui |
-| 2 | INT1 | 1, 3, 4, 6, 9 | Docker Engine, module SCTP, outils réseau | Oui |
-| 3 | INT1 | 3 | Wireshark | Recommandé |
-| 4 | INT3 | 8, 10, 12 | k3d, kubectl, Helm | Oui |
-| 5 | Atelier 7 | 7 | KVM, libvirt | Oui |
-| 6 | INT4 | 21 | Hyperledger Fabric | Oui (repli : registre simulé) |
-| 7 | Atelier 23 | 23 | Ollama et modèle `llama3.2:3b` | Oui |
-| 8 | Équipe 2 | 15–20, 22 | Bibliothèques de simulation et d'IA | Selon le module |
+| 1 | Contrats | `environment-setup` | Git, SSH, Python, dépôt | Oui |
+| 2 | Plateforme | `environment-setup`, `connectivity-baseline`, `multi-ue-load`, `dynamic-slicing`, `container-vs-vm` | Docker Engine, module SCTP, outils réseau | Oui |
+| 3 | Plateforme | `connectivity-baseline` | Wireshark | Recommandé |
+| 4 | Cluster | `kubernetes-core`, `edge-fog-cloud` | k3d, kubectl, Helm | Oui |
+| 5 | — | `upf-virtualization` | KVM, libvirt | Oui |
+| 6 | Registre | `event-ledger` | Hyperledger Fabric | Oui (repli : registre simulé) |
+| 7 | — | Modèle de langage local | Ollama et modèle `llama3.2:3b` | Oui |
+| 8 | — | `handover`, `sensing`, `digital-twin`, `simulation/` | Bibliothèques de simulation et d'IA | Selon le module |
 
 ## Étape 0 — Vérifier le matériel
 
@@ -35,12 +35,12 @@ nvidia-smi 2>/dev/null || echo "pas de GPU NVIDIA détecté"
 | RAM | 16 Go | 32 Go | Avec 16 Go, démarrer les profils un par un (cœur + observabilité + un autre bloc) |
 | Disque libre | 60 Go | 100 Go | Images Docker, image de VM, jeux de données |
 | CPU | 4 cœurs | 8 cœurs | k3d et Fabric sont gourmands au démarrage |
-| Virtualisation | VT-x / AMD-V activé | — | Nécessaire pour l'atelier 7 |
-| GPU | Aucun | NVIDIA | Accélère seulement l'atelier 23 |
+| Virtualisation | VT-x / AMD-V activé | — | Nécessaire pour l'expérience `upf-virtualization` |
+| GPU | Aucun | NVIDIA | Accélère seulement le modèle de langage local |
 
 **Vérification** : valeurs reportées dans `SETUP_LOG.md` (entrée « Inventaire matériel »).
 
-## Étape 1 — Git, SSH, Python et dépôt (INT0)
+## Étape 1 — Git, SSH, Python et dépôt
 
 ```bash
 sudo apt update
@@ -70,7 +70,7 @@ make test-contracts            # CT-01 à CT-08 contre les mocks : doit être ve
 
 **Vérification** : `make test` vert ; `python3 --version` ≥ 3.11.
 
-## Étape 2 — Docker Engine, SCTP et outils réseau (INT1)
+## Étape 2 — Docker Engine, SCTP et outils réseau
 
 Docker Engine depuis le dépôt officiel de Docker. Le paquet `docker.io` de Debian fonctionne aussi, mais il est souvent plus ancien.
 
@@ -112,16 +112,16 @@ tc -V && iperf3 --version
 
 > **Distrobox** : s'il utilise Podman, Docker et Podman cohabitent sans problème. S'il utilise Docker, les conteneurs Distrobox apparaissent dans `docker ps`. Ne pas les supprimer par erreur avec `docker system prune`.
 
-## Étape 3 — Wireshark (INT1, recommandé)
+## Étape 3 — Wireshark (recommandé)
 
 ```bash
 sudo apt install -y wireshark       # répondre « Oui » pour autoriser la capture sans root
 sudo usermod -aG wireshark "$USER"
 ```
 
-Utilisé pour analyser les captures NGAP, NAS, PFCP et GTP-U de l'atelier 3.
+Utilisé pour analyser les captures NGAP, NAS, PFCP et GTP-U de l'expérience `connectivity-baseline`.
 
-## Étape 4 — Kubernetes léger : k3d, kubectl, Helm (INT3)
+## Étape 4 — Kubernetes léger : k3d, kubectl, Helm
 
 k3d fait tourner un cluster k3s dans des conteneurs Docker : pas de VM par nœud. Installer des versions **fixées** et les noter dans `versions.lock`. Les scripts d'installation officiels acceptent une version précise.
 
@@ -140,7 +140,7 @@ k3d version && kubectl version --client && helm version
 k3d cluster create b6g-test --agents 1 && kubectl get nodes && k3d cluster delete b6g-test
 ```
 
-## Étape 5 — Virtualisation KVM (atelier 7)
+## Étape 5 — Virtualisation KVM (expérience `upf-virtualization`)
 
 GNS3 a peut-être déjà installé QEMU. Vérifier avant d'installer : `qemu-system-x86_64 --version`.
 
@@ -153,7 +153,7 @@ sudo usermod -aG libvirt,kvm "$USER"
 
 **Vérification** : `virsh list --all` fonctionne sans `sudo` ; `ls -l /dev/kvm` appartient au groupe `kvm`.
 
-## Étape 6 — Hyperledger Fabric (INT4, atelier 21)
+## Étape 6 — Hyperledger Fabric (expérience `event-ledger`)
 
 À installer **hors du dépôt**, dans `~/b6g-ext/fabric`. Nécessite Docker (étape 2).
 
@@ -168,7 +168,7 @@ chmod +x install-fabric.sh
 
 **Repli** : si Fabric ne démarre pas en une journée, garder le registre simulé (`mocks/platform/mock_ledger.py`, journal chaîné SHA-256), étiqueté MAQUETTE.
 
-## Étape 7 — Ollama et modèle de langage (atelier 23)
+## Étape 7 — Ollama et modèle de langage
 
 Ollama est déjà installé sous Debian. Il suffit de télécharger le modèle :
 
@@ -178,9 +178,9 @@ ollama pull llama3.2:3b
 ollama run llama3.2:3b "Réponds OK"
 ```
 
-Sans GPU, le modèle tourne sur le CPU. C'est plus lent, mais suffisant pour les essais de l'atelier.
+Sans GPU, le modèle tourne sur le CPU. C'est plus lent, mais suffisant pour les essais.
 
-## Étape 8 — Simulation et IA (équipe 2)
+## Étape 8 — Simulation et IA
 
 Les bibliothèques Python s'ajoutent au `.venv` du dépôt, au fur et à mesure des modules (voir `requirements-dev.txt` et les `pyproject.toml` des modules). Exemples :
 
@@ -189,11 +189,11 @@ Les bibliothèques Python s'ajoutent au `.venv` du dépôt, au fur et à mesure 
 | Données et IA | `pandas`, `pyarrow`, `scikit-learn` | — |
 | Jumeau numérique | `simpy` | — |
 | Optimisation et quantique | `pulp`, `qiskit`, `qiskit-aer`, `qiskit-optimization` | Environnement virtuel séparé si conflit de versions |
-| Mobilité | `eclipse-sumo` (SUMO via pip) | ns-3 et SUMO 1.18 en Distrobox Ubuntu 22.04 seulement si le plan l'exige |
+| Mobilité | `eclipse-sumo` (SUMO via pip) | ns-3 et SUMO 1.18 en Distrobox Ubuntu 22.04 seulement si nécessaire |
 
 ## Démarrage et arrêt des services
 
-La mémoire est limitée. Chaque bloc se démarre et s'arrête séparément. Les cibles `make up-*` sont ajoutées au fil des jalons dans `mk/*.mk` : `up-core`, `up-obs`, `up-k8s`, `up-ledger`, `up-vm`.
+La mémoire est limitée. Chaque bloc se démarre et s'arrête séparément. Les cibles `make up-*` sont définies dans `mk/*.mk` : `up-core`, `up-obs`, `up-k8s`, `up-ledger`, `up-vm`.
 
 ```bash
 docker stats --no-stream          # consommation des conteneurs

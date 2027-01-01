@@ -1,7 +1,7 @@
 """Backends d'application des actions.
 
-- MemoryBackend (INT0) : met à jour l'état en mémoire, n'exécute aucune commande système.
-- TcBackend (Actionneur v1 à INT1, v2 à INT3) : actions appliquées sur la plateforme réelle.
+- MemoryBackend : met à jour l'état en mémoire, n'exécute aucune commande système.
+- TcBackend (Actionneur v1 puis v2) : actions appliquées sur la plateforme réelle.
     * slice.bandwidth : classe HTB 1:10 (rate / ceil) en sortie de ogstun, policer en entrée plafonné à ceil ;
     * slice.state, link.netem, deployment.*, ue.* (v2) : voir la docstring de la classe.
 """

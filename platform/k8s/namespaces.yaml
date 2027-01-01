@@ -1,4 +1,4 @@
-# Espaces de noms des applications (plan maître § 6.12) : un par niveau, plus b6g-core
+# Espaces de noms des applications : un par niveau, plus b6g-core
 apiVersion: v1
 kind: Namespace
 metadata: {name: b6g-edge, labels: {b6g/tier: edge}}

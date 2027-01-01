@@ -1,4 +1,4 @@
-# Politique de sobriété énergétique (M09, T25.3). Seuils de mise en veille et de réveil, par l'API Actionneur.
+# Politique de sobriété énergétique. Seuils de mise en veille et de réveil, par l'API Actionneur.
 period_s: 10
 cooldown_s: 20                 # garde entre deux actions sur une même cible
 targets:

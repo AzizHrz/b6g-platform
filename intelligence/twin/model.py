@@ -1,4 +1,4 @@
-"""Cœur de prédiction du jumeau numérique B6G (M17, atelier 20) — réalisme : SIMULÉ.
+"""Cœur de prédiction du jumeau numérique B6G (expérience digital-twin) — réalisme : SIMULÉ.
 
 Modèle de file d'attente par slice, **calibré par la radio-physique de Sionna** (latence de base,
 plafond de capacité, plancher de BLER : `calibration.yaml`, produit par `calibrate_sionna.py`).
@@ -6,13 +6,13 @@ plafond de capacité, plancher de BLER : `calibration.yaml`, produit par `calibr
 Principe : le plan de données de chaque slice est limité par un seau HTB (débit `rate` imposé par
 l'Actionneur). La latence p95 n'est pas proportionnelle à `1/débit` (hypothèse naïve du mock) mais suit le
 remplissage de la file quand la charge s'approche de la capacité — c'est l'effet « bufferbloat » observé
-réellement aux ateliers 3, 4 et 6. On modélise donc :
+réellement dans les expériences connectivity-baseline, multi-ue-load et dynamic-slicing. On modélise donc :
 
     ρ   = charge / capacité                      (taux d'occupation)
     p95 = L0 + K · ρ / (1 − ρ)                    (file M/M/1 ; L0 = latence radio de base, de Sionna)
     perte = bler_floor + débordement(ρ)           (plancher BLER de Sionna + pertes de file)
 
-K est **recalé sur l'instantané courant** (le jumeau est synchronisé sur le réel, atelier 20 T20.2) :
+K est **recalé sur l'instantané courant** (le jumeau est synchronisé sur le réel, expérience digital-twin) :
 on ancre le modèle sur le point (charge, capacité, p95) observé, puis on prédit l'effet d'une action.
 Conséquence : augmenter la capacité fait chuter ρ donc la latence (monotone), et le modèle reproduit la
 divergence près de la saturation que le modèle linéaire ne voyait pas.

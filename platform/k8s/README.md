@@ -1,4 +1,4 @@
-# M06 — Cluster Kubernetes k3d (atelier 8)
+# Cluster Kubernetes k3d (expérience `kubernetes-core`)
 
 Réalisme : **ÉMULÉ** (k3s réel ; nœuds = conteneurs Docker sur M1).
 
@@ -21,4 +21,4 @@ make k8s-status ; make k8s-core-status
 make k8s-core-down ; make down-k8s             # arrêt (faire make k8s-obs-off avant down-k8s)
 ```
 
-Résultats et dépannage : `ateliers/a08/README.md`, `docs/setup/SETUP_LOG.md`.
+Résultats et dépannage : `experiments/kubernetes-core/README.md`, `docs/setup/SETUP_LOG.md`.

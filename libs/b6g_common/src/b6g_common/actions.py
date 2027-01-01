@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from . import scenario as scn
 from .schemas import errors
 
-# Version de l'API Actionneur qui introduit chaque type (§ 6.6).
+# Version de l'API Actionneur qui introduit chaque type.
 TYPE_VERSION = {"slice.bandwidth": 1, "noop": 1, "slice.state": 2, "link.netem": 2, "deployment.replicas": 2,
                 "deployment.placement": 2, "ue.isolate": 2, "ue.release": 2}
 

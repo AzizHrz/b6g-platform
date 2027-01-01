@@ -221,7 +221,7 @@
     "to": "now"
   },
   "timezone": "utc",
-  "title": "B6G — Kubernetes k3d (atelier 8)",
+  "title": "B6G — Kubernetes k3d",
   "uid": "b6g-k8s",
   "version": 1
 }

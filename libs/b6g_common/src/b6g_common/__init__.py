@@ -1,4 +1,4 @@
-"""Bibliothèque partagée B6G (M00), contrats 1.0.0.
+"""Bibliothèque partagée B6G, contrats 1.0.0.
 
 API publique :
     scenario.load()             -> dict (I-01 validé)

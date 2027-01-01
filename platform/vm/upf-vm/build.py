@@ -1,4 +1,4 @@
-"""UPF de la slice miot dans une VM QEMU/KVM (M05, T07.2) : préparation et création par libvirt.
+"""UPF de la slice miot dans une VM QEMU/KVM : préparation et création par libvirt.
 
     .venv/bin/python platform/vm/upf-vm/build.py --vcpus 1 [--memory 1024]     (make up-vm)
 

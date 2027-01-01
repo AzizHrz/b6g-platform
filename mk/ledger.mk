@@ -1,4 +1,4 @@
-# Registre Hyperledger Fabric (M08, atelier 21). Fabric 2.5.16 hors dépôt : ~/b6g-ext/fabric/fabric-samples.
+# Registre Hyperledger Fabric (expérience event-ledger). Fabric 2.5.16 hors dépôt : ~/b6g-ext/fabric/fabric-samples.
 FABRIC := $(HOME)/b6g-ext/fabric/fabric-samples
 FABRIC_NET := $(FABRIC)/test-network
 FABRIC_PATH := $(HOME)/b6g-ext/fabric/gowrap:$(FABRIC)/bin:$(PATH)

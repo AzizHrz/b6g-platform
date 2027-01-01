@@ -1,4 +1,4 @@
-// Passerelle REST du registre (M08, T21.3) : API I-07 (contracts/openapi/ledger.yaml) au-dessus d'Hyperledger Fabric.
+// Passerelle REST du registre : API I-07 (contracts/openapi/ledger.yaml) au-dessus d'Hyperledger Fabric.
 //
 //   POST /v1/events            inscrit un événement b6g.event.v1 (texte d'origine transmis tel quel au chaincode)
 //   GET  /v1/events            liste (type, since, limit)

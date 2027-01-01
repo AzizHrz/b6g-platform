@@ -1,4 +1,4 @@
-"""Laboratoire d'attaque isolé b6g-lab (M11, T27.2) : copie autonome du cœur et du RAN sur un réseau sans route externe.
+"""Laboratoire d'attaque isolé b6g-lab : copie autonome du cœur et du RAN sur un réseau sans route externe.
 
     .venv/bin/python platform/attack-lab/render_lab.py        (appelé par make up-lab)
 

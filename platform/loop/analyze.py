@@ -1,4 +1,4 @@
-"""Boucle autonome MAPE-K — Analyze (M10, T26.2) : détection des violations de SLA.
+"""Boucle autonome MAPE-K — Analyze : détection des violations de SLA.
 
 Compare l'instantané (I-03) aux SLA du scénario (latence p95, débit minimal, taux de perte). Ne décide rien.
 """

@@ -1,4 +1,4 @@
-"""slice-autoscaler (M10 v0, T06.4) : règle à seuils, boucle de 5 s, actions par l'API Actionneur uniquement.
+"""slice-autoscaler : règle à seuils, boucle de 5 s, actions par l'API Actionneur uniquement.
 
 Toutes les `period` secondes :
   1. lit l'état réseau par b6g_common.snapshot.build() (I-03) et les plafonds courants par GET /v1/state (I-04) ;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Crée l'environnement Sionna séparé (hors dépôt) pour les ateliers 15, 19, 20. Réalisme : SIMULÉ.
+# Crée l'environnement Sionna séparé (hors dépôt) pour les expériences handover, sensing et digital-twin. Réalisme : SIMULÉ.
 # Sionna 2.2.1 (backend PyTorch). Le tracé de rayons RT tourne en CPU (variante Mitsuba llvm_ad_mono_polarized)
 # si le GPU n'expose pas OptiX.
 set -euo pipefail
