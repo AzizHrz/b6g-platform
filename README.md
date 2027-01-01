@@ -1,61 +1,108 @@
-# B6G — Déploiement et expérimentation des réseaux B6G
+# B6G: a 5G slice operations platform
 
-Dépôt unique du projet : plateforme réelle (cœur 5G Open5GS + UERANSIM, observabilité, Actionneur, Kubernetes, registre, énergie, boucle autonome) et modules de simulation et d'intelligence, reliés par des **contrats versionnés**.
+[Version française](README.fr.md)
 
-État : **jalon INT0** (contrats 1.0.0, scénario, bibliothèque commune, mocks, tests de contrat). Détail : [docs/INT0.md](docs/INT0.md).
+B6G runs a real 5G standalone core with three network slices, measures each slice, and adjusts its bandwidth automatically when a service objective is broken. The reference scenario is a connected road corridor where vehicle messages (V2X) must stay under 20 ms, even under overload.
 
-## Démarrer (Debian 13 / Ubuntu 22.04+)
+The Open5GS core also runs on Kubernetes: a four-node k3d cluster, deployed with Helm, currently with one slice. See [5G core on Kubernetes](#5g-core-on-kubernetes).
 
-Prérequis système, rien d'autre pour INT0 :
+![Static versus dynamic slicing on the V2X slice](ateliers/a06/figures/statique_vs_dynamique_v2x.png)
+
+## Results
+
+Overload of the V2X slice: 60 Mbit/s offered against a 40 Mbit/s cap, for 90 seconds.
+
+| Indicator | Static slicing | Automatic control |
+| --- | --- | --- |
+| Median p95 latency, V2X | 137 ms | 0.38 ms |
+| Samples within the 20 ms objective | 5.9 % | 70.6 % |
+| Average V2X throughput | 39.0 Mbit/s | 54.8 Mbit/s |
+| Probe loss | 38.2 % | 12.1 % |
+
+The radio link is emulated by UERANSIM and adds no radio delay, so these latencies compare the two modes; they do not predict a live network. Method and raw data: [dynamic slicing](ateliers/a06/README.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UE[30 emulated UEs] --> GNB[gNB, UERANSIM]
+  GNB -->|N2| CP[Open5GS control plane]
+  GNB -->|N3, GTP-U| UPF[One UPF per slice: eMBB, V2X, mIoT]
+  CP -->|N4, PFCP| UPF
+  UPF -->|N6| DN[Data network]
+  UPF --> PROM[Prometheus and Grafana]
+  CP --> PROM
+  PROM --> AUTO[Slice autoscaler]
+  AUTO -->|REST| ACT[Actuator API]
+  ACT -->|bandwidth| UPF
+```
+
+## 5G core on Kubernetes
+
+- One k3s server and three agents, labelled edge, fog and cloud.
+- Open5GS and the UERANSIM gNB installed from pinned Helm charts, with values generated from the same scenario file as the Docker Compose version.
+- Horizontal pod autoscaling from 1 to 10 replicas, measured under load on a test application, not on the 5G functions.
+- Five real deployment failures, each with its cause and fix, in the [Kubernetes notes](ateliers/a08/README.md).
 
 ```bash
-sudo apt update
-sudo apt install -y git make python3 python3-venv python3-pip
+make up-k8s k8s-namespaces k8s-connect k8s-obs
+make k8s-core
 ```
 
-Puis, dans le dépôt :
+The control loop and the three-slice results above still run on Docker Compose. Moving them to Kubernetes is the next step.
+
+## What it shows
+
+- **5G core operations:** Open5GS with one SMF and one UPF per slice, and 30 registered UEs.
+- **Closed-loop automation:** a Python control loop that acts only through a validated API.
+- **Observability:** Prometheus recording rules and Grafana dashboards per slice.
+- **Software practice:** versioned JSON schemas and OpenAPI contracts, mocks, automated tests and CI.
+
+## Quick start
+
+Requirements: Linux x86-64, Docker with Compose, Python 3.11 or later, the SCTP kernel module and 16 GB of memory. The reference machine has 32 GB. See the [setup guide](docs/setup/ENVIRONMENT.md).
+
+Run the checks without the 5G platform:
 
 ```bash
-make setup            # crée .venv et installe les dépendances Python (dans le dépôt uniquement)
-make check            # vérifie l'environnement ; la partie INT1 (Docker, KVM, sctp) est indicative
-make test-contracts   # CT-01 à CT-08 contre les mocks : doit être vert pour passer INT0
-make test             # lint + tous les tests
+make setup
+make test
 ```
 
-Pour voir la chaîne complète tourner en HTTP (snapshot → décision → jumeau → action → registre) :
+Start the platform, then the control loop:
 
 ```bash
-make run-mocks        # 5 services locaux ; documentation interactive sur http://127.0.0.1:<port>/docs
-curl -X POST 127.0.0.1:9100/profile/peak
-.venv/bin/python -c "from b6g_common import snapshot; import json; print(json.dumps(snapshot.build('http://127.0.0.1:9100')['slices'], indent=1))"
-make stop-mocks
+make check
+make up-core up-obs up-actuator up-probes
+make core-status
+make up-autoscaler
 ```
 
-## Structure
+Grafana is then at http://127.0.0.1:3000.
 
-```
-config/scenario.yaml        I-01 : source unique (slices, UEs, niveaux, liens, ports, SLA)
-contracts/                  schémas JSON 2020-12, OpenAPI 3.1, datasets.yaml, exemples, CHANGELOG
-libs/b6g_common/            scenario.load(), snapshot.build(), validate(), events.make(), actions.check()
-platform/actuator/          Actionneur (I-04) : backend memory à INT0, tc / kubectl à INT1
-platform/ …                 core/ ran/ observability/ k8s/ vm/ ledger/ energy/ loop/ attack-lab/ (à venir)
-intelligence/               modules de simulation et d'IA (à venir)
-mocks/platform/             fake_exporter (I-02), mock_ledger (I-07)
-mocks/intelligence/         mock_decision (I-05), mock_twin (I-06)
-datasets/samples/           D1 à D8, 100 lignes + manifeste
-tests/contract/             CT-01 à CT-08
-tools/                      env_check, make_samples, validate_dataset
-ateliers/_template/         gabarit de README d'atelier
-```
+## Repository guide
 
-## Contribuer
+| Path | Content |
+| --- | --- |
+| `config/scenario.yaml` | Single source for slices, UEs, links and objectives |
+| `platform/core`, `platform/k8s` | 5G core on Docker Compose and on Kubernetes |
+| `platform/actuator`, `platform/loop` | Actuator API and control loops |
+| `platform/observability` | Prometheus and Grafana |
+| `contracts`, `tests` | API contracts and automated tests |
+| `ateliers` | Measured experiments, with method, results and limits |
 
-- Règles de collaboration (branches, pull requests, fichiers à risque de conflit) : [CONTRIBUTING.md](CONTRIBUTING.md).
-- Préparation de l'environnement, étape par étape : [docs/setup/ENVIRONMENT.md](docs/setup/ENVIRONMENT.md) ; journal : [docs/setup/SETUP_LOG.md](docs/setup/SETUP_LOG.md).
+The detailed documentation is in French for now. English versions are being added.
 
-## Règles de travail
+## Roadmap
 
-- Toute action sur la plateforme passe par l'Actionneur (`POST /v1/actions`, ou une politique `decide()`), jamais par `tc`, `docker` ou `kubectl` lancés directement : chaque action est ainsi validée, journalisée et inscrite au registre.
-- Modifier `contracts/` ou `config/` : branche `common/<sujet>`, entrée dans `contracts/CHANGELOG.md`, `make test-contracts` vert.
-- Branches courtes `t1/<tâche>-<sujet>` et `t2/<tâche>-<sujet>`, fusion en squash, tags `int0` … `int6`.
-- Rien de lourd ni de secret dans Git (voir `.gitignore`).
+- [ ] Three slices on Kubernetes
+- [ ] GitOps deployment with Argo CD
+- [ ] Alerts and incident runbooks
+- [ ] Hardened manifests and full CI, including image scanning
+- [ ] Machine setup with Ansible
+
+## Limits
+
+- The radio access network is emulated: no radio channel, interference or handover.
+- Everything runs on one machine, so there is no physical network between nodes.
+- This is a test platform, not a production deployment.
