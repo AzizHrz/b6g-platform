@@ -1,7 +1,7 @@
-# M11 — Laboratoire d'attaque isolé (T27.2, contribution de l'équipe 1 à l'atelier 27)
+# Laboratoire d'attaque isolé (expérience `attack-lab`)
 
 Réalisme : **ÉMULÉ**. Génère le jeu **D7** (`security_labels`) : captures de trafic normal et anormal **étiquetées**,
-pour l'entraînement de la détection d'intrusion de l'équipe 2 (M24).
+pour l'entraînement de la détection d'intrusion du volet simulation et IA.
 
 ## Isolement
 

@@ -1,4 +1,4 @@
-# Atelier 4 — Gestion de plusieurs UEs et services B6G
+# Gestion de plusieurs UEs et services B6G
 
 | Rubrique | Contenu |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Résultat attendu | Vision globale du comportement d'un réseau multi-utilisateurs et multi-services |
 | Résultat obtenu (source, date) | `results/*.csv`, `figures/*.png`, mesures du 2026-11-21 sur M1 (Debian 13, Open5GS 2.7.7, UERANSIM 3.2.8) |
 
-## E01–E03 — UEs, profils et applications (T04.1)
+## UEs, profils et applications
 
 30 UEs (10 par slice, IMSI 001010000000001 à 030) et 3 profils définis dans `config/scenario.yaml` § `profiles` :
 
@@ -21,7 +21,7 @@
 | `v2x-cam` | v2x | messages CAM | UDP | montant | 300 octets à 10 Hz (24 kbit/s) |
 | `miot-sensor` | miot | capteur | UDP | montant | 100 octets à 1 Hz (0,8 kbit/s) |
 
-## E04–E05 — Trafics simultanés et mesures (T04.2)
+## Trafics simultanés et mesures
 
 Les 30 UEs émettent en même temps pendant 20 s, à trois niveaux de charge (× 0,5, × 1, × 2 des profils) ;
 un `ping` par UE vers la passerelle de son UPF mesure le RTT sous charge. 360 mesures au format measure.v1
@@ -41,9 +41,9 @@ un `ping` par UE vers la passerelle de son UPF mesure le RTT sous charge. 360 me
 
 CPU : fraction d'un cœur, moyenne sur la durée du niveau (cAdvisor). Les octets d'en-tête ne sont pas comptés.
 
-## E06–E07 — Congestions et utilisation des ressources (T04.3)
+## Congestions et utilisation des ressources
 
-Tableau de bord Grafana « B6G — Multi-UE et congestion (atelier 4) »
+Tableau de bord Grafana « B6G — Multi-UE et congestion »
 (`platform/observability/grafana/dashboards/b6g-multiue.json`) : débit servi contre `rate`, latence p95 contre le SLA,
 perte contre le SLA, CPU et mémoire du gNB et des UPF. Figures de l'expérience : `figures/debit_par_slice.png`,
 `figures/latence_p95_par_slice.png`, `figures/cpu_nf.png`.
@@ -56,7 +56,7 @@ perte contre le SLA, CPU et mémoire du gNB et des UPF. Figures de l'expérience
 - **Ressources** : la congestion n'est pas due au calcul. Le gNB UERANSIM consomme 12,5 % d'un cœur et l'UPF embb
   7,4 % au niveau fort ; la limite est la consigne de débit de la slice.
 
-## E08 — Adaptation des ressources (T04.4)
+## Adaptation des ressources
 
 Action `slice.bandwidth` sur la slice congestionnée par l'API Actionneur, en respectant la capacité totale
 (somme des `rate` ≤ 150 Mbit/s, `ceil` ≤ 150 Mbit/s), puis même charge forte (`results/adapt.csv`) :
@@ -70,7 +70,7 @@ Le débit servi suit le nouveau plafond (143,9 pour 150). La demande (160 Mbit/s
 de la plateforme : la file reste pleine et le RTT reste élevé. L'adaptation ne peut pas créer de la capacité ;
 elle la redistribue entre slices. La valeur de 60 / 100 est rétablie à la fin de l'expérience.
 
-## Résultat (A04-R)
+## Résultat
 
 - 30 UEs et 3 services fonctionnent simultanément ; les mesures par UE et par slice sont disponibles pour 3 niveaux.
 - La congestion est localisée (slice embb, file HTB de son UPF), chiffrée et visible dans Grafana.

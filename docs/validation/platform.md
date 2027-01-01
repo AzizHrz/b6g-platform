@@ -1,7 +1,7 @@
-# Jalon INT1 — plateforme v0, métriques réelles, Actionneur v1
+# Validation de la plateforme — plateforme v0, métriques réelles, Actionneur v1
 
 **Passage :** `tests/integration/test_platform.py` vert contre la plateforme réelle : CT-02 réel et une action
-`slice.bandwidth` appliquée (plan maître § 9.3). Réalisme des mesures : **ÉMULÉ**.
+`slice.bandwidth` appliquée. Réalisme des mesures : **ÉMULÉ**.
 
 ## Démarrage
 
@@ -18,13 +18,13 @@ Depuis M2 : mêmes variables avec `b6g-plat` (résolu par `/etc/hosts`) et les p
 
 ## Contenu intégré
 
-| Brique | Tâche | Livrable |
-| --- | --- | --- |
-| Cœur Open5GS 2.7.7 à 3 slices (une SMF et une UPF par slice), gNB et 30 UEs UERANSIM 3.2.8 | T03.1 | `platform/core/`, `platform/ran/`, `mk/core.mk` |
-| Prometheus, Pushgateway, cAdvisor, Grafana ; règles `b6g_*` | W1.3 | `platform/observability/`, `mk/observability.mk` |
-| Actionneur v1 réel : `slice.bandwidth` par tc HTB / policer dans l'UPF de la slice | W1.2 | `platform/actuator/b6g_actuator/backends.py` |
-| Sondes de latence et de perte par slice | T03.2 (partiel) | `platform/trafficgen/probe.py`, `mk/trafficgen.mk` |
-| Registre d'images local | T01.5 | `platform/registry/`, `mk/registry.mk` |
+| Brique | Emplacement |
+| --- | --- |
+| Cœur Open5GS 2.7.7 à 3 slices (une SMF et une UPF par slice), gNB et 30 UEs UERANSIM 3.2.8 | `platform/core/`, `platform/ran/`, `mk/core.mk` |
+| Prometheus, Pushgateway, cAdvisor, Grafana ; règles `b6g_*` | `platform/observability/`, `mk/observability.mk` |
+| Actionneur v1 réel : `slice.bandwidth` par tc HTB / policer dans l'UPF de la slice | `platform/actuator/b6g_actuator/backends.py` |
+| Sondes de latence et de perte par slice (partiel) | `platform/trafficgen/probe.py`, `mk/trafficgen.mk` |
+| Registre d'images local | `platform/registry/`, `mk/registry.mk` |
 
 ## Tests
 
@@ -32,8 +32,8 @@ Depuis M2 : mêmes variables avec `b6g-plat` (résolu par `/etc/hosts`) et les p
 | --- | --- |
 | `test_actionneur_backend_reel` | Actionneur sur le backend `tc`, initialisation sans erreur |
 | `test_cibles_prometheus_actives` | Toutes les cibles de collecte à l'état `up` |
-| `test_ct02_reel_metrique_et_etiquettes` (10) | Les 10 métriques produites à INT1, avec leurs étiquettes |
-| `test_ct02_metriques_des_jalons_suivants` (6, ignorés) | Métriques dont le producteur arrive plus tard : k8s (INT3), application (INT3), énergie (S6), boucle (INT5), alertes (INT4+) |
+| `test_ct02_reel_metrique_et_etiquettes` (10) | Les 10 métriques produites par la plateforme de base, avec leurs étiquettes |
+| `test_ct02_metriques_hors_plateforme_de_base` (6, ignorés) | Métriques dont le producteur arrive plus tard : k8s, application, énergie, boucle, alertes |
 | `test_30_ues_et_10_sessions_par_slice` | `b6g_ue_registered` = 30, `b6g_slice_sessions` = 10 par slice |
 | `test_snapshot_reel_valide` | `snapshot.build()` sur le vrai Prometheus, conforme au schéma, latence et sessions présentes |
 | `test_action_slice_bandwidth_appliquee` | Action `applied`, nouvelle limite visible dans Prometheus, retour à l'état initial |

@@ -1,4 +1,4 @@
-# Atelier 25 — Green B6G et optimisation énergétique
+# Green B6G et optimisation énergétique
 
 | Rubrique | Contenu |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Résultat attendu | Proposer une stratégie de gestion énergétique |
 | Résultat obtenu (source, date) | `results/tradeoff.csv`, `figures/tradeoff.png`, mesures du 2026-11-21 sur M1 |
 
-## E01–E02 — Sources et indicateurs (T25.1)
+## Sources et indicateurs
 
 | Indicateur | Définition |
 | --- | --- |
@@ -24,7 +24,7 @@ Sources de consommation modélisées : fonctions réseau (AMF, SMF, UPF…), gNB
 `power_model.yaml` choisies pour rendre les écarts mesurables : un nœud Cloud (25–150 W) coûte plus qu'une fonction
 réseau (2–8 W) ; le gNB (5–25 W) est le poste le plus coûteux de la couche émulation.
 
-## E03 — Mesure de la consommation (T25.2)
+## Mesure de la consommation
 
 Exporteur `platform/energy/energy_exporter.py` (conteneur `energy` sur le réseau d'observabilité) : toutes les 5 s,
 lit la charge CPU de chaque composant et publie puissance et énergie. Tableau de bord Grafana existant + requêtes
@@ -40,7 +40,7 @@ Prometheus. Répartition observée à vide (≈ 90 W au total) :
 
 L'infrastructure toujours active (3 nœuds + gNB ≈ 59 W) domine ; les fonctions réseau d'une slice pèsent quelques watts.
 
-## E04–E06 — Ressources sous-utilisées et mise en veille (T25.3)
+## Ressources sous-utilisées et mise en veille
 
 Politique `platform/energy/green_policy.py` (seuils dans `green_policy.yaml`), toutes les 10 s, **uniquement par
 l'Actionneur** :
@@ -53,7 +53,7 @@ l'Actionneur** :
 Une métrique absente (compteur de requêtes jamais créé) est traitée comme « inactif ». Période de garde de 20 s par
 cible pour éviter les oscillations.
 
-## E07–E08 — Compromis énergie / QoS (T25.4)
+## Compromis énergie / QoS
 
 Deux régimes, 35 s chacun, la slice v2x restant chargée (`results/tradeoff.csv`, `figures/tradeoff.png`) :
 
@@ -69,7 +69,7 @@ Deux régimes, 35 s chacun, la slice v2x restant chargée (`results/tradeoff.csv
 - Le réveil (reprise de la slice, réattachement des UEs) coûte quelques secondes : la mise en veille convient à des
   services à activité intermittente (IoT la nuit, inférence Edge sans requêtes), pas à un trafic continu.
 
-## Stratégie proposée (A25-R)
+## Stratégie proposée
 
 Piloter l'énergie comme une ressource, via l'Actionneur : mettre en veille les slices et les applications dont
 l'activité tombe sous un seuil, les réveiller dès que la charge revient, et garder intactes les slices sous SLA strict

@@ -1,4 +1,4 @@
-# M10 — Boucle de contrôle (v0 : slice-autoscaler, T06.4)
+# Boucle de contrôle (v0 : slice-autoscaler)
 
 Réalisme : **ÉMULÉ** (actions réelles sur la plateforme par l'Actionneur).
 
@@ -22,4 +22,4 @@ make stop-autoscaler
 ```
 
 Tests sans plateforme : `tests/unit/test_slice_autoscaler.py`. Résultats et analyse : `experiments/dynamic-slicing/README.md`.
-La boucle MAPE-K complète (Monitor, Analyze, Decide par l'API Décision, Act et Learn) est prévue à l'atelier 26.
+La boucle MAPE-K complète (Monitor, Analyze, Decide par l'API Décision, Act et Learn) est décrite dans l'expérience `autonomous-loop`.

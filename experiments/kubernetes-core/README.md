@@ -1,4 +1,4 @@
-# Atelier 8 — Cloud-Native et orchestration B6G
+# Cloud-Native et orchestration B6G
 
 | Rubrique | Contenu |
 | --- | --- |
@@ -11,13 +11,13 @@
 | Résultat attendu | Comprendre les mécanismes d'orchestration Cloud-Native |
 | Résultat obtenu (source, date) | `results/`, `figures/hpa.png`, tableau de bord Grafana « B6G — Kubernetes k3d », mesures du 2026-11-21 sur M1 |
 
-## E01–E03 — Microservices et dépendances (T08.1)
+## Microservices et dépendances
 
 Graphe complet et ordre de démarrage : [docs/architecture/dependencies.md](../../docs/architecture/dependencies.md).
 Chaque fonction Open5GS, chaque composant UERANSIM et chaque service B6G est un microservice joint par le réseau ;
 le NRF est le point de départ (toutes les fonctions s'y enregistrent), l'AMF le dernier du cœur, puis gNB et UEs.
 
-## E04–E05 — Kubernetes et déploiement des services (T08.2)
+## Kubernetes et déploiement des services
 
 | Élément | Réalisation |
 | --- | --- |
@@ -36,18 +36,18 @@ Problèmes rencontrés lors du déploiement Helm (détail dans `docs/setup/SETUP
 | Enregistrement rejeté (cause 95), SCP : « No SEPP », « NF-Discover failed [400] » | NRF resté sur le PLMN par défaut du chart (999/70) : l'UE (001/01) était traité comme itinérant | `nrf.config.servingList` au PLMN du scénario, redémarrage des fonctions |
 | Tunnel de l'UE vers une adresse disparue | gNB et UE redémarrés ensemble : l'UE s'est attaché à l'ancien pod gNB | redémarrage de l'UE seul, une fois le gNB stable |
 
-## E06 — Observation des ressources (T08.3)
+## Observation des ressources
 
 `make k8s-obs` : kube-state-metrics (chart 5.25.1), compte de service en lecture seule (`platform/k8s/prometheus-reader.yaml`),
 collecte par le proxy de l'API Kubernetes (`platform/k8s/render_obs.py`) : CPU et mémoire de chaque pod (cAdvisor du
 kubelet), répliques des déploiements, métriques applicatives des pods annotés. Nouvelles métriques I-02 disponibles :
 `b6g_k8s_replicas{deployment, tier}`, `b6g_app_request_latency_ms{app, tier, quantile}` et le CPU de chaque niveau
 (`b6g_nf_cpu_ratio{nf="k3d-b6g-agent-N"}`, rapporté à la capacité du niveau dans le scénario).
-Tableau de bord : « B6G — Kubernetes k3d (atelier 8) » (`platform/observability/grafana/dashboards/b6g-k8s.json`).
+Tableau de bord : « B6G — Kubernetes k3d » (`platform/observability/grafana/dashboards/b6g-k8s.json`).
 
-## E07–E08 — Mise à l'échelle manuelle et automatique (T08.4)
+## Mise à l'échelle manuelle et automatique
 
-Application `b6g-echo-app` (atelier 9) dans `b6g-cloud`, sur le nœud Cloud, requête CPU 200m ; HPA de 1 à 10 répliques,
+Application `b6g-echo-app` (expérience `container-vs-vm`) dans `b6g-cloud`, sur le nœud Cloud, requête CPU 200m ; HPA de 1 à 10 répliques,
 cible 50 % de la requête ([platform/k8s/apps/echo-app/](../../platform/k8s/apps/echo-app/)).
 
 Mise à l'échelle manuelle (`results/scaling_manual.csv`) : 1 → 3 répliques disponibles en 2,0 s ; 3 → 1 en 0,2 s.
@@ -69,7 +69,7 @@ Auto-scaling (`results/hpa.csv`, `figures/hpa.png`) : paliers de 1, 2, 4 et 8 cl
 - Un premier essai avec une requête CPU de 100m a fait passer l'HPA de 1 à 10 répliques dès 2 clients (CPU à 456 % de la
   requête) : le dimensionnement de la requête CPU fixe la sensibilité de l'auto-scaling.
 
-## Résultat (A08-R)
+## Résultat
 
 Le cluster place les services selon les étiquettes de niveau, redémarre les fonctions en échec, et adapte le nombre
 d'instances à la charge sans intervention ; le cœur 5G complet fonctionne dans Kubernetes, avec ses dépendances

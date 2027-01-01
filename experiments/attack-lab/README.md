@@ -1,8 +1,8 @@
-# Atelier 27 — Laboratoire de sécurité isolé et jeu étiqueté D7
+# Laboratoire de sécurité isolé et jeu étiqueté D7
 
 | Rubrique | Contenu |
 | --- | --- |
-| Objectif | Monter un laboratoire 5G isolé sans route externe, y rejouer des attaques représentatives contre la plateforme, et produire un jeu de données étiqueté (D7 `security_labels`) pour l'entraînement de la détection par l'équipe 2. |
+| Objectif | Monter un laboratoire 5G isolé sans route externe, y rejouer des attaques représentatives contre la plateforme, et produire un jeu de données étiqueté (D7 `security_labels`) pour l'entraînement de la détection par le volet simulation et IA. |
 | Étiquette de réalisme | **ÉMULÉ** (cœur Open5GS et RAN UERANSIM réels, trafic d'attaque réel, sur un réseau Docker `internal` sans route externe) |
 | Ce qui est réel | Cœur et RAN dupliqués dans le laboratoire, tunnels 5G des UEs, trafic normal de fond, inondation UDP et tempête de ré-enregistrements **routées par le tunnel**, captures tcpdump sur les UPF et l'AMF, étiquetage par UE et par fenêtre |
 | Ce qui est simulé et pourquoi | Les attaquants et la victime sont des conteneurs du laboratoire (pas d'équipement tiers) ; le jeu est **ÉMULÉ**, jamais présenté comme un relevé de production |
@@ -15,8 +15,8 @@
 
 Un second cœur Open5GS et un RAN UERANSIM complets, préfixés `lab-`, tournent sur le réseau Docker **`b6g-lab`** déclaré
 `internal: true` : aucune route vers l'hôte ni vers l'extérieur. La campagne **refuse de s'exécuter** si ce réseau n'est
-pas isolé (`platform/attack-lab/run_scenarios.py`, contrôle `Internal == true`). Conformément au plan, le laboratoire
-d'attaque (atelier 27) ne s'exécute que sur ce réseau sans route externe.
+pas isolé (`platform/attack-lab/run_scenarios.py`, contrôle `Internal == true`). Par conception, le laboratoire
+d'attaque (expérience `attack-lab`) ne s'exécute que sur ce réseau sans route externe.
 
 | Rôle | Conteneurs |
 | --- | --- |
@@ -68,4 +68,4 @@ seuls paquets du port d'attaque (hors ICMP de fond) pour qu'il ne puisse plus ê
 l'inondation (`iperf3 -B <adresse-tunnel>`) sert de référence.
 
 Tant que ce point n'est pas corrigé, les classes `udp_flood` et `reg_storm` du jeu D7 sont exploitables, la classe
-`scan` ne l'est pas, et le tag **`int4` reste en attente** (voir `docs/validation/ledger-security.md`).
+`scan` ne l'est pas, et **la validation du jeu D7 reste incomplète** (voir `docs/validation/ledger-security.md`).

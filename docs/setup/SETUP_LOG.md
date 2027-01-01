@@ -1,13 +1,13 @@
 # Journal de préparation de l'environnement
 
-Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de preuve de configuration pour le rapport : il permet de rejouer l'installation sur une autre machine.
+Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de trace de configuration : il permet de rejouer l'installation sur une autre machine.
 
 ## Modèle d'entrée
 
 ```markdown
 ### AAAA-MM-JJ — <titre de l'étape> (étape N du guide)
 
-- **Objectif** : pourquoi cette étape, quel atelier en dépend.
+- **Objectif** : pourquoi cette étape, quelle expérience en dépend.
 - **Machine** : Debian 13, noyau <uname -r>.
 - **Commandes** :
   ```bash
@@ -23,7 +23,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 
 ### 2026-11-21 — Inventaire matériel (étape 0 du guide)
 
-- **Objectif** : dimensionner les profils de démarrage et identifier les prérequis manquants pour INT1.
+- **Objectif** : dimensionner les profils de démarrage et identifier les prérequis manquants pour la plateforme.
 - **Machine** : Debian 13.7, noyau 6.12.115+deb13.1-amd64.
 - **Commandes** :
   ```bash
@@ -41,18 +41,18 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   | RAM | 30 Gio (≈ 16 Gio disponibles au relevé), swap 24 Gio | Confortable |
   | Disque libre (`/`) | 27 Go sur 444 Go (94 % utilisé) | **Sous le minimum (60 Go)** |
   | Virtualisation | VT-x activé, `/dev/kvm` présent, utilisateur dans `kvm` et `libvirt` | OK |
-  | GPU | NVIDIA RTX 2000 Ada, 8 Gio, pilote 550.163.01, CUDA 12.4 | OK (atelier 23) |
+  | GPU | NVIDIA RTX 2000 Ada, 8 Gio, pilote 550.163.01, CUDA 12.4 | OK (modèle de langage local) |
   | SCTP | module `sctp.ko.xz` disponible, **non chargé** | À charger (étape 2) |
   | Outils présents | Python 3.13.5, Git 2.47.3, GNU Make 4.4.1, Docker 29.9.3, Compose 5.7.0, QEMU 10.0.13, `tc` (iproute2 6.15.0), tcpdump, jq, Wireshark, virsh | — |
   | Outils absents | iperf3, kubectl, k3d, Helm, Ollama | Installés aux étapes concernées |
 
 - **Vérification** : valeurs ci-dessus relevées le 2026-11-21.
-- **Problèmes et solutions** : espace disque insuffisant pour les images Docker et la VM de l'atelier 7 ; libérer au moins 35 Go avant l'étape 2.
+- **Problèmes et solutions** : espace disque insuffisant pour les images Docker et la VM de l'expérience `upf-virtualization` ; libérer au moins 35 Go avant l'étape 2.
 - **Retour arrière** : sans objet (relevé en lecture seule).
 
 ### 2026-11-21 — Git, SSH, Python et dépôt (étape 1 du guide)
 
-- **Objectif** : disposer du dépôt local et de l'environnement Python requis pour INT0.
+- **Objectif** : disposer du dépôt local et de l'environnement Python requis pour valider les contrats.
 - **Machine** : Debian 13.7, noyau 6.12.115+deb13.1-amd64.
 - **Commandes** :
   ```bash
@@ -64,11 +64,11 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   make test
   ```
 - **Résultat** : paquets système déjà présents (git, make, python3-venv), aucune installation système nécessaire. Authentification SSH GitHub fonctionnelle. `.venv` créé ; dépendances de `requirements-dev.txt` installées.
-- **Vérification** : `make check` : partie INT0 entièrement OK (Python 3.13.5, modules, `config/scenario.yaml` : 3 slices, 30 UEs). `make test` : lint `ruff` sans erreur, 82 tests réussis.
+- **Vérification** : `make check` : partie obligatoire entièrement OK (Python 3.13.5, modules, `config/scenario.yaml` : 3 slices, 30 UEs). `make test` : lint `ruff` sans erreur, 82 tests réussis.
 - **Problèmes et solutions** : `make check` signale `tc` absent et le module `sctp` non vérifiable, car `/usr/sbin` n'est pas dans le `PATH` de l'utilisateur ; `tc` est bien installé (`/usr/sbin/tc`).
 - **Retour arrière** : `make clean && rm -rf .venv` ; `rm -rf .git`.
 
-### 2026-11-21 — Jalon INT0 validé, tags `int0` et `contracts-1.0.0`
+### 2026-11-21 — Contrats validés, tags `int0` et `contracts-1.0.0`
 
 - **Objectif** : valider les contrats 1.0.0 contre les mocks (critère de passage de `docs/validation/contracts.md`).
 - **Machine** : Debian 13.7, noyau 6.12.115+deb13.1-amd64.
@@ -87,7 +87,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 
 ### 2026-11-21 — Module SCTP et outils réseau (étape 2 du guide, partielle)
 
-- **Objectif** : prérequis noyau de l'interface N2 (gNB ↔ AMF) et outils de mesure de l'Actionneur, pour INT1.
+- **Objectif** : prérequis noyau de l'interface N2 (gNB ↔ AMF) et outils de mesure de l'Actionneur, pour la plateforme.
 - **Machine** : Debian 13.7, noyau 6.12.115+deb13.1-amd64.
 - **Commandes** :
   ```bash
@@ -100,9 +100,9 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 - **Problèmes et solutions** : espace disque libre toujours insuffisant (27 Go, minimum 60 Go) ; à libérer avant le téléchargement des images Open5GS / UERANSIM.
 - **Retour arrière** : `sudo rm /etc/modules-load.d/sctp.conf && sudo modprobe -r sctp` ; `sudo apt remove iperf3`.
 
-### 2026-11-21 — Registre d'images local (T01.5, étape 2 du guide)
+### 2026-11-21 — Registre d'images local (étape 2 du guide)
 
-- **Objectif** : registre `registry:2` sur le port 5000 (I-12), utilisé à partir des ateliers 8, 9 et 12.
+- **Objectif** : registre `registry:2` sur le port 5000 (I-12), utilisé à partir des expériences `kubernetes-core` et `container-vs-vm`.
 - **Machine** : Debian 13.7, noyau 6.12.115+deb13.1-amd64 ; espace disque libéré : 105 Go disponibles.
 - **Commandes** :
   ```bash
@@ -114,9 +114,9 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 - **Problèmes et solutions** : aucun.
 - **Retour arrière** : `make down-registry` puis `docker volume rm b6g-registry_b6g-registry`.
 
-### 2026-11-21 — Cœur Open5GS à 3 slices et RAN UERANSIM, 30 UEs (T03.1)
+### 2026-11-21 — Cœur Open5GS à 3 slices et RAN UERANSIM, 30 UEs
 
-- **Objectif** : plateforme v0 du jalon INT1 (ateliers 3, 4 et 6).
+- **Objectif** : plateforme v0 (expériences `connectivity-baseline`, `multi-ue-load` et `dynamic-slicing`).
 - **Machine** : Debian 13.7, Docker Engine 29.9.3, Compose 5.7.0.
 - **Commandes** :
   ```bash
@@ -137,7 +137,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
     les nouvelles tentatives des UEs une fois les UPF disponibles.
 - **Retour arrière** : `make down-core` ; `docker volume rm b6g-core_b6g-mongo` pour effacer les abonnés.
 
-### 2026-11-21 — Observabilité : Prometheus, Pushgateway, cAdvisor, Grafana (W1.3)
+### 2026-11-21 — Observabilité : Prometheus, Pushgateway, cAdvisor, Grafana
 
 - **Objectif** : métriques `b6g_*` du contrat I-02 sur un Prometheus réel (port 9090).
 - **Machine** : Debian 13.7, Docker Engine 29.9.3 (magasin d'images containerd).
@@ -148,11 +148,11 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   curl -s http://127.0.0.1:9090/api/v1/targets
   ```
 - **Résultat** : Prometheus 2.55.1, Pushgateway 1.11.1, cAdvisor 0.55.1, Grafana 10.4.19 ; règles
-  `platform/observability/rules/b6g.rules.yml` ; tableau de bord « B6G — Plateforme v0 (INT1) ».
+  `platform/observability/rules/b6g.rules.yml` ; tableau de bord « B6G — Plateforme v0 ».
 - **Vérification** : toutes les cibles `open5gs`, `cadvisor`, `pushgateway` à l'état `up` ;
   `b6g_ue_registered` = 30 ; `b6g_slice_sessions` = 10 par slice.
 - **Problèmes et solutions** :
-  - cAdvisor 0.49.1 (version cible du plan) n'identifie aucun conteneur : « failed to identify the read-write layer ID ».
+  - cAdvisor 0.49.1 (version prévue au départ) n'identifie aucun conteneur : « failed to identify the read-write layer ID ».
     Cause : Docker 29 utilise le magasin d'images containerd (`io.containerd.snapshotter.v1`), inconnu de cAdvisor 0.49.
     Correction : cAdvisor 0.55.1.
   - Cible `actuator` injoignable depuis Prometheus (délai dépassé). Cause : pare-feu UFW actif sur l'hôte, qui bloque
@@ -160,7 +160,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
     `sudo ufw allow from 172.16.0.0/12 to any port 8081 proto tcp comment 'B6G Prometheus vers Actionneur'`.
 - **Retour arrière** : `make down-obs` ; `sudo ufw delete allow from 172.16.0.0/12 to any port 8081 proto tcp`.
 
-### 2026-11-21 — Actionneur v1, backend tc (W1.2)
+### 2026-11-21 — Actionneur v1, backend tc
 
 - **Objectif** : appliquer `slice.bandwidth` sur la plateforme réelle (I-04), seul point d'action.
 - **Commandes** :
@@ -171,7 +171,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   ```
 - **Résultat** : sens descendant par HTB dans `upf-<slice>` (classe 1:1 au plafond, classe 1:10 rate / ceil) ;
   sens montant par policer en entrée de `ogstun`, plafonné à ceil. Les types v2 (`link.netem`, `deployment.*`,
-  `ue.*`, `slice.state`) sont refusés explicitement (prévus à INT3).
+  `ue.*`, `slice.state`) sont refusés explicitement (prévus dans la v2 de l'Actionneur).
 - **Vérification** (iperf3, slice v2x, réalisme ÉMULÉ) :
 
   | Réglage | Sens descendant mesuré | Sens montant mesuré |
@@ -187,7 +187,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
     racine seulement si elle est absente.
 - **Retour arrière** : `make stop-actuator` ; `docker exec -u 0 upf-<slice> tc qdisc del dev ogstun root`.
 
-### 2026-11-21 — Sondes trafficgen : latence et perte par slice (T03.2, partiel)
+### 2026-11-21 — Sondes trafficgen : latence et perte par slice (partiel)
 
 - **Objectif** : alimenter `b6g_slice_latency_ms` et `b6g_slice_loss_ratio` (I-02).
 - **Commandes** :
@@ -200,24 +200,24 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 - **Problèmes et solutions** : aucun.
 - **Retour arrière** : `make stop-probes`.
 
-### 2026-11-21 — Jalon INT1 validé sur M1
+### 2026-11-21 — Plateforme validée sur M1
 
-- **Objectif** : critère de passage d'INT1 (plan maître § 9.3).
+- **Objectif** : critère de passage de la plateforme.
 - **Commandes** :
   ```bash
   sudo ufw allow from 172.16.0.0/12 to any port 8081 proto tcp comment 'B6G Prometheus vers Actionneur'
   .venv/bin/pytest -m int tests/integration/test_platform.py -v
   ```
-- **Résultat** : 16 tests réussis, 6 ignorés (métriques dont le producteur arrive à INT3–INT5), 0 échec.
+- **Résultat** : 16 tests réussis, 6 ignorés (métriques dont le producteur arrive plus tard), 0 échec.
   Détail : `docs/validation/platform.md`.
 - **Vérification** : `snapshot.build('http://127.0.0.1:9090')` conforme à `metric-snapshot.schema.json`, 10 sessions
   et latence mesurée pour chaque slice.
-- **Problèmes et solutions** : voir les entrées T03.1, W1.3 et W1.2 ci-dessus.
+- **Problèmes et solutions** : voir les entrées sur le cœur, l'observabilité et l'Actionneur ci-dessus.
 - **Retour arrière** : `make stop-probes stop-actuator down-obs down-core down-registry`.
 
-### 2026-11-21 — Outils d'expérimentation des ateliers 4 et 6
+### 2026-11-21 — Outils des expériences `multi-ue-load` et `dynamic-slicing`
 
-- **Objectif** : trafics simultanés des 30 UEs (T04.2, T06.3), figures des ateliers, boucle de slicing dynamique (T06.4).
+- **Objectif** : trafics simultanés des 30 UEs, figures des expériences, boucle de slicing dynamique.
 - **Commandes** :
   ```bash
   make setup                         # ajout de matplotlib>=3.8 dans requirements-dev.txt (installé dans .venv)
@@ -226,21 +226,21 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   make up-autoscaler                 # puis make stop-autoscaler
   ```
 - **Résultat** : matplotlib 3.11.2 dans `.venv` ; 30 serveurs iperf3 à l'écoute ; slice-autoscaler opérationnel.
-- **Vérification** : `ss` compte 30 ports ; `results/` des ateliers 4 et 6 produits.
+- **Vérification** : `ss` compte 30 ports ; `results/` des expériences `multi-ue-load` et `dynamic-slicing` produits.
 - **Problèmes et solutions** :
   - Serveurs iperf3 non démarrés (« Usage: iperf3 … »). Cause : Docker Compose remplace `$p` et `$(seq …)` par
     ses propres variables (vides). Correction : échappement `$$` dans la commande générée par `render.py`.
   - Débit UDP surestimé en mode inverse (`-R`) : le champ `end.sum` d'iperf3 porte le débit émis. Correction :
-    lecture de `end.sum_received` (débit reçu) dans `platform/trafficgen/load.py` ; mesures des ateliers 4 et 6 refaites.
+    lecture de `end.sum_received` (débit reçu) dans `platform/trafficgen/load.py` ; mesures des expériences `multi-ue-load` et `dynamic-slicing` refaites.
   - Écart de −13 % à −16 % sur la slice miot avec 10 flux TCP : goodput TCP réduit par les pertes dans la file HTB à
     faible débit (4 955 paquets rejetés). Méthode de référence retenue pour le contrôle des plafonds : UDP à 1,5 × ceil
     (écart −2,3 %, en-têtes IP/UDP).
 - **Retour arrière** : `make stop-autoscaler` ; retrait de matplotlib de `requirements-dev.txt` puis `make setup`.
 
-### 2026-11-21 — Test global de l'environnement et documentation (T01.4, T01.6, étapes 0, 3 et 5 du guide)
+### 2026-11-21 — Test global de l'environnement et documentation (étapes 0, 3 et 5 du guide)
 
-- **Objectif** : critère de l'atelier 1 (`make env-check` vert sur M1) ; outils de capture de l'atelier 3 ;
-  outils de virtualisation de l'atelier 7.
+- **Objectif** : critère de l'expérience `environment-setup` (`make env-check` vert sur M1) ; outils de capture de l'expérience `connectivity-baseline` ;
+  outils de virtualisation de l'expérience `upf-virtualization`.
 - **Machine** : Debian 13.7, noyau 6.12.115+deb13.1-amd64.
 - **Commandes** :
   ```bash
@@ -250,25 +250,25 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   make vm-check                                                # platform/vm/install_vm_tools.sh
   bash platform/install_docker.sh
   ```
-- **Résultat** : tshark 4.4.19 ; `b6g-plat` et `b6g-intel` résolus vers 127.0.0.1. `make env-check` : bloc INT0 entièrement
-  OK, matériel conforme au plan § 4.2, SCTP chargé, horloge synchronisée (NTP), Prometheus / Grafana / Actionneur /
-  registre joignables ; restent indicatifs k3d, kubectl, Helm (atelier 8). `make vm-check` : VT-x, `/dev/kvm`,
+- **Résultat** : tshark 4.4.19 ; `b6g-plat` et `b6g-intel` résolus vers 127.0.0.1. `make env-check` : bloc obligatoire entièrement
+  OK, matériel conforme aux exigences, SCTP chargé, horloge synchronisée (NTP), Prometheus / Grafana / Actionneur /
+  registre joignables ; restent indicatifs k3d, kubectl, Helm (expérience `kubernetes-core`). `make vm-check` : VT-x, `/dev/kvm`,
   QEMU 10.0.13, libvirt 11.3.0, virt-install 5.0.0, xorriso, groupes `libvirt` et `kvm`, `virsh` sans sudo.
 - **Vérification** : sorties des trois commandes ; `getent hosts b6g-plat`.
 - **Problèmes et solutions** :
   - `make check` signalait `tc` absent et SCTP « non vérifiable » : `/usr/sbin` hors du `PATH` utilisateur et
     `modinfo` introuvable. Correction : recherche des outils aussi dans `/usr/sbin` et `/sbin`, lecture de `/proc/modules`.
-  - `cloud-image-utils` (cloud-localds) absent : l'image de démarrage cloud-init de l'atelier 7 sera construite avec
+  - `cloud-image-utils` (cloud-localds) absent : l'image de démarrage cloud-init de l'expérience `upf-virtualization` sera construite avec
     `xorriso`, déjà installé.
-  - Réseau libvirt `default` inactif : à démarrer à l'atelier 7 (`virsh -c qemu:///system net-start default`).
+  - Réseau libvirt `default` inactif : à démarrer dans l'expérience `upf-virtualization` (`virsh -c qemu:///system net-start default`).
 - **Retour arrière** : `sudo apt remove tshark` ; retirer la ligne `b6g-plat b6g-intel` de `/etc/hosts`.
 
-### 2026-11-21 — Captures de signalisation de l'atelier 3 (T03.3)
+### 2026-11-21 — Captures de signalisation de l'expérience `connectivity-baseline`
 
 - **Objectif** : observer NGAP, NAS-5GS, SBI, PFCP et GTP-U sans installer d'outil de capture dans les conteneurs.
 - **Commandes** : conteneurs `tcpdump` (image `gradiant/open5gs:2.7.7`, qui contient tcpdump) attachés à l'espace
   réseau de chaque fonction (`--net container:<nf>`), puis `docker cp` des fichiers et décodage
-  `experiments/connectivity-baseline/decode_captures.py` (procédure complète : `experiments/connectivity-baseline/README.md` § E08).
+  `experiments/connectivity-baseline/decode_captures.py` (procédure complète : `experiments/connectivity-baseline/README.md`, « Signalisation observée »).
 - **Résultat** : 4 captures (600 Ko) dans `~/b6g-data/a03/pcap/` (hors dépôt) ; séquence complète d'un UE en 50,5 ms.
 - **Problèmes et solutions** :
   - Premier essai perdu : conteneurs de capture lancés avec `--rm`, supprimés avec leur fichier à l'arrêt de tcpdump.
@@ -280,9 +280,9 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
     message NGAP à son RAN-UE-NGAP-ID.
 - **Retour arrière** : sans objet (lecture seule) ; `rm -r ~/b6g-data/a03/pcap` pour libérer l'espace.
 
-### 2026-11-21 — Kubernetes léger : k3d, kubectl, Helm et cluster b6g (étape 4 du guide, T08.2)
+### 2026-11-21 — Kubernetes léger : k3d, kubectl, Helm et cluster b6g (étape 4 du guide)
 
-- **Objectif** : cluster à trois niveaux pour les ateliers 8, 10 et 12 (INT3).
+- **Objectif** : cluster à trois niveaux pour les expériences `kubernetes-core` et `edge-fog-cloud`.
 - **Machine** : Debian 13.7, Docker 29.9.3 ; outils installés sans droits administrateur dans `~/b6g-ext/bin`.
 - **Commandes** :
   ```bash
@@ -300,7 +300,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   `_dist/` ; comparaison manuelle conforme.
 - **Retour arrière** : `make down-k8s` ; `rm ~/b6g-ext/bin/{k3d,kubectl,helm}`.
 
-### 2026-11-21 — Cœur Open5GS dans k3d par Helm (T08.2)
+### 2026-11-21 — Cœur Open5GS dans k3d par Helm
 
 - **Objectif** : un UE s'enregistre sur le cœur déployé dans Kubernetes.
 - **Commandes** : `make k8s-core` (charts Gradiant `open5gs` 2.2.5 et `ueransim-gnb` 0.2.6, valeurs générées par
@@ -319,7 +319,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   - `pkill -f 'helm upgrade …'` a arrêté son propre shell (code 144) : commande abandonnée.
 - **Retour arrière** : `make k8s-core-down` ; `kubectl delete namespace b6g-5gc`.
 
-### 2026-11-21 — Observabilité du cluster (T08.3) et auto-scaling (T08.4)
+### 2026-11-21 — Observabilité du cluster et auto-scaling
 
 - **Commandes** : `make k8s-obs` (kube-state-metrics 5.25.1 par Helm, compte `prometheus-b6g` en lecture seule, jeton
   dans `platform/observability/generated/k8s-token`, Prometheus relié au réseau `k3d-b6g`) ;
@@ -327,14 +327,14 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 - **Résultat** : toutes les cibles Prometheus `up` (dont `k8s-cadvisor`, `kube-state-metrics`, `k8s-pods`) ;
   `b6g_k8s_replicas`, `b6g_app_request_latency_ms` et CPU des niveaux publiés ; CPU et mémoire de 16 pods dans Grafana.
 - **Problèmes et solutions** :
-  - Collecte k8s ajoutée sans casser INT1 quand le cluster est arrêté : fichiers de collecte optionnels
+  - Collecte k8s ajoutée sans casser la validation de la plateforme quand le cluster est arrêté : fichiers de collecte optionnels
     (`scrape_config_files`, Prometheus ≥ 2.43) générés seulement par `make k8s-obs` ; montage du dossier `generated/`
     complet dans Prometheus (recréation du conteneur, données conservées).
   - Premier essai d'HPA avec une requête CPU de 100m : 10 répliques dès 2 clients. Requête portée à 200m, limite 1 cœur,
     charge avec pause de 200 ms par client.
 - **Retour arrière** : `make k8s-obs-off` ; `helm -n kube-system uninstall kube-state-metrics`.
 
-### 2026-11-21 — UPF miot en machine virtuelle KVM (T07.2) et laboratoire de migration (T07.4)
+### 2026-11-21 — UPF miot en machine virtuelle KVM et laboratoire de migration
 
 - **Objectif** : remplacer le conteneur `upf-miot` par une VM, même adresse N4 / N3 ; migration à chaud mesurée.
 - **Commandes** :
@@ -352,7 +352,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   - Dossier personnel en `drwx------` : l'utilisateur `libvirt-qemu` ne lit pas les disques placés dans `~`. Au lieu de
     modifier ces droits, pool libvirt `b6g` dans `/var/lib/libvirt/images/b6g`, géré par libvirtd (groupe libvirt).
   - Pool créé mais non démarré : test d'état erroné (« inactive » contient « active ») ; comparaison exacte à `running`.
-  - Conflit d'adresse 172.22.0.43 entre la VM et le conteneur `upf-miot` : conteneur arrêté pendant l'atelier 7.
+  - Conflit d'adresse 172.22.0.43 entre la VM et le conteneur `upf-miot` : conteneur arrêté pendant l'expérience `upf-virtualization`.
   - `cloud-image-utils` absent : disque cloud-init construit par `xorriso`.
   - Version : le PPA fournit Open5GS 2.8.0 (conteneurs en 2.7.7) ; PFCP compatible, sessions établies.
   - Ajout de vCPU à chaud (`setvcpus --live`) sans effet dans l'invité (`nproc` = 1) : changement à froid.
@@ -361,21 +361,21 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 - **Retour arrière** : `virsh -c qemu:///system destroy upf-miot-vm && virsh -c qemu:///system undefine upf-miot-vm`,
   `virsh -c qemu:///system pool-destroy b6g`, `docker start upf-miot`.
 
-### 2026-11-21 — Actionneur v2, niveaux Edge / Fog / Cloud et jalon INT3
+### 2026-11-21 — Actionneur v2, niveaux Edge / Fog / Cloud et validation du cluster
 
-- **Objectif** : actions v2 sur la plateforme réelle, délais des niveaux (atelier 10), gabarit I-11, edge-infer, INT3.
+- **Objectif** : actions v2 sur la plateforme réelle, délais des niveaux (expérience `edge-fog-cloud`), gabarit I-11, edge-infer, validation du cluster.
 - **Commandes** :
   ```bash
   make stop-actuator up-actuator                  # Actionneur 2.0.0 (backend tc)
   make k8s-connect k8s-namespaces                 # UPF reliées au réseau k3d-b6g ; b6g-edge, b6g-fog, b6g-cloud, b6g-core
   docker build -t 127.0.0.1:5000/b6g/edge-infer:stub platform/apps/edge-infer-stub && docker push 127.0.0.1:5000/b6g/edge-infer:stub
   kubectl apply -k platform/k8s/apps/edge-infer-edge ; kubectl apply -k platform/k8s/apps/edge-infer-cloud
-  make k8s-restricted-kubeconfig                       # platform/k8s/generated/kubeconfig-equipe2 (hors Git)
+  make k8s-restricted-kubeconfig                  # platform/k8s/generated/kubeconfig-equipe2 (hors Git)
   .venv/bin/python experiments/edge-fog-cloud/run.py
   .venv/bin/pytest -m int tests/integration/test_cluster.py
   ```
 - **Résultat** : délais des niveaux vérifiés par ping (2,6 / 12,2 / 40,1 ms) ; RTT applicatif p50 6,3 / 24,0 / 85,3 ms
-  (Edge / Fog / Cloud) ; INT3 : 12 réussis, 1 ignoré ; INT1 toujours conforme (16 réussis).
+  (Edge / Fog / Cloud) ; validation du cluster : 12 réussis, 1 ignoré ; plateforme toujours conforme (16 réussis).
 - **Vérification** : `kubectl --kubeconfig platform/k8s/generated/kubeconfig-equipe2 auth can-i create deployments -n b6g-edge`
   → yes ; `-n b6g-5gc` → no.
 - **Problèmes et solutions** :
@@ -387,14 +387,14 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   - Sonde de disponibilité du gabarit sur `/health`, contrat edge-infer sur `/v1/health` : la version de remplacement
     répond aux deux chemins.
   - matplotlib 3.11 : paramètre `labels` de `boxplot` renommé `tick_labels`.
-  - Juste après `test_int3` (arrêt et reprise de la slice miot), `test_int1` voit 9 sessions miot sur 10 (moyenne sur
-    30 s) : relancer INT1 après 30 s (16 réussis).
+  - Juste après `test_cluster.py` (arrêt et reprise de la slice miot), `test_platform.py` voit 9 sessions miot sur 10 (moyenne sur
+    30 s) : le relancer après 30 s (16 réussis).
 - **Retour arrière** : actions inverses par l'Actionneur ; `kubectl delete -k platform/k8s/apps/edge-infer-edge` ;
   `docker network disconnect k3d-b6g upf-<slice>`.
 
-### 2026-11-21 — Registre Hyperledger Fabric (étape 6 du guide, atelier 21) et jalon INT4
+### 2026-11-21 — Registre Hyperledger Fabric (étape 6 du guide, expérience `event-ledger`) et validation du registre
 
-- **Objectif** : registre réel pour les événements de la plateforme (I-07), endossé par deux organisations ; INT4.
+- **Objectif** : registre réel pour les événements de la plateforme (I-07), endossé par deux organisations.
 - **Machine** : Debian 13.7, Docker 29.9.3. Fabric installé hors dépôt dans ~/b6g-ext/fabric.
 - **Commandes** :
   ```bash
@@ -405,7 +405,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   .venv/bin/pytest -m int tests/integration/test_ledger_security.py
   ```
 - **Résultat** : canal b6g, chaincode eventlog (Go, endossement AND Org1/Org2), passerelle I-07 sur :8082.
-  Atelier 21 : 100/100 événements inscrits, vérifiés, endossés par Org1 et Org2 ; coûts à 1/10/50 tx/s sans échec.
+  Expérience `event-ledger` : 100/100 événements inscrits, vérifiés, endossés par Org1 et Org2 ; coûts à 1/10/50 tx/s sans échec.
   test_int4 : 4 réussis (CT-07 réel, actions de l'Actionneur inscrites, rejeu NTN par netem), 1 ignoré (D7).
 - **Problèmes et solutions** :
   - Script officiel install-fabric.sh refusé par le contrôle de sécurité de l'environnement : étapes refaites une à une
@@ -420,9 +420,9 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   - netem sur n2n3-gnb1 : le conteneur gNB n'a pas NET_ADMIN ; appliqué par un conteneur d'appoint dans son espace réseau.
 - **Retour arrière** : `make down-ledger` ; `rm -rf ~/b6g-ext/fabric`.
 
-### 2026-11-21 — Laboratoire d'attaque isolé b6g-lab (M11, T27.2)
+### 2026-11-21 — Laboratoire d'attaque isolé b6g-lab
 
-- **Objectif** : générer le jeu D7 (trafic normal et anormal étiqueté) pour la détection d'intrusion (équipe 2).
+- **Objectif** : générer le jeu D7 (trafic normal et anormal étiqueté) pour la détection d'intrusion (volet simulation et IA).
 - **Commandes** :
   ```bash
   make up-lab        # cœur et RAN « lab- » sur le réseau Docker b6g-lab (internal: true, 10.230.0.0/24)
@@ -443,18 +443,18 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
     campagne complète est à lancer par le responsable (`make lab-run`).
 - **Retour arrière** : `make down-lab` ; `docker network rm b6g-lab`.
 
-### 2026-11-22 — Énergie (atelier 25) et boucle MAPE-K (atelier 26)
+### 2026-11-22 — Énergie (expérience `energy`) et boucle MAPE-K (expérience `autonomous-loop`)
 
-- **Objectif** : exporteur de consommation et politique de sobriété (M09) ; boucle autonome Monitor→Analyze→Decide→Act→Learn (M10).
+- **Objectif** : exporteur de consommation et politique de sobriété ; boucle autonome Monitor→Analyze→Decide→Act→Learn.
 - **Commandes** :
   ```bash
   make up-energy up-green                 # exporteur énergie (conteneur) + politique de sobriété
   .venv/bin/python experiments/energy/run.py
-  make up-mocks-ia                         # Décision :8090 et Jumeau :8091 (mocks équipe 2)
+  make up-mocks-ia                         # Décision :8090 et Jumeau :8091 (mocks)
   .venv/bin/python experiments/autonomous-loop/run.py
   ```
-- **Résultat** : atelier 25 : économie de 4,8 W (5,3 %) par mise en veille de la slice miot et scale-to-zero d'edge-infer,
-  sans impact QoS. Atelier 26 : boucle MAPE-K complète, 10 itérations sans intervention, journal D8, événements
+- **Résultat** : expérience `energy` : économie de 4,8 W (5,3 %) par mise en veille de la slice miot et scale-to-zero d'edge-infer,
+  sans impact QoS. Expérience `autonomous-loop` : boucle MAPE-K complète, 10 itérations sans intervention, journal D8, événements
   `loop.iteration` dans Fabric, compteur `b6g_loop_iterations_total`. Détails et limite : `experiments/autonomous-loop/README.md`.
 - **Problèmes et solutions** :
   - Exporteur énergie collecté par Prometheus malgré le pare-feu : conteneurisé sur le réseau b6g-obs (pas de port hôte).

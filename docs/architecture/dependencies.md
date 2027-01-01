@@ -1,6 +1,6 @@
-# Microservices de la plateforme et dépendances (T08.1)
+# Microservices de la plateforme et dépendances
 
-Atelier 8, étapes E01 à E03. La plateforme est un ensemble de microservices : chaque fonction réseau Open5GS, chaque
+Voir aussi l'expérience `kubernetes-core`. La plateforme est un ensemble de microservices : chaque fonction réseau Open5GS, chaque
 composant RAN UERANSIM et chaque service B6G tourne dans son propre conteneur, joint par le réseau et non par des
 appels internes. Les dépendances de démarrage du cœur sont celles déclarées (`depends_on`) dans le fichier Compose
 généré par `platform/core/render.py` ; `make up-core` les applique dans l'ordre ci-dessous.
@@ -69,7 +69,7 @@ flowchart LR
 
 | Situation | Effet observé | Rattrapage |
 | --- | --- | --- |
-| UPF indisponibles au démarrage de l'atelier INT1 | 48 échecs d'enregistrement (cause 90) côté AMF, nouvelles tentatives des UEs | Automatique dès que les UPF répondent (minuterie NAS T3511) |
+| UPF indisponibles au premier démarrage de la plateforme | 48 échecs d'enregistrement (cause 90) côté AMF, nouvelles tentatives des UEs | Automatique dès que les UPF répondent (minuterie NAS T3511) |
 | Abonnés absents de MongoDB | Rejet de l'authentification | `make core-subscribers` puis redémarrage des UEs |
 | Réseau `b6g-core` absent au lancement de `make up-obs` | Échec du démarrage de Prometheus (réseau externe inconnu) | `make up-core` d'abord |
 

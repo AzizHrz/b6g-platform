@@ -1,4 +1,4 @@
-# M02 — trafficgen (T03.2)
+# Générateur de trafic (trafficgen)
 
 Réalisme : **ÉMULÉ**.
 

@@ -1,4 +1,4 @@
-# M08 — Registre Hyperledger Fabric (atelier 21)
+# Registre Hyperledger Fabric (expérience `event-ledger`)
 
 Réalisme : **ÉMULÉ** (Fabric 2.5.16 réel : deux organisations, un ordonnanceur Raft, sur M1).
 

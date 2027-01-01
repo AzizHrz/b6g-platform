@@ -1,4 +1,4 @@
-# Atelier 6 — Network Slicing dynamique et intelligent
+# Network Slicing dynamique et intelligent
 
 | Rubrique | Contenu |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Résultat attendu | Démontrer l'intérêt d'un slicing dynamique : SLA de la slice v2x tenu sous surcharge, contrairement au slicing statique |
 | Résultat obtenu (source, date) | `results/*.csv`, `figures/*.png`, mesures du 2026-11-21 sur M1 (Debian 13, Open5GS 2.7.7, UERANSIM 3.2.8) |
 
-## E01–E02 — Services et exigences (T06.1)
+## Services et exigences
 
 Définis dans `config/scenario.yaml` (contrats 1.0.0), section `slices` :
 
@@ -21,7 +21,7 @@ Définis dans `config/scenario.yaml` (contrats 1.0.0), section `slices` :
 | v2x | 4-000004 | messages coopératifs des véhicules | 20 ms | 2 Mbit/s | 0,1 % | 20 / 40 Mbit/s |
 | miot | 3-000003 | capteurs de bord de route et drones | 500 ms | 0,5 Mbit/s | 5 % | 5 / 10 Mbit/s |
 
-## E03–E04 — Création des slices et affectation des ressources (T06.2)
+## Création des slices et affectation des ressources
 
 Chaque slice dispose de sa SMF et de son UPF (`platform/core/`) ; l'Actionneur v1 applique `rate` / `ceil` par HTB
 dans l'UPF (sens descendant) et un policer à `ceil` (sens montant). Critère : débit plafonné mesuré à ± 10 % de la
@@ -40,7 +40,7 @@ L'écart constant de −2,3 % correspond aux en-têtes IP et UDP (28 octets sur 
 limite des paquets IP, iperf3 compte la charge utile. Le goodput de 10 flux TCP simultanés à faible débit est plus
 bas (pertes dans la file HTB et retransmissions) : c'est une propriété de TCP, pas une erreur de limitation.
 
-## E05–E06 — Trafics différenciés et charge par slice (T06.3)
+## Trafics différenciés et charge par slice
 
 Profils nominaux du scénario pendant 60 s, les 30 UEs ensemble (`results/load.csv`, figure `figures/charge_par_slice.png`,
 tableau de bord Grafana « B6G — Multi-UE et congestion ») :
@@ -53,7 +53,7 @@ tableau de bord Grafana « B6G — Multi-UE et congestion ») :
 
 Le premier échantillon miot (1 450 ms) est un résidu de la saturation TCP de l'étape précédente.
 
-## E07–E08 — Adaptation et décision automatique (T06.4)
+## Adaptation et décision automatique
 
 `platform/loop/slice_autoscaler.py`, boucle de 5 s, uniquement par l'API Actionneur :
 
@@ -72,7 +72,7 @@ Décisions observées pendant la surcharge v2x (`results/autoscaler.log`) :
 | 15:09:21 | v2x 45 / 90 → 67,5 / 135 | latence p95 45,5 ms > 20 ms (moyenne sur 10 s encore dégradée) |
 | 15:10:31 | v2x 67,5 / 135 → 20 / 40 | charge retombée à 3,2 Mbit/s |
 
-## E09 — Statique contre dynamique (T06.5)
+## Statique contre dynamique
 
 Surcharge de la slice v2x : 10 UEs en UDP descendant à 6 Mbit/s chacun (60 Mbit/s offerts pour un plafond de 40),
 pendant 90 s, sans puis avec le slice-autoscaler (`results/compare.csv`, `results/compare_series.csv`,
@@ -88,7 +88,7 @@ pendant 90 s, sans puis avec le slice-autoscaler (`results/compare.csv`, `result
 
 Délais de réaction mesurés :
 
-- 0,7 s entre le premier échantillon Prometheus hors SLA et la première action appliquée (critère T06.4 : < 10 s) ;
+- 0,7 s entre le premier échantillon Prometheus hors SLA et la première action appliquée (critère : < 10 s) ;
 - 15,7 s entre le début de la surcharge et la première action : la chaîne de mesure (ping toutes les 5 s,
   Pushgateway, collecte toutes les 5 s) met environ 15 s à rendre la dégradation visible.
 

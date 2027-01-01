@@ -89,7 +89,7 @@ Grafana is then at http://127.0.0.1:3000.
 | `platform/actuator`, `platform/loop` | Actuator API and control loops |
 | `platform/observability` | Prometheus and Grafana |
 | `contracts`, `tests` | API contracts and automated tests |
-| `ateliers` | Measured experiments, with method, results and limits |
+| `experiments` | Measured experiments, with method, results and limits |
 | `simulation` | Results of the simulation and AI studies (simulated or synthetic data) |
 
 The detailed documentation is in French for now. English versions are being added.

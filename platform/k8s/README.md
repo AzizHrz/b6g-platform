@@ -1,4 +1,4 @@
-# M06 — Cluster Kubernetes k3d (atelier 8)
+# Cluster Kubernetes k3d (expérience `kubernetes-core`)
 
 Réalisme : **ÉMULÉ** (k3s réel ; nœuds = conteneurs Docker sur M1).
 

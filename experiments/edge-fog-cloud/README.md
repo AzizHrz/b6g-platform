@@ -1,4 +1,4 @@
-# Atelier 10 — Edge, Fog et Cloud Computing
+# Edge, Fog et Cloud Computing
 
 | Rubrique | Contenu |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Résultat attendu | Comprendre l'influence de la localisation du calcul sur les performances |
 | Résultat obtenu (source, date) | `results/latency_cloud.csv`, `results/latency_tiers.csv`, `figures/latency_tiers.png`, mesures du 2026-11-21 sur M1 |
 
-## E01 — Définition des niveaux (T10.1)
+## Définition des niveaux
 
 | Niveau | Nœud k3d | Délai aller-retour ajouté | Capacité (scénario) | RTT mesuré UPF → nœud (ping) |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Délais appliqués par l'Actionneur v2 (`link.netem` sur `tier-edge`, `tier-fog`
 l'interface du nœud) et vérifiés par ping. Les UPF sont reliées au réseau du cluster (`make k8s-connect`) : le trafic
 des UEs atteint les nœuds par la sortie N6 de leur UPF.
 
-## E02–E05 — Latence selon l'emplacement (T10.2, T10.3)
+## Latence selon l'emplacement
 
 `b6g-echo-app` déplacée successivement sur chaque niveau par l'Actionneur (`deployment.placement`, nodeSelector
 `b6g/tier`) ; service en `externalTrafficPolicy: Local` (requête servie par le nœud qui héberge le pod, sans détour par
@@ -39,7 +39,7 @@ Chaque requête coûte deux allers-retours (établissement de la connexion TCP, 
 applicatif vaut environ deux fois le délai du niveau, plus 2 à 5 ms de traversée du chemin 5G (UE, gNB, UPF).
 Le passage du Cloud à l'Edge divise la latence par 13,6.
 
-## E06–E07 — Analyse et emplacement optimal (T10.4)
+## Analyse et emplacement optimal
 
 | Slice | SLA de latence p95 | Edge (7,1 ms) | Fog (25,6 ms) | Cloud (87,1 ms) | Emplacement retenu |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ Règle de placement déduite des mesures :
 2. sinon, la placer au niveau le plus capacitaire qui respecte son SLA (Cloud pour miot, Cloud ou Fog pour embb),
    pour garder la capacité limitée de l'Edge (2 cœurs) aux services critiques ;
 3. un déplacement coûte 2 à 3 s (création du pod sur le nouveau nœud, sonde de disponibilité) : c'est le délai minimal
-   d'une décision de placement par la boucle autonome (atelier 26).
+   d'une décision de placement par la boucle autonome (expérience `autonomous-loop`).
 
 Ressources : le CPU des niveaux est publié (`b6g_nf_cpu_ratio{nf="k3d-b6g-agent-N"}`, rapporté à la capacité du niveau)
 et visible dans le tableau de bord « B6G — Kubernetes k3d ». Limite : les nœuds k3d partagent le processeur de M1 ;

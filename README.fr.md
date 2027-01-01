@@ -89,7 +89,7 @@ Grafana est alors accessible sur http://127.0.0.1:3000.
 | `platform/actuator`, `platform/loop` | API Actionneur et boucles de contrôle |
 | `platform/observability` | Prometheus et Grafana |
 | `contracts`, `tests` | Contrats d'API et tests automatiques |
-| `ateliers` | Expériences mesurées, avec méthode, résultats et limites |
+| `experiments` | Expériences mesurées, avec méthode, résultats et limites |
 | `simulation` | Résultats des études de simulation et d'IA (données simulées ou synthétiques) |
 
 La documentation détaillée est en français pour l'instant. Les versions anglaises arrivent progressivement.

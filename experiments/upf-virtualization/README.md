@@ -1,4 +1,4 @@
-# Atelier 7 — Virtualisation des fonctions réseau B6G
+# Virtualisation des fonctions réseau B6G
 
 | Rubrique | Contenu |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Résultat attendu | Comprendre l'impact de la virtualisation sur les performances du réseau B6G |
 | Résultat obtenu (source, date) | `results/vm_resources.csv`, `results/migration.csv`, `figures/vm_resources.png`, mesures du 2026-11-21 sur M1 |
 
-## E01 — Contexte NFV (T07.1)
+## Contexte NFV
 
 La virtualisation des fonctions réseau (ETSI GS NFV 002) sépare la fonction (VNF) du matériel : une fonction réseau
 devient un logiciel exécuté dans une machine virtuelle, sur une infrastructure de virtualisation (NFVI), pilotée par
@@ -25,7 +25,7 @@ un orchestrateur (MANO : NFVO, VNFM, VIM).
 | VNFM / NFVO | Scripts du dépôt : `platform/vm/upf-vm/build.py`, cibles `make up-vm` / `down-vm` |
 | Descripteur de VNF | Configuration cloud-init générée depuis le scénario (adresse N4 / N3, sous-réseau UE, DNN) |
 
-## E02–E03 — Création de la VM et déploiement de la VNF (T07.2)
+## Création de la VM et déploiement de la VNF
 
 `platform/vm/upf-vm/build.py` crée la VM depuis l'image Ubuntu 22.04 officielle (vérifiée par SHA-256) : disque qcow2
 adossé à l'image de base, cloud-init (adresse 172.22.0.43, identique au conteneur `upf-miot` qu'elle remplace),
@@ -35,7 +35,7 @@ La VM est raccordée au pont Docker `b6g-core` : elle voit la SMF et le gNB comm
 Résultat : association PFCP avec `smf-miot` (Open5GS 2.7.7), 10 UEs miot à travers la VM, RTT 1,3 ms vers la
 passerelle et 47 ms vers Internet. La VM de test de la migration démarre en 8,2 s (image sans paquet supplémentaire).
 
-## E04–E05 — CPU et mémoire selon la configuration (T07.3)
+## CPU et mémoire selon la configuration
 
 3 répétitions de 15 s de trafic TCP descendant sans limitation sur les 10 UEs miot, pour 1, 2 et 4 vCPU (changement
 à froid, vérifié par `nproc` dans l'invité). CPU : temps CPU total du domaine (`virsh domstats`) ; mémoire : RSS du
@@ -58,7 +58,7 @@ processus QEMU (`results/vm_resources.csv`, `figures/vm_resources.png`).
 - Premier essai écarté : l'ajout de vCPU à chaud (`setvcpus --live`) n'activait pas les processeurs dans l'invité
   (`nproc` restait à 1) ; les mesures retenues reconfigurent la VM à froid.
 
-## E06 — Migration à chaud (T07.4)
+## Migration à chaud
 
 Deux hyperviseurs QEMU/KVM dans un conteneur privilégié (`platform/vm/qemu-lab`), reliés par un pont interne et deux
 interfaces tap ; disque partagé ; migration lancée par QMP (`migrate`) vers un hyperviseur en attente (`-incoming`) ;
@@ -75,11 +75,11 @@ que le commutateur apprenne la nouvelle interface (annonce réseau après repris
 17 ms (cadence réelle du ping). La migration est transparente pour une session TCP mais reste visible pour un flux
 temps réel exigeant (SLA v2x de 20 ms).
 
-## E07 — Avantages et limites (T07.5)
+## Avantages et limites
 
 | Avantages (mesurés) | Limites (mesurées) |
 | --- | --- |
-| Isolation forte : noyau propre à la VNF (règles NAT, `ogstun`, version Open5GS 2.8.0 différente des conteneurs) | Surcoût CPU : 1,73 cœur pour 1 vCPU, contre 0,98 cœur pour la même UPF conteneurisée au même débit (atelier 9) |
+| Isolation forte : noyau propre à la VNF (règles NAT, `ogstun`, version Open5GS 2.8.0 différente des conteneurs) | Surcoût CPU : 1,73 cœur pour 1 vCPU, contre 0,98 cœur pour la même UPF conteneurisée au même débit (expérience `container-vs-vm`) |
 | Mobilité : migration à chaud en 3,4 à 4,9 s, interruption de 32 à 72 ms | Interruption de service lors de la migration, incompatible avec un SLA de 20 ms sans redondance |
 | Remplacement transparent : même adresse N4 / N3, la SMF se réassocie seule | Démarrage plus long qu'un conteneur et réassociation PFCP à attendre (sessions refusées entre-temps) |
 | Dimensionnement explicite (vCPU, mémoire) | Ajouter des vCPU n'augmente pas le débit si le goulot est ailleurs (gNB) |

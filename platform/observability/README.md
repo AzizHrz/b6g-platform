@@ -1,13 +1,13 @@
-# M03 — Observabilité (W1.3)
+# Observabilité
 
 | Service | Version | Port | Rôle |
 | --- | --- | --- | --- |
 | Prometheus | 2.55.1 | 9090 | Collecte toutes les 5 s, rétention 15 jours, règles `b6g_*` (`rules/b6g.rules.yml`) |
 | Pushgateway | 1.11.1 | 9091 | Reçoit latence et perte des sondes trafficgen |
 | cAdvisor | 0.55.1 | — | CPU et mémoire de chaque conteneur du projet `b6g-core` |
-| Grafana | 10.4.19 | 3000 | Tableaux de bord « B6G — Plateforme v0 (INT1) » et « B6G — Multi-UE et congestion (atelier 4) » (seuils SLA du scénario), lecture anonyme |
+| Grafana | 10.4.19 | 3000 | Tableaux de bord « B6G — Plateforme v0 » et « B6G — Multi-UE et congestion » (seuils SLA du scénario), lecture anonyme |
 
-## Sources des métriques I-02 à INT1
+## Sources des métriques I-02 de la plateforme de base
 
 | Métrique `b6g_*` | Source |
 | --- | --- |
@@ -19,7 +19,7 @@
 | `b6g_nf_cpu_ratio{nf}`, `b6g_nf_memory_bytes{nf}` | Règles sur cAdvisor |
 
 Les six autres métriques du contrat (`b6g_k8s_replicas`, `b6g_app_request_latency_ms`, énergie, boucle, alertes)
-apparaissent avec leurs producteurs (INT3 à INT5).
+apparaissent avec leurs producteurs.
 
 Les cibles Open5GS sont générées depuis le scénario (`generated/targets/open5gs.json`, par `platform/core/render.py`).
 
@@ -38,7 +38,7 @@ make down-obs
 - **Pare-feu UFW** : Prometheus joint l'Actionneur sur l'hôte (`host.docker.internal:8081`). Avec UFW actif,
   autoriser les réseaux Docker vers ce port (voir `docs/setup/SETUP_LOG.md`).
 
-## Export du jeu D1 `kpi_timeseries` (W1.4, I-09)
+## Export du jeu D1 `kpi_timeseries` (I-09)
 
 `tools/prom_export.py` lit les noms `b6g_*` dans Prometheus (`query_range`, pas de 5 s) et produit une ligne par
 (instant, slice) avec les colonnes du contrat D1 : `ts, run_id, slice, throughput_mbps, latency_ms_p50,
@@ -52,5 +52,5 @@ make export-d1 RUN_ID=campagne-01 SINCE=2h FORMAT=parquet
 .venv/bin/python tools/prom_export.py --run-id essai --start 2026-11-21T15:00:00Z --end 2026-11-21T15:30:00Z
 ```
 
-Premier export réel (2026-11-21, 3 h de mesures des ateliers 3, 4 et 6) : 6 483 lignes, contrôle CT-08 conforme,
+Premier export réel (2026-11-21, 3 h de mesures des expériences `connectivity-baseline`, `multi-ue-load` et `dynamic-slicing`) : 6 483 lignes, contrôle CT-08 conforme,
 2 valeurs de latence absentes (laissées vides). Tests sans plateforme : `tests/unit/test_prom_export.py`.

@@ -1,4 +1,4 @@
-# Atelier 21 — Blockchain et confiance dans les réseaux B6G
+# Blockchain et confiance dans les réseaux B6G
 
 | Rubrique | Contenu |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Résultat attendu | Comprendre le rôle potentiel de la blockchain dans un réseau B6G |
 | Résultat obtenu (source, date) | `results/events_verified.csv`, `results/cost.csv`, `figures/cost.png`, mesures du 2026-11-21 sur M1 |
 
-## E01–E04 — Blockchain, participants, transactions, confiance (T21.1)
+## Blockchain, participants, transactions, confiance
 
 Une blockchain est un registre réparti en blocs chaînés par empreintes : chaque bloc contient l'empreinte du précédent,
 ce qui rend toute modification a posteriori détectable. Hyperledger Fabric est une blockchain à permissions :
@@ -29,7 +29,7 @@ valide que si elle est **endossée** selon une politique, puis **ordonnée** dan
 L'empreinte suit la forme canonique de `b6g_common` (clés triées, sans espace, nombres conservés au caractère près) :
 le test `eventlog_test.go` vérifie qu'elle est identique, octet pour octet, à celle calculée en Python.
 
-## E05–E07 — Test, inscription et vérification (T21.2, T21.3)
+## Test, inscription et vérification
 
 | Composant | Réalisation |
 | --- | --- |
@@ -43,7 +43,7 @@ endossement `Org1MSP` + `Org2MSP` pour chacun ; inscription médiane 2 046 ms (p
 du contrat. Refus vérifiés : doublon (409), contenu falsifié (400, empreinte rejetée par le chaincode), identifiant
 inconnu (404).
 
-## E08 — Coûts et limites (T21.4)
+## Coûts et limites
 
 Charge en boucle ouverte pendant 30 s ; latence = de l'envoi à la validation dans un bloc ; CPU et mémoire des trois
 conteneurs Fabric (deux pairs, ordonnanceur) d'après cAdvisor (`results/cost.csv`, `figures/cost.png`).
@@ -63,7 +63,7 @@ conteneurs Fabric (deux pairs, ordonnanceur) d'après cAdvisor (`results/cost.cs
   asynchrone par l'Actionneur.
 - Réglage possible : `BatchTimeout` plus court pour réduire la latence à faible débit, au prix de blocs plus nombreux.
 
-## Résultat (A21-R)
+## Résultat
 
 Le registre apporte une trace infalsifiable et partagée entre organisations des décisions prises sur le réseau
 (qui a demandé quoi, quand, avec quel effet) : chaque action de l'Actionneur y est inscrite, endossée par l'opérateur

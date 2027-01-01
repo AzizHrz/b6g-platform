@@ -1,4 +1,4 @@
-# Atelier XX — Titre officiel
+# Titre de l'expérience
 
 | Rubrique | Contenu |
 | --- | --- |

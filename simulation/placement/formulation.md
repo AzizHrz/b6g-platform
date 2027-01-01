@@ -1,4 +1,4 @@
-# T11.1 - Formulation du placement Edge / Fog / Cloud
+# Formulation du placement Edge / Fog / Cloud
 
 **Realisme : MODELE.** Niveaux (capacite, RTT ajoute) : `config/scenario.yaml` § `tiers`. Catalogue des applications, poids et couts :
 hypotheses de l'etude (voir `intelligence/optim/placement.py`), non mesurees.

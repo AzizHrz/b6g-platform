@@ -1,11 +1,11 @@
-# Atelier 26 — Optimisation dynamique et réseau B6G autonome (boucle MAPE-K)
+# Optimisation dynamique et réseau B6G autonome (boucle MAPE-K)
 
 | Rubrique | Contenu |
 | --- | --- |
 | Objectif | Construire une boucle autonome Monitor → Analyze → Decide → Act → Learn et démontrer son fonctionnement. |
-| Étiquette de réalisme | **ÉMULÉ** (plateforme et actions réelles) ; Décision et Jumeau sont les **mocks** de l'équipe 2 (réels à INT5) |
+| Étiquette de réalisme | **ÉMULÉ** (plateforme et actions réelles) ; Décision et Jumeau sont les **mocks** du volet simulation et IA (services réels à intégrer) |
 | Ce qui est réel | Instantané Prometheus, détection de violation, appel aux API Décision et Jumeau, application par l'Actionneur, journal D8, événements au registre Fabric, compteur de boucle |
-| Ce qui est simulé et pourquoi | L'intelligence (Décision `mock_decision`, Jumeau `mock_twin`) n'est pas encore livrée par l'équipe 2 |
+| Ce qui est simulé et pourquoi | L'intelligence (Décision `mock_decision`, Jumeau `mock_twin`) n'est pas encore livrée par le volet simulation et IA |
 | Interfaces utilisées | I-03 (snapshot), I-05 (Décision), I-06 (Jumeau), I-04 (Actionneur), I-07 (événements `loop.iteration`), D8 (`actions_log`) |
 | Comment lancer | `make up-core up-obs up-actuator up-probes up-ledger up-mocks-ia` puis `.venv/bin/python experiments/autonomous-loop/run.py` |
 | Résultat attendu | Une boucle MAPE-K fonctionnelle, démontrée sur une dégradation contrôlée |
@@ -24,14 +24,14 @@
 Issue de chaque itération : `no_action` (pas de violation), `resolved` (SLA rétabli), `rejected` (action refusée par le
 jumeau, ou appliquée sans rétablir le SLA dans la fenêtre).
 
-## Démonstration (T26.4)
+## Démonstration
 
 Dégradation contrôlée de la slice v2x (plafond abaissé + charge TCP descendante qui le sature), puis 10 itérations de la
 boucle, sans intervention (`results/loop.csv`, `datasets/raw/actions_log.csv`).
 
 **Mécanisme vérifié de bout en bout :**
 
-- la boucle tourne **10 itérations consécutives sans intervention** (critère A26-R) ;
+- la boucle tourne **10 itérations consécutives sans intervention** ;
 - Monitor/Analyze détectent la violation (latence p95 v2x > 20 ms) à chaque itération ;
 - Decide obtient une décision de l'API Décision (un `decision_id` par itération) ;
 - le Jumeau valide l'action (aucune nouvelle violation prévue) ;
@@ -42,14 +42,14 @@ boucle, sans intervention (`results/loop.csv`, `datasets/raw/actions_log.csv`).
 **Résultat et limite (honnête) :** la boucle corrige à chaque itération mais ne ramène pas le SLA strict de la slice
 v2x (p95 ≤ 20 ms) à zéro violation dans cette configuration. Raison : la politique de décision disponible est le
 **mock `qos-tree`**, qui augmente le **débit garanti** (`rate`) sans relever le **plafond** (`ceil`) ; or, sous charge,
-la latence de la slice est dominée par le remplissage de la file HTB (effet « bufferbloat » documenté aux ateliers 3,
-4 et 6), que seul un relèvement du plafond fait baisser. Le Jumeau, dont le modèle suppose latence ∝ 1/débit, ne
+la latence de la slice est dominée par le remplissage de la file HTB (effet « bufferbloat » documenté dans les expériences `connectivity-baseline`,
+`multi-ue-load` et `dynamic-slicing`), que seul un relèvement du plafond fait baisser. Le Jumeau, dont le modèle suppose latence ∝ 1/débit, ne
 reflète pas ce comportement de file.
 
 Ce que cela montre : **la boucle MAPE-K fonctionne ; son efficacité dépend de la qualité de la politique de décision et
-du jumeau.** La restauration autonome effective du SLA est déjà démontrée à l'**atelier 6** (slice-autoscaler relevant le
-plafond : latence p95 v2x 137 ms → 0,38 ms, T06.4) ; la boucle complète avec Décision et Jumeau **réels** sera validée à
-**INT5** (services livrés par l'équipe 2). La version mock sert ici à éprouver la chaîne Monitor → Analyze → Decide →
+du jumeau.** La restauration autonome effective du SLA est déjà démontrée dans l'expérience `dynamic-slicing` (slice-autoscaler relevant le
+plafond : latence p95 v2x 137 ms → 0,38 ms) ; la boucle complète avec Décision et Jumeau **réels** sera validée
+**à la livraison de ces services** (volet simulation et IA). La version mock sert ici à éprouver la chaîne Monitor → Analyze → Decide →
 Act → Learn et ses enregistrements, indépendamment de la qualité du modèle.
 
 ## Journaux produits
