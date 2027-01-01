@@ -5,8 +5,8 @@ Moteur indépendant de Sionna : il consomme la carte radio produite par `rem_sio
 corridor, puis la machine à états des handovers 3GPP (événements A3 et A2-A4, hystérésis, Time-To-Trigger).
 
 Sorties :
-  - `ateliers/a15/results/strategies.csv` : 3 stratégies × 3 densités × 5 graines.
-  - `ateliers/a15/results/sweep.csv`       : balayage hystérésis × TTT (stratégie A3).
+  - `experiments/handover/results/strategies.csv` : 3 stratégies × 3 densités × 5 graines.
+  - `experiments/handover/results/sweep.csv`       : balayage hystérésis × TTT (stratégie A3).
   - `datasets/raw/handover_log.csv` (D4)   : un enregistrement par handover.
 """
 from __future__ import annotations
@@ -20,9 +20,9 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-CFG = ROOT / "ateliers" / "a15" / "config" / "handover.yaml"
-GRID = ROOT / "ateliers" / "a15" / "results" / "rsrp_grid.npz"
-OUT = ROOT / "ateliers" / "a15" / "results"
+CFG = ROOT / "experiments" / "handover" / "config" / "handover.yaml"
+GRID = ROOT / "experiments" / "handover" / "results" / "rsrp_grid.npz"
+OUT = ROOT / "experiments" / "handover" / "results"
 D4 = ROOT / "datasets" / "raw" / "handover_log.csv"
 
 

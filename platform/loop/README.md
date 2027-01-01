@@ -21,5 +21,5 @@ make stop-autoscaler
 .venv/bin/python platform/loop/slice_autoscaler.py --once   # un seul cycle
 ```
 
-Tests sans plateforme : `tests/unit/test_slice_autoscaler.py`. Résultats et analyse : `ateliers/a06/README.md`.
+Tests sans plateforme : `tests/unit/test_slice_autoscaler.py`. Résultats et analyse : `experiments/dynamic-slicing/README.md`.
 La boucle MAPE-K complète (Monitor, Analyze, Decide par l'API Décision, Act et Learn) est prévue à l'atelier 26.

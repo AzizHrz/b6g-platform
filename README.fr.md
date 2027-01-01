@@ -6,7 +6,7 @@ B6G fait tourner un vrai cœur 5G autonome (SA) avec trois slices, mesure chaque
 
 Le cœur Open5GS tourne aussi sur Kubernetes : un cluster k3d de quatre nœuds, déployé avec Helm, avec une seule slice pour l'instant. Voir [Cœur 5G sur Kubernetes](#cœur-5g-sur-kubernetes).
 
-![Slicing statique et dynamique sur la slice V2X](ateliers/a06/figures/statique_vs_dynamique_v2x.png)
+![Slicing statique et dynamique sur la slice V2X](experiments/dynamic-slicing/figures/statique_vs_dynamique_v2x.png)
 
 ## Résultats
 
@@ -19,7 +19,7 @@ Surcharge de la slice V2X : 60 Mbit/s offerts pour un plafond de 40 Mbit/s, pend
 | Débit V2X moyen | 39,0 Mbit/s | 54,8 Mbit/s |
 | Perte de la sonde | 38,2 % | 12,1 % |
 
-La radio est émulée par UERANSIM et n'ajoute aucun délai radio. Ces latences comparent donc les deux modes ; elles ne prédisent pas celles d'un réseau réel. Méthode et données : [slicing dynamique](ateliers/a06/README.md).
+La radio est émulée par UERANSIM et n'ajoute aucun délai radio. Ces latences comparent donc les deux modes ; elles ne prédisent pas celles d'un réseau réel. Méthode et données : [slicing dynamique](experiments/dynamic-slicing/README.md).
 
 ## Architecture
 
@@ -42,7 +42,7 @@ flowchart LR
 - Un serveur k3s et trois agents, étiquetés edge, fog et cloud.
 - Open5GS et le gNB UERANSIM installés avec des charts Helm aux versions figées, et des valeurs générées depuis le même fichier de scénario que la version Docker Compose.
 - Mise à l'échelle horizontale de 1 à 10 répliques, mesurée sous charge sur une application de test, pas sur les fonctions 5G.
-- Cinq vraies pannes de déploiement, chacune avec sa cause et sa correction, dans les [notes Kubernetes](ateliers/a08/README.md).
+- Cinq vraies pannes de déploiement, chacune avec sa cause et sa correction, dans les [notes Kubernetes](experiments/kubernetes-core/README.md).
 
 ```bash
 make up-k8s k8s-namespaces k8s-connect k8s-obs

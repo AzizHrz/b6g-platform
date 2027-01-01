@@ -6,7 +6,7 @@ B6G runs a real 5G standalone core with three network slices, measures each slic
 
 The Open5GS core also runs on Kubernetes: a four-node k3d cluster, deployed with Helm, currently with one slice. See [5G core on Kubernetes](#5g-core-on-kubernetes).
 
-![Static versus dynamic slicing on the V2X slice](ateliers/a06/figures/statique_vs_dynamique_v2x.png)
+![Static versus dynamic slicing on the V2X slice](experiments/dynamic-slicing/figures/statique_vs_dynamique_v2x.png)
 
 ## Results
 
@@ -19,7 +19,7 @@ Overload of the V2X slice: 60 Mbit/s offered against a 40 Mbit/s cap, for 90 sec
 | Average V2X throughput | 39.0 Mbit/s | 54.8 Mbit/s |
 | Probe loss | 38.2 % | 12.1 % |
 
-The radio link is emulated by UERANSIM and adds no radio delay, so these latencies compare the two modes; they do not predict a live network. Method and raw data: [dynamic slicing](ateliers/a06/README.md).
+The radio link is emulated by UERANSIM and adds no radio delay, so these latencies compare the two modes; they do not predict a live network. Method and raw data: [dynamic slicing](experiments/dynamic-slicing/README.md).
 
 ## Architecture
 
@@ -42,7 +42,7 @@ flowchart LR
 - One k3s server and three agents, labelled edge, fog and cloud.
 - Open5GS and the UERANSIM gNB installed from pinned Helm charts, with values generated from the same scenario file as the Docker Compose version.
 - Horizontal pod autoscaling from 1 to 10 replicas, measured under load on a test application, not on the 5G functions.
-- Five real deployment failures, each with its cause and fix, in the [Kubernetes notes](ateliers/a08/README.md).
+- Five real deployment failures, each with its cause and fix, in the [Kubernetes notes](experiments/kubernetes-core/README.md).
 
 ```bash
 make up-k8s k8s-namespaces k8s-connect k8s-obs

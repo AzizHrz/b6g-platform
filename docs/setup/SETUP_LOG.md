@@ -268,7 +268,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 - **Objectif** : observer NGAP, NAS-5GS, SBI, PFCP et GTP-U sans installer d'outil de capture dans les conteneurs.
 - **Commandes** : conteneurs `tcpdump` (image `gradiant/open5gs:2.7.7`, qui contient tcpdump) attachés à l'espace
   réseau de chaque fonction (`--net container:<nf>`), puis `docker cp` des fichiers et décodage
-  `ateliers/a03/decode_captures.py` (procédure complète : `ateliers/a03/README.md` § E08).
+  `experiments/connectivity-baseline/decode_captures.py` (procédure complète : `experiments/connectivity-baseline/README.md` § E08).
 - **Résultat** : 4 captures (600 Ko) dans `~/b6g-data/a03/pcap/` (hors dépôt) ; séquence complète d'un UE en 50,5 ms.
 - **Problèmes et solutions** :
   - Premier essai perdu : conteneurs de capture lancés avec `--rm`, supprimés avec leur fichier à l'arrêt de tcpdump.
@@ -323,7 +323,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 
 - **Commandes** : `make k8s-obs` (kube-state-metrics 5.25.1 par Helm, compte `prometheus-b6g` en lecture seule, jeton
   dans `platform/observability/generated/k8s-token`, Prometheus relié au réseau `k3d-b6g`) ;
-  `kubectl apply -k platform/k8s/apps/echo-app` ; `.venv/bin/python ateliers/a08/run_a08.py`.
+  `kubectl apply -k platform/k8s/apps/echo-app` ; `.venv/bin/python experiments/kubernetes-core/run.py`.
 - **Résultat** : toutes les cibles Prometheus `up` (dont `k8s-cadvisor`, `kube-state-metrics`, `k8s-pods`) ;
   `b6g_k8s_replicas`, `b6g_app_request_latency_ms` et CPU des niveaux publiés ; CPU et mémoire de 16 pods dans Grafana.
 - **Problèmes et solutions** :
@@ -371,7 +371,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   docker build -t 127.0.0.1:5000/b6g/edge-infer:stub platform/apps/edge-infer-stub && docker push 127.0.0.1:5000/b6g/edge-infer:stub
   kubectl apply -k platform/k8s/apps/edge-infer-edge ; kubectl apply -k platform/k8s/apps/edge-infer-cloud
   make k8s-team2-kubeconfig                       # platform/k8s/generated/kubeconfig-equipe2 (hors Git)
-  .venv/bin/python ateliers/a10/run_a10.py
+  .venv/bin/python experiments/edge-fog-cloud/run.py
   .venv/bin/pytest -m int tests/integration/test_int3.py
   ```
 - **Résultat** : délais des niveaux vérifiés par ping (2,6 / 12,2 / 40,1 ms) ; RTT applicatif p50 6,3 / 24,0 / 85,3 ms
@@ -449,13 +449,13 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 - **Commandes** :
   ```bash
   make up-energy up-green                 # exporteur énergie (conteneur) + politique de sobriété
-  .venv/bin/python ateliers/a25/run_a25.py
+  .venv/bin/python experiments/energy/run.py
   make up-mocks-ia                         # Décision :8090 et Jumeau :8091 (mocks équipe 2)
-  .venv/bin/python ateliers/a26/run_a26.py
+  .venv/bin/python experiments/autonomous-loop/run.py
   ```
 - **Résultat** : atelier 25 : économie de 4,8 W (5,3 %) par mise en veille de la slice miot et scale-to-zero d'edge-infer,
   sans impact QoS. Atelier 26 : boucle MAPE-K complète, 10 itérations sans intervention, journal D8, événements
-  `loop.iteration` dans Fabric, compteur `b6g_loop_iterations_total`. Détails et limite : `ateliers/a26/README.md`.
+  `loop.iteration` dans Fabric, compteur `b6g_loop_iterations_total`. Détails et limite : `experiments/autonomous-loop/README.md`.
 - **Problèmes et solutions** :
   - Exporteur énergie collecté par Prometheus malgré le pare-feu : conteneurisé sur le réseau b6g-obs (pas de port hôte).
   - Un composant mis en veille ne publie plus de CPU : l'exporteur met sa puissance à 0 (sinon dernière valeur figée).

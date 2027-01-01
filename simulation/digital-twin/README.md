@@ -2,7 +2,7 @@
 
 Predicts slice latency before a change is applied, and refuses changes that would break an objective.
 
-**Status: synthetic.** The twin is compared with another model, not with the 5G platform. The errors below say nothing about accuracy on a real network. This is a separate study from the Sionna-calibrated twin in [`ateliers/a20`](../../ateliers/a20/README.md).
+**Status: synthetic.** The twin is compared with another model, not with the 5G platform. The errors below say nothing about accuracy on a real network. This is a separate study from the Sionna-calibrated twin in [`experiments/digital-twin`](../../experiments/digital-twin/README.md).
 
 | Check | Mean p95 error |
 | --- | --- |

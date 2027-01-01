@@ -80,4 +80,4 @@ mais sans ordre explicite : toutes les fonctions démarrent ensemble et Kubernet
 tant que leur dépendance n'est pas prête (observé : PCF et UDR redémarrés 7 fois en attendant MongoDB). Le seul
 conteneur d'initialisation est celui de l'UPF (création de l'interface `ogstun`). Le gNB et les UEs doivent en
 revanche être redémarrés dans l'ordre (gNB stable, puis UEs), sinon un UE peut s'attacher à un pod gNB en cours de
-remplacement (voir `ateliers/a08/README.md`).
+remplacement (voir `experiments/kubernetes-core/README.md`).

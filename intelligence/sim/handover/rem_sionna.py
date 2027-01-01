@@ -5,9 +5,9 @@
 
 Charge une scène « rue en canyon », y place 3 cellules (gNB/RSU) aux positions de `handover.yaml`,
 calcule la carte radio (RadioMapSolver) : SINR et gain par cellule sur une grille, puis exporte :
-  - `ateliers/a15/results/rem.csv`      (x_m, y_m, sinr_db, best_cell)
-  - `ateliers/a15/results/rem.png`      (figure SINR + meilleure cellule)
-  - `ateliers/a15/results/rsrp_grid.npz`(grille x/y et RSRP dBm par cellule, pour handover_sim.py)
+  - `experiments/handover/results/rem.csv`      (x_m, y_m, sinr_db, best_cell)
+  - `experiments/handover/results/rem.png`      (figure SINR + meilleure cellule)
+  - `experiments/handover/results/rsrp_grid.npz`(grille x/y et RSRP dBm par cellule, pour handover_sim.py)
 """
 from __future__ import annotations
 
@@ -18,8 +18,8 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-CFG = ROOT / "ateliers" / "a15" / "config" / "handover.yaml"
-OUT = ROOT / "ateliers" / "a15" / "results"
+CFG = ROOT / "experiments" / "handover" / "config" / "handover.yaml"
+OUT = ROOT / "experiments" / "handover" / "results"
 
 
 def build_radio_map(cfg: dict):

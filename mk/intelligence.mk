@@ -26,7 +26,7 @@ twin-calibrate:
 twin-sync:
 	$(BIN)/python intelligence/twin/sync.py
 a20-fidelity:
-	$(BIN)/python ateliers/a20/run_a20.py
+	$(BIN)/python experiments/digital-twin/run.py
 
 # Service Jumeau I-06 réel (remplace mock_twin) sur :8091 — ne charge pas Sionna (lit calibration.yaml)
 up-twin:

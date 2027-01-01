@@ -34,13 +34,13 @@ Partage des rôles entre environnements :
 ## Cibles make
 
 ```bash
-make sim-rem          # A15 : carte radio Sionna RT  -> ateliers/a15/results/{rem.csv,rem.png,rsrp_grid.npz}
-make sim-handover     # A15 : campagnes + sweep      -> ateliers/a15/results/, datasets/raw/handover_log.csv (D4)
-make sim-isac         # A19 : radar OFDM + classifieur-> datasets/raw/isac_obs.parquet, ateliers/a19/results, figures
+make sim-rem          # A15 : carte radio Sionna RT  -> experiments/handover/results/{rem.csv,rem.png,rsrp_grid.npz}
+make sim-handover     # A15 : campagnes + sweep      -> experiments/handover/results/, datasets/raw/handover_log.csv (D4)
+make sim-isac         # A19 : radar OFDM + classifieur-> datasets/raw/isac_obs.parquet, experiments/sensing/results, figures
 make twin-calibrate   # A20 : calibration Sionna      -> intelligence/twin/calibration.yaml
 make up-twin          # A20 : service Jumeau I-06 réel sur :8091 (remplace mock_twin)
 make twin-sync        # A20 : recalage sur le réel/échantillons -> services/twin/sync_state.json
-make a20-fidelity     # A20 : prédiction vs observation -> ateliers/a20/results/whatif.csv
+make a20-fidelity     # A20 : prédiction vs observation -> experiments/digital-twin/results/whatif.csv
 ```
 
 Le service Jumeau I-06 est un remplaçant direct du mock : même contrat (`contracts/openapi/twin.yaml`), même port

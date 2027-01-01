@@ -26,7 +26,7 @@ d'INT1 est une moyenne sur 30 s.
 | edge-infer déployé par le gabarit sur l'Edge (NodePort 30092) et le Cloud (30093) | `platform/k8s/apps/edge-infer-edge/`, `edge-infer-cloud/` |
 | Actionneur v2 : `slice.state`, `link.netem`, `deployment.replicas`, `deployment.placement`, `ue.isolate`, `ue.release` | `platform/actuator/b6g_actuator/backends.py` (version 2.0.0) |
 | Accès restreint de l'équipe 2 (espaces `b6g-edge`, `b6g-fog`, `b6g-cloud`) | `platform/k8s/team2-access.yaml`, `make k8s-team2-kubeconfig` (fichier hors Git) |
-| Atelier 10 (Edge / Fog / Cloud) | `ateliers/a10/` |
+| Atelier 10 (Edge / Fog / Cloud) | `experiments/edge-fog-cloud/` |
 
 ## Tests
 

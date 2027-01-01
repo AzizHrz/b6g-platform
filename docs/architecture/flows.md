@@ -26,7 +26,7 @@ Chaque flux entre modules passe par une interface versionnée de `contracts/` (p
 ## 2. Flux internes au cœur 5G (module M01, normes 3GPP)
 
 Ces flux ne traversent pas une interface du projet : ils sont internes au module M01 et observés dans les captures
-de l'atelier 3 (`ateliers/a03/`).
+de l'atelier 3 (`experiments/connectivity-baseline/`).
 
 | Point de référence | Source → destination | Protocole | Transport | Rôle |
 | --- | --- | --- | --- | --- |

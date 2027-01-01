@@ -18,7 +18,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-REM = ROOT / "ateliers" / "a15" / "results" / "rem.csv"
+REM = ROOT / "experiments" / "handover" / "results" / "rem.csv"
 OUT = ROOT / "intelligence" / "twin" / "calibration.yaml"
 
 # Paramètres radio par slice : 5QI -> numérologie, modulation/codage, bande allouée, percentile SINR.

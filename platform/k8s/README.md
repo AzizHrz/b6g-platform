@@ -21,4 +21,4 @@ make k8s-status ; make k8s-core-status
 make k8s-core-down ; make down-k8s             # arrêt (faire make k8s-obs-off avant down-k8s)
 ```
 
-Résultats et dépannage : `ateliers/a08/README.md`, `docs/setup/SETUP_LOG.md`.
+Résultats et dépannage : `experiments/kubernetes-core/README.md`, `docs/setup/SETUP_LOG.md`.

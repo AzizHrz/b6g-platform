@@ -31,7 +31,7 @@ Le fichier [.github/CODEOWNERS](.github/CODEOWNERS) désigne automatiquement les
 | `platform/`, `mocks/platform/`, `tools/` | Équipe 1 | 1 membre de l'équipe 1 |
 | `intelligence/`, `mocks/intelligence/`, `datasets/`, `models/` | Équipe 2 | 1 membre de l'équipe 2 |
 | `config/`, `contracts/`, `libs/`, `tests/`, `docs/`, `report/` | **Commun** | 1 membre de **chaque** équipe |
-| `ateliers/aXX/` | Responsable de l'atelier | Le responsable de l'atelier |
+| `experiments/<sujet>/` | Responsable de l'atelier | Le responsable de l'atelier |
 | `.github/`, `Makefile`, `pyproject.toml`, `README.md` | Responsable de l'intégration | Le responsable de l'intégration |
 
 Les dossiers communs n'appartiennent à aucune équipe en particulier :
@@ -95,8 +95,8 @@ Ce sont les fichiers que plusieurs personnes modifient en même temps. Chacun a 
 | `contracts/CHANGELOG.md` | Tout le monde ajoute une entrée au même endroit | Ajouter sa ligne sous `## À paraître`, une ligne par PR. En cas de conflit, **garder les deux lignes** |
 | `requirements-dev.txt`, `pyproject.toml` | Chacun ajoute ses dépendances | Une dépendance par ligne, **ordre alphabétique**, version minimale indiquée |
 | `Makefile` | Chaque module veut ses cibles | Ne pas modifier le `Makefile` racine. Ajouter ses cibles dans `mk/<module>.mk`, inclus automatiquement |
-| `README.md` racine | Chacun veut y décrire son module | Réservé au responsable de l'intégration. Chaque module se documente dans son dossier ou dans `ateliers/aXX/README.md` |
-| Ateliers partagés 1, 2, 27, 28 | Les deux équipes écrivent dans le même README | Chaque équipe écrit sa partie dans un fichier séparé (`ateliers/a27/equipe-1.md`, `ateliers/a27/equipe-2.md`). Le responsable de l'atelier les assemble |
+| `README.md` racine | Chacun veut y décrire son module | Réservé au responsable de l'intégration. Chaque module se documente dans son dossier ou dans `experiments/<sujet>/README.md` |
+| Ateliers partagés 1, 2, 27, 28 | Les deux équipes écrivent dans le même README | Chaque équipe écrit sa partie dans un fichier séparé (`experiments/attack-lab/equipe-1.md`, `experiments/attack-lab/equipe-2.md`). Le responsable de l'atelier les assemble |
 | Configurations Open5GS / UERANSIM générées | Fichiers produits par `render.py` à partir du scénario | Jamais versionnées (`platform/*/generated/` est ignoré). Après une modification du scénario, **régénérer** |
 | `datasets/samples/`, `contracts/examples/` | Fichiers produits par `tools/make_samples.py` | En cas de conflit, ne pas fusionner à la main : `make samples`, puis committer le résultat |
 | Tableaux de bord Grafana (`*.json`) | JSON volumineux réordonné à chaque export | Un tableau de bord par fichier, un propriétaire par fichier, export avec clés triées |

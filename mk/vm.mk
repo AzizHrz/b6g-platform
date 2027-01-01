@@ -26,4 +26,4 @@ vm-status:
 # Migration à chaud entre deux hyperviseurs QEMU locaux (T07.4)
 migration-lab:
 	docker build -q -t b6g/qemu-lab:0.1.0 platform/vm/qemu-lab
-	bash ateliers/a07/run_migration.sh
+	bash experiments/upf-virtualization/run_migration.sh

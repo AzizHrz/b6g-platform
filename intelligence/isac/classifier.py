@@ -4,7 +4,7 @@
 
 Lit `datasets/raw/isac_obs.parquet` (produit par `isac_sim.py` via Sionna), extrait les caractéristiques
 (RCS estimée, étalement micro-Doppler, SNR, erreurs d'estimation), entraîne un RandomForest et rapporte
-l'exactitude par SNR. Sortie : `ateliers/a19/results/classif.csv` (exactitude par SNR) et la matrice de confusion.
+l'exactitude par SNR. Sortie : `experiments/sensing/results/classif.csv` (exactitude par SNR) et la matrice de confusion.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 OBS = ROOT / "datasets" / "raw" / "isac_obs.parquet"
-OUT = ROOT / "ateliers" / "a19" / "results"
+OUT = ROOT / "experiments" / "sensing" / "results"
 
 FEATURES = ["rcs_dbsm_est", "micro_doppler_hz_est", "range_m_est", "speed_mps_est", "snr_db"]
 
