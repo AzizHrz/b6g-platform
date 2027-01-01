@@ -1,0 +1,16 @@
+mode,seed,p95_mean_burst_ms,p95_max_burst_ms,violation_s_burst,time_to_detect_s,time_to_recover_s,n_actions,final_rate_v2x_mbps,violation_s_other_slices
+static,0,66.38,69.48,150,5,,0,20,0
+static,1,66.85,69.41,150,5,,0,20,0
+static,2,65.9,69.11,150,5,,0,20,0
+static,3,65.24,69.0,150,5,,0,20,0
+static,4,66.41,69.06,150,5,,0,20,0
+threshold,0,21.75,67.49,15,5,15,2,45.0,0
+threshold,1,22.07,69.41,15,5,15,2,45.0,0
+threshold,2,21.67,67.2,15,5,15,2,45.0,0
+threshold,3,21.44,66.47,15,5,15,2,45.0,0
+threshold,4,21.88,67.44,15,5,15,2,45.0,0
+qos-tree,0,17.5,67.49,15,5,15,6,28.5,0
+qos-tree,1,17.8,69.41,15,5,15,6,28.5,0
+qos-tree,2,17.46,67.2,15,5,15,6,28.5,0
+qos-tree,3,17.26,66.47,15,5,15,6,28.5,0
+qos-tree,4,17.64,67.44,15,5,15,6,28.5,0

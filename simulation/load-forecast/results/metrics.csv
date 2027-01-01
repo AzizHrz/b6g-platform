@@ -1,0 +1,4 @@
+slice,MAE_modele_Mbps,MAE_persistance_Mbps,MAE_meme_minute_hier_Mbps,gain_vs_persistance_%,MAE_modele_rampes,MAE_persistance_rampes,niveau_moyen_Mbps
+embb,1.567,1.651,5.011,5.1,3.189,3.737,33.77
+v2x,0.290,0.294,1.124,1.2,0.643,0.815,2.97
+miot,0.046,0.229,0.077,79.9,0.068,0.977,0.77

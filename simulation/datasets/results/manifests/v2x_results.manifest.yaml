@@ -1,0 +1,36 @@
+id: D5
+name: v2x_results
+version: 1.0.0
+producer: I2.2 / intelligence/datasets/pipeline.py
+created_at: '2026-12-08T04:56:01Z'
+source: samples/v2x_results.csv (producteur I2.1) - échantillon synthétique (graine
+  42), à remplacer par le producteur
+realism: SIMULE
+file: v2x_results.parquet
+sha256: 188c712d19ff42f05a66f37d3e88ca9998dc1f6d6627aef8b26773a98918505d
+rows: 90
+schema:
+- column: run_id
+  type: string
+- column: tech
+  type: category
+  values:
+  - nr_v2x_mode1
+  - nr_v2x_mode2
+  - v2n
+- column: density_veh_per_km
+  type: float
+- column: msg_type
+  type: category
+  values:
+  - cam
+  - denm
+  - cpm
+- column: distance_bin_m
+  type: float
+- column: prr
+  type: float
+- column: latency_ms_mean
+  type: float
+- column: latency_ms_p95
+  type: float

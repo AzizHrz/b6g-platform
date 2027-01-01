@@ -1,0 +1,51 @@
+id: D7
+name: security_labels
+version: 1.0.0
+producer: I2.2 / intelligence/datasets/pipeline.py
+created_at: '2026-12-08T04:56:01Z'
+source: samples/security_labels.csv (producteur I1.1) - échantillon synthétique (graine
+  42), à remplacer par le producteur
+realism: SYNTHETIQUE
+file: security_labels.parquet
+sha256: 027deb9378601343e8dd24e870493ad285a6754e4e6db4ff1e336bef0e3da854
+rows: 100
+schema:
+- column: start_ts
+  type: timestamp
+- column: end_ts
+  type: timestamp
+- column: ue_id
+  type: string
+- column: src_ip
+  type: string
+- column: label
+  type: category
+  values:
+  - normal
+  - udp_flood
+  - reg_storm
+  - scan
+- column: split
+  type: category
+  values:
+  - train
+  - val
+  - test
+  - embargo
+time_range:
+  start: '2026-11-20T07:00:00.000Z'
+  end: '2026-11-20T07:49:30.000Z'
+split:
+  method: temporal
+  fractions:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  embargo_s: 0.0
+  train_end: 1795160.07
+  val_end: 1795160.52
+  counts:
+    train: 70
+    val: 15
+    test: 15
+    embargo: 0

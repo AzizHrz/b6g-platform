@@ -1,0 +1,6 @@
+intensite_attaque (1 faible - 5 forte),n_fenetres,rappel_isolation_forest,exactitude_classifieur
+1,171,0.240,1.000
+2,103,0.505,1.000
+3,139,0.662,1.000
+4,141,0.574,1.000
+5,106,0.849,1.000

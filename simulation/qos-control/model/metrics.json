@@ -1,0 +1,52 @@
+{
+ "model": "qos-tree",
+ "version": "1.0.0",
+ "features": [
+  "lat_ratio",
+  "lat_p50_ratio",
+  "loss_ratio_norm",
+  "util",
+  "rate_over_min",
+  "headroom",
+  "embb_util",
+  "sat_delay",
+  "is_embb",
+  "is_v2x"
+ ],
+ "classes": [
+  "hold",
+  "up",
+  "down"
+ ],
+ "n_states": 5000,
+ "seed": 0,
+ "accuracy_test": 0.891,
+ "f1_macro_test": 0.9068,
+ "baseline_hold_accuracy": 0.3947,
+ "class_counts_test": [
+  1184,
+  1567,
+  249
+ ],
+ "confusion": [
+  [
+   923,
+   254,
+   7
+  ],
+  [
+   55,
+   1512,
+   0
+  ],
+  [
+   11,
+   0,
+   238
+  ]
+ ],
+ "max_depth": 6,
+ "min_samples_leaf": 15,
+ "data": "SYNTHÉTIQUE : plant dérivé de mocks/platform/fake_exporter.py, étiquettes par oracle de coût",
+ "split": "temporel 80/20 sur l'ordre de tirage des états"
+}

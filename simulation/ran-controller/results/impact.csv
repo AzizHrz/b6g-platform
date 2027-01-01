@@ -1,0 +1,7 @@
+level,demand_embb,demand_v2x_burst,mode,v2x_lat_burst_mean_ms,v2x_s_above_sla,embb_lat_mean_ms,embb_s_above_sla,embb_thr_mean_mbps,commands,decision_ms
+low,40.0,15.0,sans RIC,12.0,0,27.0,0,40.0,0,0.0
+low,40.0,15.0,avec RIC,12.0,0,27.0,0,40.0,0,0.0011
+medium,70.0,40.0,sans RIC,300.9,120,68.9,0,70.2,0,0.0
+medium,70.0,40.0,avec RIC,20.2,4,411.2,123,61.6,20,0.0009
+high,95.0,60.0,sans RIC,300.3,120,748.8,240,89.9,0,0.0
+high,95.0,60.0,avec RIC,34.2,110,748.8,240,63.6,28,0.0013

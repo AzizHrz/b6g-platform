@@ -1,0 +1,12 @@
+{
+  "n_instances": 2500,
+  "n_train": 2000,
+  "n_test": 500,
+  "infeasible_dropped": 872,
+  "concordance_per_app": 0.9853,
+  "exact_assignment_match": 0.974,
+  "predicted_feasible_ratio": 0.99,
+  "mean_objective_gap_pct": 0.434,
+  "train_seconds": 26.1,
+  "seed": 0
+}

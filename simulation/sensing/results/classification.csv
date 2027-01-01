@@ -1,0 +1,13 @@
+variant,snr_ref_db,n,accuracy,f1_macro,majority_baseline
+toutes caracteristiques,-50.0,265,0.9698,0.9665,0.6491
+toutes caracteristiques,-42.0,321,0.9751,0.9742,0.5794
+toutes caracteristiques,-34.0,424,0.9788,0.9783,0.5778
+sans amplitude,-50.0,265,0.9698,0.9662,0.6491
+sans amplitude,-42.0,321,0.9751,0.9742,0.5794
+sans amplitude,-34.0,424,0.9788,0.9783,0.5778
+sans vitesse,-50.0,265,0.8151,0.8088,0.6491
+sans vitesse,-42.0,321,0.8785,0.8757,0.5794
+sans vitesse,-34.0,424,0.9057,0.9048,0.5778
+forme seule,-50.0,265,0.7698,0.765,0.6491
+forme seule,-42.0,321,0.891,0.888,0.5794
+forme seule,-34.0,424,0.8962,0.8956,0.5778

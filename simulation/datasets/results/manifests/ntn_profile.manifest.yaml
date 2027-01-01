@@ -1,0 +1,57 @@
+id: D6
+name: ntn_profile
+version: 1.0.0
+producer: I2.2 / intelligence/datasets/pipeline.py
+created_at: '2026-12-08T04:56:01Z'
+source: samples/ntn_profile.csv (producteur I2.1) - échantillon synthétique (graine
+  42), à remplacer par le producteur
+realism: SIMULE
+file: ntn_profile.parquet
+sha256: e61daf8e4f48ce804ee3efc7943909817151ac50f916c8041766a6585fd12989
+rows: 100
+schema:
+- column: t_s
+  type: float
+- column: segment
+  type: string
+- column: link
+  type: category
+  values:
+  - terrestrial
+  - leo
+- column: elevation_deg
+  type: float
+- column: delay_ms_oneway
+  type: float
+- column: loss_pct
+  type: float
+- column: elevation_deg_z
+  type: float
+- column: delay_ms_oneway_z
+  type: float
+- column: loss_pct_z
+  type: float
+- column: split
+  type: category
+  values:
+  - train
+  - val
+  - test
+  - embargo
+time_range:
+  start_s: 0.0
+  end_s: 99.0
+split:
+  method: temporal
+  fractions:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  embargo_s: 0.0
+  train_end: 69.0
+  val_end: 84.0
+  counts:
+    train: 70
+    val: 15
+    test: 15
+    embargo: 0

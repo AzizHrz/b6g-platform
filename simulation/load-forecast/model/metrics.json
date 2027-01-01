@@ -1,0 +1,57 @@
+{
+  "source": "SYNTHETIQUE (intelligence/forecast/features.py)",
+  "horizon_min": 5,
+  "split": "jours 0-9 / 9-11 / 11-14, ecart 5 min",
+  "seed": 0,
+  "features": [
+    "lag0",
+    "lag1",
+    "lag2",
+    "lag3",
+    "lag5",
+    "lag10",
+    "lag15",
+    "lag30",
+    "lag60",
+    "mean5",
+    "mean15",
+    "std15",
+    "slope5",
+    "slope15",
+    "hour_sin",
+    "hour_cos",
+    "weekend"
+  ],
+  "per_slice": {
+    "embb": {
+      "n_test": 4315,
+      "mae_model": 1.5667210840091856,
+      "mae_persistence": 1.6513625964598215,
+      "mae_yesterday": 5.011040022190219,
+      "mae_model_ramps": 3.189391768512573,
+      "mae_persistence_ramps": 3.737440985902907,
+      "mean_level": 33.7744684208032,
+      "gain_vs_persistence_pct": 5.125555867142062
+    },
+    "v2x": {
+      "n_test": 4315,
+      "mae_model": 0.2899946839179659,
+      "mae_persistence": 0.29365734458290055,
+      "mae_yesterday": 1.1244373572481394,
+      "mae_model_ramps": 0.6428700825317529,
+      "mae_persistence_ramps": 0.815128424696289,
+      "mean_level": 2.9734661570002263,
+      "gain_vs_persistence_pct": 1.247256618129866
+    },
+    "miot": {
+      "n_test": 4315,
+      "mae_model": 0.045953275615041166,
+      "mae_persistence": 0.2285613337757901,
+      "mae_yesterday": 0.07650376647885686,
+      "mae_model_ramps": 0.06772196509853316,
+      "mae_persistence_ramps": 0.9769008568401207,
+      "mean_level": 0.772888856616288,
+      "gain_vs_persistence_pct": 79.89455396680545
+    }
+  }
+}

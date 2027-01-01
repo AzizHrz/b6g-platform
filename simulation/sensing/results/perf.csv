@@ -1,0 +1,4 @@
+snr_ref_db,targets,detection_rate,peak_snr_db_median,range_rmse_m,speed_rmse_mps,range_rmse_vehicle_m,range_rmse_pedestrian_m
+-50.0,1477,0.536,25.8,1.991,0.877,0.665,2.43
+-42.0,1460,0.656,30.2,1.62,0.778,0.542,2.112
+-34.0,1460,0.853,33.7,1.399,0.687,0.516,2.049

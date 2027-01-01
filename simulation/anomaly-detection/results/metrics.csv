@@ -1,0 +1,7 @@
+modele,classe,precision,rappel,f1,support_test,remarque
+isolation_forest,attaque (toutes),0.879,0.539,0.669,5400,non supervise ; FPR 0.0103
+random_forest,normal,1.000,0.993,0.997,4740,
+random_forest,udp_flood,0.994,1.000,0.997,164,
+random_forest,reg_storm,0.903,1.000,0.949,288,
+random_forest,scan,1.000,1.000,1.000,208,
+random_forest,exactitude / F1 macro,0.994,,0.986,5400,SYNTHETIQUE

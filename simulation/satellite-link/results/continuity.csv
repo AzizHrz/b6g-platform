@@ -1,0 +1,3 @@
+t_s,from,to,kind,segment,interruption_ms,throughput_before_mbps,throughput_after_mbps,delay_before_ms,delay_after_ms,loss_before_pct,loss_after_pct,mbit_lost_in_interruption
+200,terrestrial,leo-0,terrestrial_leo,periurbain,50,40.0,15.6,4.0,6.32,0.3,2.91,0.778
+425,leo-0,leo-1,leo_leo,rural,30,19.4,20.6,5.6,5.43,0.91,0.29,0.582

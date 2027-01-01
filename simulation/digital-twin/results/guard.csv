@@ -1,0 +1,6 @@
+decision,approved,applied_actions,state_changed,reason
+"baisse v2x a 3,2 Mbit/s (charge 3)",False,0,False,refuse par le jumeau : nouvelle violation de SLA (v2x.latency_ms_p95=44.57 > 20; v2x.loss_ratio=0.00295 > 0.001)
+v2x 20 -> 40 sous surcharge,True,1,True,validee par le jumeau
+"miot 5 -> 0,6 de jour",False,0,False,refuse par le jumeau : nouvelle violation de SLA (miot.loss_ratio=0.25483 > 0.05)
+embb 60 -> 25 de jour (charge 45),False,0,False,refuse par le jumeau : nouvelle violation de SLA (embb.latency_ms_p95=177.3 > 100; embb.loss_ratio=0.4388 > 0.01)
+coupure de la slice v2x,False,0,False,refuse par le jumeau : nouvelle violation de SLA (v2x.availability=0.0 > 1.0)

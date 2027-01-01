@@ -1,0 +1,68 @@
+id: D4
+name: handover_log
+version: 1.0.0
+producer: I2.2 / intelligence/datasets/pipeline.py
+created_at: '2026-12-08T04:56:01Z'
+source: samples/handover_log.csv (producteur I2.1) - échantillon synthétique (graine
+  42), à remplacer par le producteur
+realism: SIMULE
+file: handover_log.parquet
+sha256: 23a6ee78a46a62311deac418ef352660f96c23338407048e82f6c06b8d494bd6
+rows: 100
+schema:
+- column: t_s
+  type: float
+- column: run_id
+  type: string
+- column: ue_id
+  type: string
+- column: strategy
+  type: category
+  values:
+  - a3
+  - a3_ttt
+  - predictive
+- column: source_cell
+  type: string
+- column: target_cell
+  type: string
+- column: interruption_ms
+  type: float
+- column: rsrp_source_dbm
+  type: float
+- column: rsrp_target_dbm
+  type: float
+- column: ping_pong
+  type: bool
+- column: interruption_over_median
+  type: float
+- column: rsrp_gain_db
+  type: float
+- column: interruption_over_median_z
+  type: float
+- column: rsrp_gain_db_z
+  type: float
+- column: split
+  type: category
+  values:
+  - train
+  - val
+  - test
+  - embargo
+time_range:
+  start_s: 0.0
+  end_s: 247.5
+split:
+  method: temporal
+  fractions:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  embargo_s: 0.0
+  train_end: 172.5
+  val_end: 210.0
+  counts:
+    train: 70
+    val: 15
+    test: 15
+    embargo: 0

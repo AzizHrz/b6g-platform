@@ -1,0 +1,3 @@
+deployment,tier_before,tier_target,dry_run_http,apply_http,tier_after,verified
+b6g-edge-infer,edge,fog,200,200,fog,True
+b6g-echo-app,edge,edge,200,200,edge,True
