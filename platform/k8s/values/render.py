@@ -1,4 +1,4 @@
-"""Valeurs Helm d'Open5GS et de UERANSIM dans k3d (T08.2), générées depuis config/scenario.yaml.
+"""Valeurs Helm d'Open5GS et de UERANSIM dans k3d, générées depuis config/scenario.yaml.
 
     .venv/bin/python platform/k8s/values/render.py        (appelé par make k8s-core)
 

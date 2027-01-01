@@ -1,4 +1,4 @@
-# Registre d'images local (T01.5) sur le port 5000.
+# Registre d'images local sur le port 5000.
 .PHONY: up-registry down-registry registry-check
 
 up-registry:

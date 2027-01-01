@@ -1,4 +1,4 @@
-"""Atelier 3 (T03.3) : décodage des captures NGAP, NAS-5GS, PFCP, GTP-U et SBI par tshark.
+"""Décodage des captures NGAP, NAS-5GS, PFCP, GTP-U et SBI par tshark.
 
     .venv/bin/python experiments/connectivity-baseline/decode_captures.py [--pcap-dir ~/b6g-data/a03/pcap]
 

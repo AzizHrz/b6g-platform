@@ -1,4 +1,4 @@
-"""Atelier 19 (T19.3) — classifieur ISAC véhicule / piéton à partir du jeu `isac_obs`. SIMULÉ.
+"""Classifieur ISAC véhicule / piéton à partir du jeu `isac_obs`. SIMULÉ.
 
     python intelligence/isac/classifier.py
 
@@ -58,7 +58,7 @@ def main() -> None:
     cm = confusion_matrix(yte, ypred)
     np.savetxt(OUT / "confusion.csv", cm, fmt="%d", delimiter=",",
                header="pred_pieton,pred_vehicule", comments="")
-    print(f"A19 classifieur : exactitude globale {rows[-1]['accuracy']} ; par SNR "
+    print(f"Classifieur ISAC : exactitude globale {rows[-1]['accuracy']} ; par SNR "
           f"{[(r['snr_db'], r['accuracy']) for r in rows[:-1]]}")
 
 

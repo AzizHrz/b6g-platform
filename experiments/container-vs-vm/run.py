@@ -1,4 +1,4 @@
-"""Atelier 9 — même UPF (slice miot) en machine virtuelle et en conteneur : démarrage, RAM, CPU, débit (T09.3).
+"""Même UPF (slice miot) en machine virtuelle et en conteneur : démarrage, RAM, CPU, débit.
 
     .venv/bin/python experiments/container-vs-vm/run.py [--reps 3] [--duration 15]
 
@@ -149,7 +149,7 @@ def main() -> None:
     rows += measure(sc, "conteneur", cont_usage, args.reps, args.duration, boot)
     # 3. Retour à l'état nominal : limitation du scénario réappliquée par l'Actionneur
     bw = next(s["bandwidth"] for s in sc["slices"] if s["id"] == "miot")
-    act(sc, bw["rate_mbps"], bw["ceil_mbps"], "atelier 9 : limitation du scénario sur l'UPF conteneurisée")
+    act(sc, bw["rate_mbps"], bw["ceil_mbps"], "expérience container-vs-vm : limitation du scénario sur l'UPF conteneurisée")
     out = HERE / "results" / "vm_vs_container.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:

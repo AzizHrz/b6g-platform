@@ -1,4 +1,4 @@
-"""Atelier 20 (T20.3) — fidélité du jumeau : prédiction vs observation sur ≥10 modifications. SIMULÉ.
+"""Fidélité du jumeau : prédiction vs observation sur ≥10 modifications. SIMULÉ.
 
     .venv/bin/python experiments/digital-twin/run.py            # replay (référence M/D/1, hors plateforme)
     .venv/bin/python experiments/digital-twin/run.py --live     # via Actionneur :8081 + Prometheus :9090
@@ -125,7 +125,7 @@ def main() -> None:
     mape_all = sum(r["error_pct"] for r in rows) / len(rows)
     mape_stable = (sum(stable) / len(stable)) if stable else float("nan")
     mode = "live" if args.live else "replay (référence perturbée, SIMULÉ)"
-    print(f"A20 [{mode}] : {len(rows)} modifications ; MAPE global {mape_all:.1f} % ; "
+    print(f"Jumeau [{mode}] : {len(rows)} modifications ; MAPE global {mape_all:.1f} % ; "
           f"MAPE régime stable {mape_stable:.1f} % sur {len(stable)} points (cible <15 %) ; "
           f"calibration = {calib.get('source')}")
 

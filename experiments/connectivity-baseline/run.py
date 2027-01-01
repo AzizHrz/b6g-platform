@@ -1,4 +1,4 @@
-"""Atelier 3 — tableau de référence par slice (T03.2) : débit, RTT moyen et p95, perte, temps d'attachement.
+"""Tableau de référence par slice : débit, RTT moyen et p95, perte, temps d'attachement.
 
     .venv/bin/python experiments/connectivity-baseline/run.py [--reps 3]
 

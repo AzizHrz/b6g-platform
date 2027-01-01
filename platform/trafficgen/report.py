@@ -1,4 +1,4 @@
-"""Outils communs aux expériences des ateliers : écriture measure.v1 (D2) et lecture de Prometheus (noms b6g_*)."""
+"""Outils communs aux expériences : écriture measure.v1 (D2) et lecture de Prometheus (noms b6g_*)."""
 from __future__ import annotations
 
 import csv

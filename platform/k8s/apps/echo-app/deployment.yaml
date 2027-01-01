@@ -1,4 +1,4 @@
-# b6g-echo-app (T08.4) : déploiement sur le niveau Cloud, image du registre local (I-12)
+# b6g-echo-app : déploiement sur le niveau Cloud, image du registre local (I-12)
 apiVersion: apps/v1
 kind: Deployment
 metadata:

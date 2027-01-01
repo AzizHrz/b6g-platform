@@ -1,4 +1,4 @@
-# Cluster k3d « b6g » (M06, T08.2) : 1 serveur, 3 agents étiquetés par niveau (config/scenario.yaml § tiers).
+# Cluster k3d « b6g » : 1 serveur, 3 agents étiquetés par niveau (config/scenario.yaml § tiers).
 #   make up-k8s    (k3d cluster create --config platform/k8s/cluster.yaml)
 # Nœuds : k3d-b6g-server-0, k3d-b6g-agent-0 (edge), k3d-b6g-agent-1 (fog), k3d-b6g-agent-2 (cloud).
 apiVersion: k3d.io/v1alpha5

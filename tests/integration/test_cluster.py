@@ -1,11 +1,11 @@
-"""Jalon INT3 : cluster k3d à trois niveaux, edge-infer déployé, Actionneur v2, catalogue des données.
+"""Validation du cluster : cluster k3d à trois niveaux, edge-infer déployé, Actionneur v2, catalogue des données.
 
-Critère (plan maître § 9.3) : CT-09, CT-10 et test_int3. Demande la plateforme et le cluster :
+Critère : CT-09, CT-10 et ce fichier. Demande la plateforme et le cluster :
     make up-core up-obs up-actuator up-k8s k8s-connect k8s-namespaces k8s-obs
     kubectl apply -k platform/k8s/apps/echo-app ; kubectl apply -k platform/k8s/apps/edge-infer-edge
     .venv/bin/pytest -m int tests/integration/test_cluster.py
 Chaque action v2 est appliquée sur la plateforme réelle puis vérifiée par son effet, et l'état initial est rétabli.
-L'image edge-infer est la version de remplacement (MAQUETTE) tant que l'équipe 2 n'a pas livré la sienne.
+L'image edge-infer est la version de remplacement (MAQUETTE) tant que le volet simulation et IA n'a pas livré la sienne.
 """
 from __future__ import annotations
 
@@ -184,4 +184,4 @@ def test_metriques_k8s_et_liens(sc):
 def test_catalogue_des_donnees():
     cat = ROOT / "datasets" / "catalog.yaml"
     if not cat.exists():
-        pytest.skip("datasets/catalog.yaml : livrable de l'équipe 2 (M18), pas encore fourni")
+        pytest.skip("datasets/catalog.yaml : attendu du volet simulation et IA, pas encore fourni")

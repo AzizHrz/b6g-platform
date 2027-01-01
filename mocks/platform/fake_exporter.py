@@ -1,6 +1,6 @@
 """Mock I-02 : publie les 16 métriques b6g_* avec des profils de journée, et une mini API Prometheus.
 
-Réalisme : SYNTHÉTIQUE. Sert tant que la plateforme réelle (INT1) n'est pas disponible.
+Réalisme : SYNTHÉTIQUE. Sert tant que la plateforme réelle n'est pas disponible.
 
     uvicorn mocks.platform.fake_exporter:app --port 9100
     curl localhost:9100/metrics

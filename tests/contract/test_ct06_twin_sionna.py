@@ -1,4 +1,4 @@
-"""CT-06 (jumeau réel, atelier 20) : le service I-06 calibré par Sionna respecte le contrat.
+"""CT-06 (jumeau réel, expérience digital-twin) : le service I-06 calibré par Sionna respecte le contrat.
 
 Même propriété que le mock (whatif valide pour les 5 snapshots, plus de débit -> moins de latence), mais sur
 `intelligence.services.twin` qui remplace `mocks.intelligence.mock_twin`. Le service ne charge pas Sionna

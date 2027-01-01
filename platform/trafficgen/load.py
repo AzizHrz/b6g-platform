@@ -1,4 +1,4 @@
-"""Générateur de charge trafficgen (M02, T04.2 / T06.3) : trafics simultanés des UEs selon les profils du scénario.
+"""Générateur de charge trafficgen : trafics simultanés des UEs selon les profils du scénario.
 
 Chaque UE lance iperf3 vers son propre port du serveur `iperf` (IPERF_BASE_PORT + index d'UE), à travers son
 interface uesimtunK, donc à travers gNB, GTP-U et l'UPF de sa slice. En parallèle, un `ping` par UE vers la

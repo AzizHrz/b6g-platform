@@ -1,4 +1,4 @@
-# Radar OFDM monostatique gNB-RSU (atelier 19, ISAC). Réalisme : SIMULÉ.
+# Radar OFDM monostatique gNB-RSU (expérience sensing, ISAC). Réalisme : SIMULÉ.
 # Forme d'onde OFDM 5G NR mmWave (numérologie μ=3), traitement radar par carte distance-Doppler.
 carrier_hz: 28.0e+9           # porteuse mmWave 28 GHz (bonne résolution radar pour V2X)
 bandwidth_hz: 100.0e+6        # bande -> résolution distance c/(2B) ≈ 1,5 m

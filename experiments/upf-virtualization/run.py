@@ -1,11 +1,11 @@
-"""Atelier 7 — UPF virtualisée : ressources selon le nombre de vCPU (T07.3).
+"""UPF virtualisée : ressources selon le nombre de vCPU.
 
     .venv/bin/python experiments/upf-virtualization/run.py [--reps 3] [--duration 15]
 
 Prérequis : VM upf-miot-vm active (make up-vm), conteneur upf-miot arrêté, UEs miot attachés à travers la VM.
 Pour 1, 2 et 4 vCPU (changement à froid : setvcpus --config, redémarrage) : 3 répétitions de 15 s de TCP descendant sans
 limite sur les 10 UEs miot ; CPU de la VM (virsh domstats, temps CPU total), mémoire résidente du processus QEMU.
-Produit results/vm_resources.csv (colonnes M05 : ts, config, vcpu, cpu_ratio, memory_bytes, throughput_mbps,
+Produit results/vm_resources.csv (colonnes : ts, config, vcpu, cpu_ratio, memory_bytes, throughput_mbps,
 downtime_ms) et figures/vm_resources.png. Réalisme : ÉMULÉ.
 """
 from __future__ import annotations
@@ -137,7 +137,7 @@ def figure(rows: list[dict]) -> None:
     for a in ax:
         a.set_xlabel("vCPU")
         a.grid(alpha=0.3, axis="y")
-    fig.suptitle("Atelier 7 — UPF miot virtualisée (ÉMULÉ)", fontsize=10)
+    fig.suptitle("UPF miot virtualisée (ÉMULÉ)", fontsize=10)
     fig.tight_layout()
     (HERE / "figures").mkdir(exist_ok=True)
     fig.savefig(HERE / "figures" / "vm_resources.png", dpi=120)

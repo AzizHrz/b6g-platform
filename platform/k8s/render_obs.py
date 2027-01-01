@@ -1,4 +1,4 @@
-"""Collecte Prometheus du cluster k3d (T08.3) : configuration générée depuis config/scenario.yaml.
+"""Collecte Prometheus du cluster k3d : configuration générée depuis config/scenario.yaml.
 
     .venv/bin/python platform/k8s/render_obs.py        (appelé par make k8s-obs)
 

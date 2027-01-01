@@ -1,4 +1,4 @@
-# Compte de service en lecture seule pour la collecte Prometheus (T08.3) : métriques des nœuds, des services et des pods
+# Compte de service en lecture seule pour la collecte Prometheus : métriques des nœuds, des services et des pods
 # via le proxy de l'API Kubernetes. Aucun droit d'écriture.
 apiVersion: v1
 kind: ServiceAccount

@@ -1,4 +1,4 @@
-"""Atelier 15 (T15.2) — carte radio (REM) du corridor par tracé de rayons Sionna RT. SIMULÉ.
+"""Carte radio (REM) du corridor par tracé de rayons Sionna RT. SIMULÉ.
 
 À lancer dans le venv Sionna :
     ~/b6g-sim/sionna-venv/bin/python intelligence/sim/handover/rem_sionna.py

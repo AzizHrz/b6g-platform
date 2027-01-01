@@ -1,4 +1,4 @@
-"""b6g-echo-app (M07, T09.1) : application de test des ateliers 8, 9 et 10.
+"""b6g-echo-app : application de test des expériences kubernetes-core, container-vs-vm et edge-fog-cloud.
 
     GET /echo?size=N     renvoie N octets (défaut 64)
     GET /work?ms=M       consomme M ms de calcul (charge CPU pour l'auto-scaling)

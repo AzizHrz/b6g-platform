@@ -1,6 +1,6 @@
 """b6g-edge-infer, version de remplacement (MAQUETTE) conforme au contrat I-10 (contracts/openapi/edge-infer.yaml).
 
-Sert à valider le chemin de déploiement et CT-09 en attendant l'image du modèle de l'équipe 2 (M20) : la « prédiction »
+Sert à valider le chemin de déploiement et CT-09 en attendant l'image du modèle du volet simulation et IA : la « prédiction »
 est une règle à seuils, pas un modèle appris. Réalisme : MAQUETTE.
 
     GET  /v1/health     {"status": "ok", ...}

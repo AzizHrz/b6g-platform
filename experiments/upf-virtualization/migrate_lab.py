@@ -1,4 +1,4 @@
-"""Atelier 7 (T07.4) : migration à chaud QEMU entre deux hyperviseurs locaux, interruption mesurée par ping continu.
+"""Migration à chaud QEMU entre deux hyperviseurs locaux, interruption mesurée par ping continu.
 
 Exécuté dans le conteneur b6g/qemu-lab (platform/vm/qemu-lab), lancé par experiments/upf-virtualization/run_migration.sh :
   - pont interne br0 (10.10.0.1/24) et deux interfaces tap, une par hyperviseur ;

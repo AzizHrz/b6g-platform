@@ -1,4 +1,4 @@
-"""Kubeconfig restreint de l'équipe 2 (M06, INT3) : jeton du compte b6g-equipe2 (droits limités à b6g-edge|fog|cloud).
+"""Kubeconfig restreint du volet simulation et IA : jeton du compte b6g-equipe2 (droits limités à b6g-edge|fog|cloud).
 
     .venv/bin/python platform/k8s/restricted_kubeconfig.py [--server https://b6g-plat:6443] [--days 30]
     (ou : make k8s-restricted-kubeconfig)

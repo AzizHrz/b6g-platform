@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Atelier 7 (T07.4) : lance le laboratoire QEMU (deux hyperviseurs) et la mesure de 3 migrations à chaud.
+# Lance le laboratoire QEMU (deux hyperviseurs) et la mesure de 3 migrations à chaud.
 # Prérequis : image de base ~/b6g-data/vm/jammy-server-cloudimg-amd64.img ; image b6g/qemu-lab:0.1.0
 #   docker build -t b6g/qemu-lab:0.1.0 platform/vm/qemu-lab
 set -euo pipefail

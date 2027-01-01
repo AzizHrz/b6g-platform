@@ -1,13 +1,13 @@
-"""Atelier 6 — Network Slicing dynamique : plafonds par slice, charge différenciée, statique contre dynamique.
+"""Network Slicing dynamique : plafonds par slice, charge différenciée, statique contre dynamique.
 
     .venv/bin/python experiments/dynamic-slicing/run.py [--load-duration 60] [--overload-duration 90]
 
 Prérequis : make up-core up-obs up-actuator up-probes (le slice-autoscaler est lancé et arrêté par ce script).
 Réalisme : ÉMULÉ. Produit :
-    results/slicing.csv          T06.2 : débit mesuré de chaque slice contre son plafond (± 10 %)
-    results/load.csv             T06.3 : séries par slice (débit, latence p95, perte, limite) sous trafics différenciés
-    results/compare.csv          T06.5 : synthèse statique / dynamique (latence p95 v2x sous surcharge)
-    results/compare_series.csv   T06.5 : séries temporelles des deux modes
+    results/slicing.csv          débit mesuré de chaque slice contre son plafond (± 10 %)
+    results/load.csv             séries par slice (débit, latence p95, perte, limite) sous trafics différenciés
+    results/compare.csv          synthèse statique / dynamique (latence p95 v2x sous surcharge)
+    results/compare_series.csv   séries temporelles des deux modes
     results/autoscaler.log       décisions du slice-autoscaler pendant le mode dynamique
     figures/*.png
 """
@@ -50,7 +50,7 @@ def act(target: str, rate: float, ceil: float, reason: str) -> dict:
 
 def reset(sc: dict) -> None:
     for s in sc["slices"]:
-        act(s["id"], s["bandwidth"]["rate_mbps"], s["bandwidth"]["ceil_mbps"], "atelier 6 : valeurs du scénario")
+        act(s["id"], s["bandwidth"]["rate_mbps"], s["bandwidth"]["ceil_mbps"], "expérience dynamic-slicing : valeurs du scénario")
 
 
 def saturate(sc: dict, ues: list, slice_id: str, duration: int) -> float:
@@ -76,7 +76,7 @@ def t062_slicing(sc: dict, ues: list, duration: int) -> list[dict]:
         sid, bw = s["id"], s["bandwidth"]
         for label, rate, ceil in (("scenario", bw["rate_mbps"], bw["ceil_mbps"]),
                                   ("consigne/2", bw["rate_mbps"] / 2, bw["ceil_mbps"] / 2)):
-            act(sid, rate, ceil, f"atelier 6 : vérification du plafond ({label})")
+            act(sid, rate, ceil, f"expérience dynamic-slicing : vérification du plafond ({label})")
             time.sleep(2)
             udp = udp_probe(sc, ues, sid, ceil, duration)
             time.sleep(2)
@@ -86,8 +86,8 @@ def t062_slicing(sc: dict, ues: list, duration: int) -> list[dict]:
                         "debit_udp_mbps": round(udp, 3), "ecart_relatif_udp": round(ecart, 4),
                         "conforme_10pct": abs(ecart) <= 0.10,
                         "goodput_tcp_10ues_mbps": round(tcp, 3), "ecart_relatif_tcp": round((tcp - ceil) / ceil, 4)})
-            print("T06.2", out[-1], flush=True)
-        act(sid, bw["rate_mbps"], bw["ceil_mbps"], "atelier 6 : retour aux valeurs du scénario")
+            print("plafond", out[-1], flush=True)
+        act(sid, bw["rate_mbps"], bw["ceil_mbps"], "expérience dynamic-slicing : retour aux valeurs du scénario")
     return out
 
 
@@ -197,7 +197,7 @@ def main() -> None:
     ap.add_argument("--slicing-duration", type=int, default=10)
     ap.add_argument("--load-duration", type=int, default=60)
     ap.add_argument("--overload-duration", type=int, default=90)
-    ap.add_argument("--only", choices=["slicing"], help="ne lancer que la vérification des plafonds (T06.2)")
+    ap.add_argument("--only", choices=["slicing"], help="ne lancer que la vérification des plafonds")
     args = ap.parse_args()
     sc = scn.load()
     ues = load.list_ues(sc)
@@ -212,7 +212,7 @@ def main() -> None:
     report.write_csv(t063_load(sc, ues, args.load_duration), res_dir / "load.csv")
     time.sleep(15)
 
-    # T06.5 : statique (aucune adaptation), puis dynamique (slice-autoscaler actif)
+    # Statique (aucune adaptation), puis dynamique (slice-autoscaler actif)
     static_series, t_s0 = overload(sc, ues, args.overload_duration, "statique")
     summary = [summarize(sc, static_series, "statique", t_s0, args.overload_duration, [])]
     reset(sc)
@@ -236,7 +236,7 @@ def main() -> None:
                        for r in csv.DictReader(f)]
     figures(static_series + dyn_series, load_series)
     for row in summary:
-        print("T06.5", row, flush=True)
+        print("comparaison", row, flush=True)
 
 
 if __name__ == "__main__":

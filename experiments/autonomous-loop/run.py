@@ -1,4 +1,4 @@
-"""Atelier 26 — boucle autonome MAPE-K : démonstration (T26.4).
+"""Boucle autonome MAPE-K : démonstration.
 
     .venv/bin/python experiments/autonomous-loop/run.py [--iterations 10]
 
@@ -29,7 +29,7 @@ from act_learn import MapeK  # noqa: E402
 PROM, ACT = "http://127.0.0.1:9090", "http://127.0.0.1:8081"
 
 
-def act(params: dict, target: str = "v2x", reason: str = "atelier 26") -> None:
+def act(params: dict, target: str = "v2x", reason: str = "expérience autonomous-loop") -> None:
     body = json.dumps({"type": "slice.bandwidth", "target": target, "params": params, "reason": reason}).encode()
     req = urllib.request.Request(f"{ACT}/v1/actions", data=body, method="POST",
                                  headers={"Content-Type": "application/json", "X-B6G-Caller": "atelier-a26"})
@@ -60,13 +60,14 @@ def main() -> None:
                 "http://127.0.0.1:9091", sc, d8)
     try:
         # Dégradation : plafond v2x abaissé sous la charge offerte
-        act({"rate_mbps": 4, "ceil_mbps": 4}, reason="atelier 26 : dégradation (plafond v2x abaissé)")
+        act({"rate_mbps": 4, "ceil_mbps": 4}, reason="expérience autonomous-loop : dégradation (plafond v2x abaissé)")
         v2x_load(True)
         time.sleep(20)   # laisser la latence monter et la chaîne de mesure la voir
         rows = loop.run(args.iterations)
     finally:
         v2x_load(False)
-        act({"rate_mbps": init["rate_mbps"], "ceil_mbps": init["ceil_mbps"]}, reason="atelier 26 : retour au scénario")
+        act({"rate_mbps": init["rate_mbps"], "ceil_mbps": init["ceil_mbps"]},
+            reason="expérience autonomous-loop : retour au scénario")
     res_dir = HERE / "results"
     res_dir.mkdir(parents=True, exist_ok=True)
     cols = ["ts", "outcome", "violations", "actions", "decision_id", "rejected", "sla_ok_before", "sla_ok_after"]

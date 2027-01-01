@@ -1,4 +1,4 @@
-"""Simulation de mobilité et de handover sur le corridor (M12, atelier 15) — réalisme : SIMULÉ.
+"""Simulation de mobilité et de handover sur le corridor (expérience handover) — réalisme : SIMULÉ.
 
 Moteur indépendant de Sionna : il consomme la carte radio produite par `rem_sionna.py`
 (`rsrp_grid.npz` : grille x/y et RSRP en dBm de chaque cellule) et déroule la mobilité des UEs le long du
@@ -237,7 +237,7 @@ def main() -> None:
         w.writeheader()
         w.writerows(sweep)
 
-    print(f"A15 : {len(rows)} lignes stratégies, {len(d4)} handovers (D4), {len(sweep)} points de balayage")
+    print(f"Handover : {len(rows)} lignes stratégies, {len(d4)} handovers (D4), {len(sweep)} points de balayage")
 
 
 if __name__ == "__main__":

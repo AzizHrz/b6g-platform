@@ -1,6 +1,6 @@
-"""Jalon INT1 : plateforme v0 (3 slices, 30 UEs), métriques b6g_* réelles, Actionneur v1.
+"""Validation de la plateforme : plateforme v0 (3 slices, 30 UEs), métriques b6g_* réelles, Actionneur v1.
 
-Critère de passage (plan maître § 9.3) : CT-02 contre le vrai Prometheus et une action slice.bandwidth appliquée.
+Critère de passage : CT-02 contre le vrai Prometheus et une action slice.bandwidth appliquée.
 Demande la plateforme démarrée (make up-core up-obs up-actuator up-probes) :
 
     B6G_PROM_URL=http://b6g-plat:9090 B6G_ACTUATOR_URL=http://b6g-plat:8081 \\
@@ -28,16 +28,16 @@ PROM = os.environ.get("B6G_PROM_URL", "http://127.0.0.1:9090")
 ACT = os.environ.get("B6G_ACTUATOR_URL", "http://127.0.0.1:8081")
 H = {"X-B6G-Caller": "test_int1"}
 
-# Métriques I-02 dont le producteur n'existe pas encore à INT1 : jalon où elles apparaissent
+# Métriques I-02 dont le producteur n'appartient pas à la plateforme de base : brique qui les produit
 LATER = {
-    "b6g_k8s_replicas": "INT3 (kube-state-metrics, k3d)",
-    "b6g_app_request_latency_ms": "INT3 (echo-app / edge-infer)",
-    "b6g_energy_power_watts": "S6 (exporteur énergie M09)",
-    "b6g_energy_joules_total": "S6 (exporteur énergie M09)",
-    "b6g_loop_iterations_total": "INT5 (boucle M10)",
-    "b6g_security_alerts_total": "INT4+ (politique anomaly-reaction)",
+    "b6g_k8s_replicas": "cluster k3d (kube-state-metrics)",
+    "b6g_app_request_latency_ms": "applications (echo-app / edge-infer)",
+    "b6g_energy_power_watts": "exporteur énergie",
+    "b6g_energy_joules_total": "exporteur énergie",
+    "b6g_loop_iterations_total": "boucle autonome",
+    "b6g_security_alerts_total": "politique anomaly-reaction",
 }
-INT1_METRICS = [m for m in METRICS if m not in LATER]
+BASE_METRICS = [m for m in METRICS if m not in LATER]
 
 
 def query(expr: str) -> list[dict]:
@@ -90,7 +90,7 @@ def test_cibles_prometheus_actives():
     assert not down, down
 
 
-@pytest.mark.parametrize("metric", INT1_METRICS)
+@pytest.mark.parametrize("metric", BASE_METRICS)
 def test_ct02_reel_metrique_et_etiquettes(metric):
     if metric == "b6g_actions_total":
         action({"rate_mbps": 20, "ceil_mbps": 40}, reason="test_int1 : compteur d'actions")
@@ -103,8 +103,8 @@ def test_ct02_reel_metrique_et_etiquettes(metric):
 
 
 @pytest.mark.parametrize("metric", sorted(LATER))
-def test_ct02_metriques_des_jalons_suivants(metric):
-    pytest.skip(f"{metric} : producteur prévu à {LATER[metric]}")
+def test_ct02_metriques_hors_plateforme_de_base(metric):
+    pytest.skip(f"{metric} : producteur : {LATER[metric]}")
 
 
 def test_30_ues_et_10_sessions_par_slice(sc):
@@ -139,7 +139,7 @@ def test_action_slice_bandwidth_appliquee(sc):
 
 @pytest.mark.skipif(shutil.which("docker") is None, reason="mesure iperf3 seulement sur M1 (accès Docker)")
 def test_debit_mesure_suit_le_plafond(sc):
-    """T06.2 : débit descendant mesuré à ±10 % du plafond (ceil) après l'action."""
+    """Débit descendant mesuré à ±10 % du plafond (ceil) après l'action."""
     init = next(s["bandwidth"] for s in sc["slices"] if s["id"] == "v2x")
     ue_ip = subprocess.run(["docker", "exec", "ue-v2x", "sh", "-c",
                             "ip -o -4 addr show uesimtun0 | awk '{print $4}' | cut -d/ -f1"],

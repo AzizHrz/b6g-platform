@@ -1,13 +1,13 @@
-"""Atelier 4 — plusieurs UEs et services : trafics simultanés, mesures, congestion, adaptation (T04.2 à T04.4).
+"""Plusieurs UEs et services : trafics simultanés, mesures, congestion, adaptation.
 
     .venv/bin/python experiments/multi-ue-load/run.py [--duration 20]
 
 Prérequis : make up-core up-obs up-actuator up-probes. Réalisme : ÉMULÉ.
 Produit :
-    results/measures.csv   measure.v1, 30 UEs × 3 niveaux de charge (T04.2)
+    results/measures.csv   measure.v1, 30 UEs × 3 niveaux de charge
     results/summary.csv    synthèse par slice et par niveau (débit offert / servi, RTT, perte, CPU des NF)
-    results/adapt.csv      avant / après l'action slice.bandwidth sur la slice congestionnée (T04.4)
-    figures/*.png          débit, latence et CPU pendant l'expérience (T04.3)
+    results/adapt.csv      avant / après l'action slice.bandwidth sur la slice congestionnée
+    figures/*.png          débit, latence et CPU pendant l'expérience
 """
 from __future__ import annotations
 
@@ -95,7 +95,7 @@ def figures(t0: float, t1: float, marks: list[tuple[float, str]]) -> None:
         for t, label in marks:
             ax.axvline(t - t0, color="grey", linestyle=":", linewidth=1)
             ax.text(t - t0, ax.get_ylim()[1], label, fontsize=7, rotation=90, va="top", ha="right")
-        ax.set_title(f"{title} — atelier 4 (ÉMULÉ)")
+        ax.set_title(f"{title} (ÉMULÉ)")
         ax.set_xlabel("temps depuis le début de l'expérience (s)")
         ax.grid(alpha=0.3)
         ax.legend(fontsize=8)
@@ -116,7 +116,7 @@ def main() -> None:
     run_id = time.strftime("a04-%Y%m%dT%H%M%S")
     all_rows, summary, marks = [], [], []
     t_start = time.time()
-    # T04.2 : trois niveaux de charge, les 30 UEs simultanément
+    # Trois niveaux de charge, les 30 UEs simultanément
     for level, scale in LEVELS.items():
         marks.append((time.time(), level))
         t0 = time.time()
@@ -130,7 +130,7 @@ def main() -> None:
     report.write_measures(all_rows, HERE / "results" / "measures.csv")
     report.write_csv(summary, HERE / "results" / "summary.csv")
 
-    # T04.4 : slice la plus congestionnée au niveau fort (débit servi / offert le plus faible)
+    # Slice la plus congestionnée au niveau fort (débit servi / offert le plus faible)
     forte = [r for r in summary if r["niveau"] == "forte"]
     worst = min(forte, key=lambda r: r["debit_servi_mbps"] / r["debit_offert_mbps"])
     target = worst["slice"]
@@ -144,7 +144,8 @@ def main() -> None:
     time.sleep(args.pause)
     marks.append((time.time(), f"action {target}"))
     res = act({"rate_mbps": new_rate, "ceil_mbps": new_ceil}, target,
-              f"atelier 4 : congestion {target} ({worst['debit_servi_mbps']} / {worst['debit_offert_mbps']} Mbit/s)")
+              f"expérience multi-ue-load : congestion {target} "
+              f"({worst['debit_servi_mbps']} / {worst['debit_offert_mbps']} Mbit/s)")
     print("action", res["previous"], "->", res["current"])
     bw = {**init, target: {"rate_mbps": new_rate, "ceil_mbps": new_ceil}}
     try:
@@ -155,7 +156,7 @@ def main() -> None:
         adapt.append({"phase": "apres", **{k: after[k] for k in adapt[0] if k != "phase"}})
         all_rows += rows
     finally:
-        act(init[target], target, "atelier 4 : retour aux valeurs du scénario")
+        act(init[target], target, "expérience multi-ue-load : retour aux valeurs du scénario")
         marks.append((time.time(), "retour"))
     report.write_measures(all_rows, HERE / "results" / "measures.csv")
     report.write_csv(adapt, HERE / "results" / "adapt.csv")

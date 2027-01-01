@@ -1,9 +1,9 @@
-"""Jalon INT4 : registre Fabric réel (CT-07 réel), rejeu NTN par l'Actionneur, captures de sécurité D7.
+"""Validation du registre et de la sécurité : Fabric réel (CT-07), rejeu NTN par l'Actionneur, captures D7.
 
-Critère (plan maître § 9.3) : CT-07 réel et test_int4. Demande :
+Critère : CT-07 réel et ce fichier. Demande :
     make up-core up-obs up-actuator up-ledger ; Actionneur démarré avec B6G_LEDGER_URL=http://127.0.0.1:8082
     .venv/bin/pytest -m int tests/integration/test_ledger_security.py
-Le rejeu NTN utilise l'échantillon SYNTHÉTIQUE datasets/samples/ntn_profile.csv tant que l'équipe 2 n'a pas livré
+Le rejeu NTN utilise l'échantillon SYNTHÉTIQUE datasets/samples/ntn_profile.csv tant que le volet simulation et IA n'a pas livré
 son outil de rejeu (intelligence/ntn/replay.py) : le test vérifie le chemin plateforme (Actionneur -> lien gNB).
 """
 from __future__ import annotations
@@ -109,7 +109,7 @@ def test_rejeu_ntn_par_l_actionneur():
 def test_captures_securite_d7():
     man = ROOT / "datasets" / "raw" / "security" / "labels.manifest.yaml"
     if not man.exists():
-        pytest.skip("D7 non encore produit (T27.2, laboratoire isolé b6g-lab)")
+        pytest.skip("D7 non encore produit (laboratoire isolé b6g-lab)")
     res = subprocess.run([str(ROOT / ".venv" / "bin" / "python"), str(ROOT / "tools" / "validate_dataset.py"), str(man)],
                          capture_output=True, text=True)
     assert res.returncode == 0, res.stdout + res.stderr

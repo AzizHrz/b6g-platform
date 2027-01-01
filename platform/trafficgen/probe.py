@@ -1,4 +1,4 @@
-"""Sondes trafficgen (M02, T03.2) : latence et perte par slice, publiées dans la Pushgateway (I-02).
+"""Sondes trafficgen : latence et perte par slice, publiées dans la Pushgateway (I-02).
 
 Toutes les `--period` secondes, pour chaque slice : `ping` depuis le premier UE de la slice (interface
 uesimtun0 du conteneur ue-<slice>) vers la passerelle de son UPF (première adresse du sous-réseau).

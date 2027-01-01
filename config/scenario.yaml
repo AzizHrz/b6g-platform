@@ -22,7 +22,7 @@ slices:
     subnet: 10.46.0.0/16
     smf: smf-v2x
     upf: upf-v2x
-    five_qi: 83    # si refusé par la WebUI Open5GS : 1 (à vérifier en T03.1)
+    five_qi: 83    # si refusé par la WebUI Open5GS : 1 (à vérifier au premier démarrage du cœur)
     sla: {latency_ms_p95_max: 20, throughput_mbps_min: 2, loss_ratio_max: 0.001}
     bandwidth: {rate_mbps: 20, ceil_mbps: 40}
   - id: miot   # capteurs de bord de route et drones

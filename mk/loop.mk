@@ -1,4 +1,4 @@
-# Boucle de slicing dynamique (M10 v0, T06.4) : slice-autoscaler à seuils, période 5 s.
+# Boucle de slicing dynamique : slice-autoscaler à seuils, période 5 s.
 .PHONY: up-autoscaler stop-autoscaler up-mocks-ia stop-mocks-ia up-loop stop-loop
 
 up-autoscaler:
@@ -9,7 +9,7 @@ up-autoscaler:
 stop-autoscaler:
 	@if [ -f .run/autoscaler.pid ]; then kill $$(cat .run/autoscaler.pid) 2>/dev/null; rm -f .run/autoscaler.pid; fi; echo "slice-autoscaler arrêté"
 
-# Mocks d'intelligence de l'équipe 2 (jusqu'à INT5) : Décision :8090, Jumeau :8091 (atelier 26)
+# Mocks d'intelligence (en attendant les services réels) : Décision :8090, Jumeau :8091 (expérience autonomous-loop)
 up-mocks-ia:
 	@mkdir -p .run
 	$(BIN)/uvicorn mocks.intelligence.mock_decision:app --port 8090 > .run/mock_decision.log 2>&1 & echo $$! > .run/mock_decision.pid
@@ -19,7 +19,7 @@ up-mocks-ia:
 stop-mocks-ia:
 	@for n in mock_decision mock_twin; do if [ -f .run/$$n.pid ]; then kill $$(cat .run/$$n.pid) 2>/dev/null; rm -f .run/$$n.pid; fi; done; echo "Mocks IA arrêtés"
 
-# Boucle MAPE-K complète (M10, atelier 26)
+# Boucle MAPE-K complète (expérience autonomous-loop)
 up-loop:
 	@mkdir -p .run
 	$(BIN)/python platform/loop/act_learn.py --iterations $${ITERATIONS:-10} > .run/loop.log 2>&1 & echo $$! > .run/loop.pid

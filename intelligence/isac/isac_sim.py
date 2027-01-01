@@ -1,4 +1,4 @@
-"""Atelier 19 (T19.2) — radar OFDM monostatique gNB-RSU (ISAC) par Sionna PHY. SIMULÉ.
+"""Radar OFDM monostatique gNB-RSU (ISAC) par Sionna PHY. SIMULÉ.
 
 À lancer dans le venv Sionna :
     ~/b6g-sim/sionna-venv/bin/python intelligence/isac/isac_sim.py
@@ -156,7 +156,7 @@ def main() -> None:
             p["comm_throughput_loss"] = sensing_duty
             w.writerow(p)
     summary = [(p["snr_db"], p["rmse_range_m"], p["rmse_speed_mps"]) for p in perf]
-    print(f"A19 ISAC : {len(df_obs)} observations ({OBS.name}), perf (snr, rmse_dist, rmse_vit) par SNR {summary}")
+    print(f"ISAC : {len(df_obs)} observations ({OBS.name}), perf (snr, rmse_dist, rmse_vit) par SNR {summary}")
 
 
 if __name__ == "__main__":

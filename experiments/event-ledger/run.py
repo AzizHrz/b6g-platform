@@ -1,4 +1,4 @@
-"""Atelier 21 — registre Hyperledger Fabric : 100 événements inscrits et vérifiés (T21.3), coûts à 1, 10 et 50 tx/s (T21.4).
+"""Registre Hyperledger Fabric : 100 événements inscrits et vérifiés, coûts à 1, 10 et 50 tx/s.
 
     .venv/bin/python experiments/event-ledger/run.py [--duration 30]
 
@@ -128,7 +128,7 @@ def figure(cost: list[dict]) -> None:
     for a in ax:
         a.set_xlabel("débit demandé (tx/s)")
         a.grid(alpha=0.3, axis="y")
-    fig.suptitle("Atelier 21 — coût du registre Hyperledger Fabric (ÉMULÉ)", fontsize=10)
+    fig.suptitle("Coût du registre Hyperledger Fabric (ÉMULÉ)", fontsize=10)
     fig.tight_layout()
     (HERE / "figures").mkdir(exist_ok=True)
     fig.savefig(HERE / "figures" / "cost.png", dpi=120)
@@ -142,12 +142,12 @@ def main() -> None:
     verified = t213_record_and_verify(100)
     write(verified, "events_verified.csv")
     ok = sum(1 for r in verified if r["hash_match"] and r["endorsements"] == "Org1MSP+Org2MSP")
-    print(f"T21.3 : {ok}/100 événements inscrits, vérifiés et endossés par Org1 et Org2", flush=True)
+    print(f"{ok}/100 événements inscrits, vérifiés et endossés par Org1 et Org2", flush=True)
     cost = []
     for rate in (1, 10, 50):
         time.sleep(10)
         cost.append(load(rate, args.duration))
-        print("T21.4", cost[-1], flush=True)
+        print("coût", cost[-1], flush=True)
     write(cost, "cost.csv")
     figure(cost)
 

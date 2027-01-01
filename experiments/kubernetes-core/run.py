@@ -1,4 +1,4 @@
-"""Atelier 8 — mise à l'échelle manuelle puis auto-scaling HPA de b6g-echo-app (T08.4).
+"""Mise à l'échelle manuelle puis auto-scaling HPA de b6g-echo-app.
 
     .venv/bin/python experiments/kubernetes-core/run.py
 

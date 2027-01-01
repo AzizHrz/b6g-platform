@@ -1,4 +1,4 @@
-// Chaincode eventlog (M08, T21.2) : registre des événements b6g.event.v1 (I-08) de la plateforme B6G.
+// Chaincode eventlog : registre des événements b6g.event.v1 (I-08) de la plateforme B6G.
 //
 // Chaque événement est inscrit tel que reçu (texte JSON d'origine), sous la clé event_id, après contrôle :
 // champs obligatoires, type autorisé, unicité, et empreinte payload_sha256 = SHA-256 du JSON canonique de payload.

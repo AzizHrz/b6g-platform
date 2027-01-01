@@ -1,7 +1,7 @@
 """API Actionneur v1 (contracts/openapi/actuator.yaml).
 
     uvicorn b6g_actuator.app:app --port 8081
-    B6G_ACTUATOR_BACKEND=memory   (INT0 ; tc à partir d'INT1)
+    B6G_ACTUATOR_BACKEND=memory   (tests et mocks ; tc sur la plateforme réelle)
     B6G_LEDGER_URL=http://127.0.0.1:8082   (sinon les événements restent dans la file locale)
 """
 from __future__ import annotations
@@ -81,7 +81,7 @@ def create_app(sc: dict | None = None, backend: str | None = None, ledger_url: s
         if action["type"] in EVENT_TYPE:
             evts.append(events.make("actuator", EVENT_TYPE[action["type"]],
                                     {"target": action["target"], **action["params"]}))
-        # Remise asynchrone (plan maître § 6.6) : file locale vidée par un fil dédié, l'action n'attend pas le registre
+        # Remise asynchrone : file locale vidée par un fil dédié, l'action n'attend pas le registre
         with app.state.outbox_lock:
             app.state.outbox.extend(evts)
         app.state.outbox_ready.set()
@@ -157,7 +157,7 @@ def create_app(sc: dict | None = None, backend: str | None = None, ledger_url: s
     async def actions(request: Request, dry_run: bool = False, x_b6g_caller: str | None = Header(None)):
         try:
             if not x_b6g_caller:
-                raise ActionError(400, "En-tête X-B6G-Caller manquant", "obligatoire (§ 6.2)")
+                raise ActionError(400, "En-tête X-B6G-Caller manquant", "obligatoire")
             return run(await _body(request), dry_run, x_b6g_caller)
         except ActionError as e:
             return problem(e)
@@ -166,7 +166,7 @@ def create_app(sc: dict | None = None, backend: str | None = None, ledger_url: s
     async def batch(request: Request, dry_run: bool = False, x_b6g_caller: str | None = Header(None)):
         try:
             if not x_b6g_caller:
-                raise ActionError(400, "En-tête X-B6G-Caller manquant", "obligatoire (§ 6.2)")
+                raise ActionError(400, "En-tête X-B6G-Caller manquant", "obligatoire")
             body = await _body(request)
             acts = body.get("actions") if isinstance(body, dict) else None
             if not isinstance(acts, list) or len(acts) > 10:

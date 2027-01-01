@@ -3,7 +3,7 @@
 #   2. modifier uniquement params.env (app, image, tier, port, node_port, cpu_request, memory_request)
 #      et la ligne « namespace » (b6g-edge | b6g-fog | b6g-cloud) ;
 #   3. kubectl apply -k <dossier>   (contrôle préalable : kubectl apply -k <dossier> --dry-run=server, CT-10).
-# Écart au plan : pas de ServiceMonitor (opérateur Prometheus absent) ; collecte par les annotations prometheus.io/*.
+# Choix : pas de ServiceMonitor (opérateur Prometheus absent) ; collecte par les annotations prometheus.io/*.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: b6g-edge

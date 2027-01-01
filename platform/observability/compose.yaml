@@ -1,4 +1,4 @@
-# Pile d'observabilité (M03, W1.3). Prometheus lit les NF Open5GS sur le réseau b6g-core,
+# Pile d'observabilité. Prometheus lit les NF Open5GS sur le réseau b6g-core,
 # l'Actionneur sur l'hôte (host-gateway) et les sondes trafficgen via la Pushgateway.
 name: b6g-obs
 services:

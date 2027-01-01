@@ -1,4 +1,4 @@
-# Registre d'images local (T01.5, I-12) : b6g-plat:5000/<image>:<version>
+# Registre d'images local (I-12) : b6g-plat:5000/<image>:<version>
 name: b6g-registry
 services:
   registry:

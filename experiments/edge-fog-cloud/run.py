@@ -1,4 +1,4 @@
-"""Atelier 10 — Edge, Fog et Cloud : latence applicative selon l'emplacement du calcul (T10.2, T10.3).
+"""Edge, Fog et Cloud : latence applicative selon l'emplacement du calcul.
 
     .venv/bin/python experiments/edge-fog-cloud/run.py [--requests 1000]
 
@@ -72,7 +72,7 @@ def main() -> None:
     for tier in ("cloud", "fog", "edge"):
         t = sc["tiers"][tier]
         res = act({"type": "deployment.placement", "target": DEPLOY, "params": {"tier": tier},
-                   "reason": f"atelier 10 : traitement déplacé vers le niveau {tier}"})
+                   "reason": f"expérience edge-fog-cloud : traitement déplacé vers le niveau {tier}"})
         move_s = wait_on_node(t["k8s_node"])
         time.sleep(3)
         lat = measure(f"http://{node_ip(t['k8s_node'])}:30080", args.requests)
@@ -84,7 +84,7 @@ def main() -> None:
         samples += [{"niveau": tier, "rtt_ms": round(x, 3)} for x in lat]
         print(rows[-1], flush=True)
     act({"type": "deployment.placement", "target": DEPLOY, "params": {"tier": "cloud"},
-         "reason": "atelier 10 : retour au niveau Cloud"})
+         "reason": "expérience edge-fog-cloud : retour au niveau Cloud"})
     res_dir = HERE / "results"
     res_dir.mkdir(parents=True, exist_ok=True)
     for name, data in (("latency_cloud.csv", [r for r in rows if r["niveau"] == "cloud"]),

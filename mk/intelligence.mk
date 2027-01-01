@@ -1,4 +1,4 @@
-# Équipe 2 — simulation et jumeau par Sionna (ateliers 15, 19, 20). Réalisme : SIMULÉ.
+# Simulation et jumeau par Sionna (expériences handover, sensing et digital-twin). Réalisme : SIMULÉ.
 # Environnement Python SÉPARÉ (lourd : PyTorch + Mitsuba) hors du dépôt : ~/b6g-sim/sionna-venv.
 SIONNA_VENV := $(HOME)/b6g-sim/sionna-venv
 SIONNA      := $(SIONNA_VENV)/bin/python
@@ -9,18 +9,18 @@ SIONNA      := $(SIONNA_VENV)/bin/python
 sionna-setup:
 	bash intelligence/install_sionna.sh
 
-# Atelier 15 — carte radio (REM) Sionna RT puis campagnes de handover
+# Carte radio (REM) Sionna RT puis campagnes de handover
 sim-rem:
 	$(SIONNA) intelligence/sim/handover/rem_sionna.py
 sim-handover:
 	$(BIN)/python intelligence/sim/handover/handover_sim.py
 
-# Atelier 19 — radar OFDM ISAC Sionna puis classifieur véhicule/piéton
+# Radar OFDM ISAC Sionna puis classifieur véhicule/piéton
 sim-isac:
 	$(SIONNA) intelligence/isac/isac_sim.py
 	$(SIONNA) intelligence/isac/classifier.py
 
-# Atelier 20 — calibration radio du jumeau par Sionna, recalage, fidélité
+# Calibration radio du jumeau par Sionna, recalage, fidélité
 twin-calibrate:
 	$(SIONNA) intelligence/twin/calibrate_sionna.py
 twin-sync:

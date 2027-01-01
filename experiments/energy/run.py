@@ -1,4 +1,4 @@
-"""Atelier 25 — Green B6G : compromis énergie / QoS (T25.4).
+"""Green B6G : compromis énergie / QoS.
 
     .venv/bin/python experiments/energy/run.py [--window 40]
 
@@ -92,9 +92,9 @@ def main() -> None:
     # Réveil et retour à l'état nominal
     for t in cfg["targets"]:
         if t["kind"] == "deployment":
-            policy._act("deployment.replicas", t["name"], {"replicas": 1}, "atelier 25 : réveil")
+            policy._act("deployment.replicas", t["name"], {"replicas": 1}, "expérience energy : réveil")
         else:
-            policy._act("slice.state", t["name"], {"active": True}, "atelier 25 : réveil")
+            policy._act("slice.state", t["name"], {"active": True}, "expérience energy : réveil")
     reattach_miot(sc)
 
     saved = base["puissance_totale_w"] - green["puissance_totale_w"]
@@ -135,7 +135,7 @@ def figure(base: dict, green: dict, saved: float) -> None:
     ax[1].legend(fontsize=8)
     for a in ax:
         a.grid(alpha=0.3, axis="y")
-    fig.suptitle("Atelier 25 — compromis énergie / QoS (ÉMULÉ ; puissance SIMULÉE)", fontsize=10)
+    fig.suptitle("Compromis énergie / QoS (ÉMULÉ ; puissance SIMULÉE)", fontsize=10)
     fig.tight_layout()
     (HERE / "figures").mkdir(exist_ok=True)
     fig.savefig(HERE / "figures" / "tradeoff.png", dpi=120)

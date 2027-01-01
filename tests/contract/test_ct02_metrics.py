@@ -1,5 +1,5 @@
 """CT-02 (contre fake_exporter) : les 16 métriques b6g_* existent avec les bonnes étiquettes.
-À INT1, le même contrôle tourne contre le vrai Prometheus (tests/integration/test_platform.py)."""
+Le même contrôle tourne contre le vrai Prometheus (tests/integration/test_platform.py)."""
 import pytest
 from fastapi.testclient import TestClient
 

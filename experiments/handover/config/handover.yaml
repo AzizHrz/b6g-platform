@@ -1,4 +1,4 @@
-# Corridor urbain connecté (atelier 15) — mobilité et handover. Réalisme : SIMULÉ.
+# Corridor urbain connecté (expérience handover) — mobilité et handover. Réalisme : SIMULÉ.
 # Coordonnées dans le repère de la scène Sionna « simple_street_canyon » (~184 m × 120 m).
 scene: simple_street_canyon
 carrier_hz: 3.5e+9
