@@ -70,7 +70,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 
 ### 2026-11-21 — Jalon INT0 validé, tags `int0` et `contracts-1.0.0`
 
-- **Objectif** : valider les contrats 1.0.0 contre les mocks (critère de passage de `docs/INT0.md`).
+- **Objectif** : valider les contrats 1.0.0 contre les mocks (critère de passage de `docs/validation/contracts.md`).
 - **Machine** : Debian 13.7, noyau 6.12.115+deb13.1-amd64.
 - **Commandes** :
   ```bash
@@ -206,10 +206,10 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
 - **Commandes** :
   ```bash
   sudo ufw allow from 172.16.0.0/12 to any port 8081 proto tcp comment 'B6G Prometheus vers Actionneur'
-  .venv/bin/pytest -m int tests/integration/test_int1.py -v
+  .venv/bin/pytest -m int tests/integration/test_platform.py -v
   ```
 - **Résultat** : 16 tests réussis, 6 ignorés (métriques dont le producteur arrive à INT3–INT5), 0 échec.
-  Détail : `docs/INT1.md`.
+  Détail : `docs/validation/platform.md`.
 - **Vérification** : `snapshot.build('http://127.0.0.1:9090')` conforme à `metric-snapshot.schema.json`, 10 sessions
   et latence mesurée pour chaque slice.
 - **Problèmes et solutions** : voir les entrées T03.1, W1.3 et W1.2 ci-dessus.
@@ -370,9 +370,9 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   make k8s-connect k8s-namespaces                 # UPF reliées au réseau k3d-b6g ; b6g-edge, b6g-fog, b6g-cloud, b6g-core
   docker build -t 127.0.0.1:5000/b6g/edge-infer:stub platform/apps/edge-infer-stub && docker push 127.0.0.1:5000/b6g/edge-infer:stub
   kubectl apply -k platform/k8s/apps/edge-infer-edge ; kubectl apply -k platform/k8s/apps/edge-infer-cloud
-  make k8s-team2-kubeconfig                       # platform/k8s/generated/kubeconfig-equipe2 (hors Git)
+  make k8s-restricted-kubeconfig                       # platform/k8s/generated/kubeconfig-equipe2 (hors Git)
   .venv/bin/python experiments/edge-fog-cloud/run.py
-  .venv/bin/pytest -m int tests/integration/test_int3.py
+  .venv/bin/pytest -m int tests/integration/test_cluster.py
   ```
 - **Résultat** : délais des niveaux vérifiés par ping (2,6 / 12,2 / 40,1 ms) ; RTT applicatif p50 6,3 / 24,0 / 85,3 ms
   (Edge / Fog / Cloud) ; INT3 : 12 réussis, 1 ignoré ; INT1 toujours conforme (16 réussis).
@@ -402,7 +402,7 @@ Une entrée par étape réalisée, la plus récente en bas. Ce journal sert de p
   # binaires officiels Fabric 2.5.16 et CA 1.5.17 (releases GitHub), images hyperledger/* 2.5.16 et ca 1.5.17
   make up-ledger
   B6G_LEDGER_URL=http://127.0.0.1:8082 make up-actuator
-  .venv/bin/pytest -m int tests/integration/test_int4.py
+  .venv/bin/pytest -m int tests/integration/test_ledger_security.py
   ```
 - **Résultat** : canal b6g, chaincode eventlog (Go, endossement AND Org1/Org2), passerelle I-07 sur :8082.
   Atelier 21 : 100/100 événements inscrits, vérifiés, endossés par Org1 et Org2 ; coûts à 1/10/50 tx/s sans échec.

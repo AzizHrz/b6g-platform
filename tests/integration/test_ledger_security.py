@@ -2,7 +2,7 @@
 
 Critère (plan maître § 9.3) : CT-07 réel et test_int4. Demande :
     make up-core up-obs up-actuator up-ledger ; Actionneur démarré avec B6G_LEDGER_URL=http://127.0.0.1:8082
-    .venv/bin/pytest -m int tests/integration/test_int4.py
+    .venv/bin/pytest -m int tests/integration/test_ledger_security.py
 Le rejeu NTN utilise l'échantillon SYNTHÉTIQUE datasets/samples/ntn_profile.csv tant que l'équipe 2 n'a pas livré
 son outil de rejeu (intelligence/ntn/replay.py) : le test vérifie le chemin plateforme (Actionneur -> lien gNB).
 """

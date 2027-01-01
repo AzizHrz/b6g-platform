@@ -113,7 +113,7 @@ Avant un jalon d'intégration (INT0 à INT6), fusionner dans cet ordre :
 2. les PR des **fournisseurs** du service (par exemple l'Actionneur) ;
 3. les PR des **consommateurs** (par exemple la boucle autonome).
 
-Lancer ensuite le test du jalon (`tests/integration/test_intX.py`). S'il passe, le responsable de l'intégration pose le tag `intX` sur `main`.
+Lancer ensuite le test du jalon (`tests/integration/test_<sujet>.py`). S'il passe, le responsable de l'intégration pose le tag `intX` sur `main`.
 
 ## 8. Ce qui ne va jamais dans le dépôt
 

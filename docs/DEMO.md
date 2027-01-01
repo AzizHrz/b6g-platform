@@ -24,7 +24,7 @@ make test       # lint + 106 tests (contrats + unitaires + intégration hors pla
 | --- | --- |
 | Mise en place de l'environnement, versions installées | `docs/setup/ENVIRONMENT.md`, `docs/setup/SETUP_LOG.md`, `docs/versions.lock` |
 | Matériel de la machine M1 | `docs/hardware.md` |
-| Contrats et scénario (source unique de vérité) | `config/scenario.yaml`, `contracts/`, jalon `docs/INT0.md` |
+| Contrats et scénario (source unique de vérité) | `config/scenario.yaml`, `contracts/`, jalon `docs/validation/contracts.md` |
 | Concepts 5G/B6G (slice, 5QI, PFCP, GTP-U…) | `docs/b6g-concepts.md` |
 | Architecture et flux | `docs/architecture/b6g-architecture.png`, `docs/architecture/flows.md` |
 
@@ -34,16 +34,16 @@ make test       # lint + 106 tests (contrats + unitaires + intégration hors pla
 
 | # | Segment | Commandes clés | Ce que ça montre | Réalisme | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Plateforme 5G + slicing | `make up-core up-obs up-actuator up-probes` | 30 UEs enregistrés, 3 slices, limitation de débit réelle | ÉMULÉ | `docs/INT1.md`, `experiments/multi-ue-load`, `experiments/dynamic-slicing` |
-| 2 | Observabilité | Grafana `:3000`, Prometheus `:9090` | Métriques `b6g_*` en direct, tableaux par slice | ÉMULÉ | `docs/INT1.md` (W1.3) |
-| 3 | Virtualisation + Kubernetes | `make up-vm` · `make up-k8s k8s-connect k8s-obs` + edge-infer | UPF en VM, cluster 3 niveaux, Actionneur v2 | ÉMULÉ (edge-infer MAQUETTE) | `docs/INT3.md`, `experiments/upf-virtualization`–`a10` |
-| 4 | Registre Fabric | `make up-ledger` + Actionneur avec `B6G_LEDGER_URL` | Événements inscrits, endossés, vérifiables | ÉMULÉ | `experiments/event-ledger`, `docs/INT4.md` |
+| 1 | Plateforme 5G + slicing | `make up-core up-obs up-actuator up-probes` | 30 UEs enregistrés, 3 slices, limitation de débit réelle | ÉMULÉ | `docs/validation/platform.md`, `experiments/multi-ue-load`, `experiments/dynamic-slicing` |
+| 2 | Observabilité | Grafana `:3000`, Prometheus `:9090` | Métriques `b6g_*` en direct, tableaux par slice | ÉMULÉ | `docs/validation/platform.md` (W1.3) |
+| 3 | Virtualisation + Kubernetes | `make up-vm` · `make up-k8s k8s-connect k8s-obs` + edge-infer | UPF en VM, cluster 3 niveaux, Actionneur v2 | ÉMULÉ (edge-infer MAQUETTE) | `docs/validation/cluster.md`, `experiments/upf-virtualization`–`a10` |
+| 4 | Registre Fabric | `make up-ledger` + Actionneur avec `B6G_LEDGER_URL` | Événements inscrits, endossés, vérifiables | ÉMULÉ | `experiments/event-ledger`, `docs/validation/ledger-security.md` |
 | 5 | Énergie + boucle autonome | `make up-energy up-green` · `make up-mocks-ia` + `experiments/autonomous-loop/run.py` | Consommation modélisée, boucle MAPE-K | ÉMULÉ (IA = mocks) | `experiments/energy`, `experiments/autonomous-loop` |
-| 6 | Laboratoire de sécurité + D7 | `make up-lab` puis `make lab-run` (**seul**) | Attaques routées par le tunnel, jeu étiqueté | ÉMULÉ | `experiments/attack-lab`, `docs/INT4.md` |
-| 7 | Export de données D1 | `make export-d1` | Jeu `kpi_timeseries` depuis Prometheus | ÉMULÉ | `docs/INT1.md` (W1.4) |
+| 6 | Laboratoire de sécurité + D7 | `make up-lab` puis `make lab-run` (**seul**) | Attaques routées par le tunnel, jeu étiqueté | ÉMULÉ | `experiments/attack-lab`, `docs/validation/ledger-security.md` |
+| 7 | Export de données D1 | `make export-d1` | Jeu `kpi_timeseries` depuis Prometheus | ÉMULÉ | `docs/validation/platform.md` (W1.4) |
 
-Le détail de chaque jalon de validation (tests, critères de passage) est dans `docs/INT0.md`, `INT1.md`, `INT3.md`,
-`INT4.md`. Les cibles `make` et leur module sont dans `mk/<module>.mk` (voir `mk/README.md`).
+Le détail de chaque jalon de validation (tests, critères de passage) est dans `docs/validation/contracts.md`, `docs/validation/platform.md`, `docs/validation/cluster.md`,
+`docs/validation/ledger-security.md`. Les cibles `make` et leur module sont dans `mk/<module>.mk` (voir `mk/README.md`).
 
 ---
 
@@ -76,15 +76,15 @@ Les ateliers associés rejouent la scène de bout en bout (charges simultanées,
 
 - **Ce que ça montre** : 30 UEs enregistrés, une SMF et une UPF par slice, limitation de débit appliquée dans l'UPF par
   `tc` HTB (descendant) / policer (montant), SLA par slice (`config/scenario.yaml`).
-- **Validation chiffrée** : `B6G_PROM_URL=http://127.0.0.1:9090 B6G_ACTUATOR_URL=http://127.0.0.1:8081 .venv/bin/pytest -m int tests/integration/test_int1.py`
-- **Documenté** : `docs/INT1.md` (démarrage, contenu, tests, limites), `experiments/multi-ue-load/README.md`, `experiments/dynamic-slicing/README.md`.
+- **Validation chiffrée** : `B6G_PROM_URL=http://127.0.0.1:9090 B6G_ACTUATOR_URL=http://127.0.0.1:8081 .venv/bin/pytest -m int tests/integration/test_platform.py`
+- **Documenté** : `docs/validation/platform.md` (démarrage, contenu, tests, limites), `experiments/multi-ue-load/README.md`, `experiments/dynamic-slicing/README.md`.
 
 ## 2. Observabilité
 
 - **Grafana** : http://127.0.0.1:3000 (lecture anonyme) — tableaux par slice (débit, latence p95, sessions, perte).
 - **Prometheus** : http://127.0.0.1:9090 — métriques `b6g_*`, cibles de collecte à l'état `up`.
 - **Pushgateway** : http://127.0.0.1:9091 — métriques poussées (sondes, boucle).
-- **Documenté** : `docs/INT1.md` (brique W1.3), règles d'enregistrement dans `platform/observability/`.
+- **Documenté** : `docs/validation/platform.md` (brique W1.3), règles d'enregistrement dans `platform/observability/`.
 
 ## 3. Virtualisation et Kubernetes (ateliers 7 à 10, INT3)
 
@@ -102,8 +102,8 @@ make k8s-status
 - **Ce que ça montre** : portabilité de l'UPF (conteneur ↔ VM), orchestration par niveaux, Actionneur **v2**
   (`slice.state`, `link.netem`, `deployment.replicas`, `deployment.placement`, `ue.isolate`, `ue.release`),
   déploiement par le gabarit I-11.
-- **Validation** : `.venv/bin/pytest -m int tests/integration/test_int3.py` (12 réussis, 1 ignoré).
-- **Documenté** : `docs/INT3.md`, `experiments/upf-virtualization` (VM UPF + migration à chaud), `experiments/kubernetes-core` (k3d + Helm),
+- **Validation** : `.venv/bin/pytest -m int tests/integration/test_cluster.py` (12 réussis, 1 ignoré).
+- **Documenté** : `docs/validation/cluster.md`, `experiments/upf-virtualization` (VM UPF + migration à chaud), `experiments/kubernetes-core` (k3d + Helm),
   `experiments/container-vs-vm` (conteneur vs VM), `experiments/edge-fog-cloud` (Edge / Fog / Cloud).
 - **Avant d'arrêter le cluster** : `make k8s-obs-off` puis `make down-k8s`.
 
@@ -125,8 +125,8 @@ curl -s http://127.0.0.1:8082/v1/health
 
 - **Ce que ça montre** : trace infalsifiable et partagée des décisions ; endossement `AND(Org1MSP, Org2MSP)` ; coût
   (latence de l'ordre de la seconde) qui réserve le registre à l'audit, hors de la boucle temps réel.
-- **Validation** : `.venv/bin/pytest -m int tests/integration/test_int4.py` (5 réussis).
-- **Documenté** : `experiments/event-ledger/README.md`, `docs/INT4.md`. Arrêt : `make down-ledger`.
+- **Validation** : `.venv/bin/pytest -m int tests/integration/test_ledger_security.py` (5 réussis).
+- **Documenté** : `experiments/event-ledger/README.md`, `docs/validation/ledger-security.md`. Arrêt : `make down-ledger`.
 
 ## 5. Énergie et boucle autonome (ateliers 25 et 26)
 
@@ -166,7 +166,7 @@ make down-lab         # arrêt du laboratoire
   travers le tunnel (il sort par l'interface directe du conteneur). Les classes `udp_flood` et `reg_storm` sont
   exploitables, `scan` ne l'est pas. Cause et correctif prévu : `experiments/attack-lab/README.md`, section « Limite connue ».
   **Le tag `int4` reste en attente** tant que ce point n'est pas résolu.
-- **Documenté** : `experiments/attack-lab/README.md`, `docs/INT4.md`, contrat D7 dans `contracts/datasets.yaml`.
+- **Documenté** : `experiments/attack-lab/README.md`, `docs/validation/ledger-security.md`, contrat D7 dans `contracts/datasets.yaml`.
 
 ## 7. Export du jeu de données D1 (W1.4)
 
@@ -176,7 +176,7 @@ make export-d1 RUN_ID=demo SINCE=30m FORMAT=csv     # Prometheus → datasets/ra
 
 - **Ce que ça montre** : production d'un jeu `kpi_timeseries` (D1) daté et vérifié par manifeste à partir des métriques
   réelles, livrable pour l'équipe 2.
-- **Documenté** : `docs/INT1.md` (brique W1.4), `contracts/datasets.yaml`.
+- **Documenté** : `docs/validation/platform.md` (brique W1.4), `contracts/datasets.yaml`.
 
 ---
 
@@ -197,11 +197,11 @@ make down-registry
 
 | Point | État | Où c'est documenté |
 | --- | --- | --- |
-| Mesures de latence/débit | **ÉMULÉ** (pas de couche radio réelle) | `docs/INT1.md` § Limites |
-| edge-infer | **MAQUETTE** (image équipe 2 non livrée) | `docs/INT3.md` § Écarts |
+| Mesures de latence/débit | **ÉMULÉ** (pas de couche radio réelle) | `docs/validation/platform.md` § Limites |
+| edge-infer | **MAQUETTE** (image équipe 2 non livrée) | `docs/validation/cluster.md` § Écarts |
 | Boucle MAPE-K autonome | corrige mais ne résout pas le SLA v2x strict avec les **mocks** | `experiments/autonomous-loop/README.md` |
-| Rejeu NTN | profil **SYNTHÉTIQUE** (outil équipe 2 non livré) | `docs/INT4.md` |
-| Jeu D7 — balayage `scan` | **non capturé** à travers le tunnel ; `int4` en attente | `experiments/attack-lab/README.md`, `docs/INT4.md` |
+| Rejeu NTN | profil **SYNTHÉTIQUE** (outil équipe 2 non livré) | `docs/validation/ledger-security.md` |
+| Jeu D7 — balayage `scan` | **non capturé** à travers le tunnel ; `int4` en attente | `experiments/attack-lab/README.md`, `docs/validation/ledger-security.md` |
 | INT2 / INT5 / INT6 | dépendent des livrables de l'équipe 2 | plan maître § 9.3 |
 
 ## Ports exposés (rappel, `config/scenario.yaml`)
@@ -218,7 +218,7 @@ make down-registry
 
 **Où trouver quoi, en un coup d'œil**
 
-- Jalons et critères de passage : `docs/INT0.md`, `INT1.md`, `INT3.md`, `INT4.md`.
+- Jalons et critères de passage : `docs/validation/contracts.md`, `docs/validation/platform.md`, `docs/validation/cluster.md`, `docs/validation/ledger-security.md`.
 - Ateliers (objectif, réalisme, lancement, résultat) : `experiments/<sujet>/README.md` (gabarit `experiments/_template/`).
 - Cibles `make` par module : `mk/<module>.mk` (index `mk/README.md`).
 - Contrats et scénario : `contracts/`, `config/scenario.yaml`.

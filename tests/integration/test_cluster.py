@@ -3,7 +3,7 @@
 Critère (plan maître § 9.3) : CT-09, CT-10 et test_int3. Demande la plateforme et le cluster :
     make up-core up-obs up-actuator up-k8s k8s-connect k8s-namespaces k8s-obs
     kubectl apply -k platform/k8s/apps/echo-app ; kubectl apply -k platform/k8s/apps/edge-infer-edge
-    .venv/bin/pytest -m int tests/integration/test_int3.py
+    .venv/bin/pytest -m int tests/integration/test_cluster.py
 Chaque action v2 est appliquée sur la plateforme réelle puis vérifiée par son effet, et l'état initial est rétabli.
 L'image edge-infer est la version de remplacement (MAQUETTE) tant que l'équipe 2 n'a pas livré la sienne.
 """

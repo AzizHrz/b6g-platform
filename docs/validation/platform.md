@@ -1,6 +1,6 @@
 # Jalon INT1 — plateforme v0, métriques réelles, Actionneur v1
 
-**Passage :** `tests/integration/test_int1.py` vert contre la plateforme réelle : CT-02 réel et une action
+**Passage :** `tests/integration/test_platform.py` vert contre la plateforme réelle : CT-02 réel et une action
 `slice.bandwidth` appliquée (plan maître § 9.3). Réalisme des mesures : **ÉMULÉ**.
 
 ## Démarrage
@@ -11,7 +11,7 @@ make up-obs           # Prometheus, Pushgateway, cAdvisor, Grafana
 make up-actuator      # Actionneur v1, backend tc
 make up-probes        # latence et perte par slice
 make up-registry      # registre d'images :5000
-B6G_PROM_URL=http://127.0.0.1:9090 B6G_ACTUATOR_URL=http://127.0.0.1:8081 .venv/bin/pytest -m int tests/integration/test_int1.py
+B6G_PROM_URL=http://127.0.0.1:9090 B6G_ACTUATOR_URL=http://127.0.0.1:8081 .venv/bin/pytest -m int tests/integration/test_platform.py
 ```
 
 Depuis M2 : mêmes variables avec `b6g-plat` (résolu par `/etc/hosts`) et les ports 9090 et 8081 ouverts vers M2.

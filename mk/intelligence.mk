@@ -3,7 +3,7 @@
 SIONNA_VENV := $(HOME)/b6g-sim/sionna-venv
 SIONNA      := $(SIONNA_VENV)/bin/python
 
-.PHONY: sionna-setup sim-rem sim-handover sim-isac twin-calibrate twin-sync a20-fidelity up-twin stop-twin
+.PHONY: sionna-setup sim-rem sim-handover sim-isac twin-calibrate twin-sync twin-fidelity a20-fidelity up-twin stop-twin
 
 # Création de l'environnement Sionna séparé (voir intelligence/README.md)
 sionna-setup:
@@ -25,8 +25,11 @@ twin-calibrate:
 	$(SIONNA) intelligence/twin/calibrate_sionna.py
 twin-sync:
 	$(BIN)/python intelligence/twin/sync.py
-a20-fidelity:
+twin-fidelity:
 	$(BIN)/python experiments/digital-twin/run.py
+
+# Ancien nom, conservé comme alias
+a20-fidelity: twin-fidelity
 
 # Service Jumeau I-06 réel (remplace mock_twin) sur :8091 — ne charge pas Sionna (lit calibration.yaml)
 up-twin:

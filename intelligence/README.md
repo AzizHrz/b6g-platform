@@ -40,7 +40,7 @@ make sim-isac         # A19 : radar OFDM + classifieur-> datasets/raw/isac_obs.p
 make twin-calibrate   # A20 : calibration Sionna      -> intelligence/twin/calibration.yaml
 make up-twin          # A20 : service Jumeau I-06 réel sur :8091 (remplace mock_twin)
 make twin-sync        # A20 : recalage sur le réel/échantillons -> services/twin/sync_state.json
-make a20-fidelity     # A20 : prédiction vs observation -> experiments/digital-twin/results/whatif.csv
+make twin-fidelity     # A20 : prédiction vs observation -> experiments/digital-twin/results/whatif.csv
 ```
 
 Le service Jumeau I-06 est un remplaçant direct du mock : même contrat (`contracts/openapi/twin.yaml`), même port

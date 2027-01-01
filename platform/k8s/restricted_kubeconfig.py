@@ -1,6 +1,6 @@
 """Kubeconfig restreint de l'équipe 2 (M06, INT3) : jeton du compte b6g-equipe2 (droits limités à b6g-edge|fog|cloud).
 
-    .venv/bin/python platform/k8s/team2_kubeconfig.py [--server https://b6g-plat:6443] [--days 30]   (make k8s-team2-kubeconfig)
+    .venv/bin/python platform/k8s/restricted_kubeconfig.py [--server https://b6g-plat:6443] [--days 30]   (make k8s-restricted-kubeconfig)
 
 Écrit platform/k8s/generated/kubeconfig-equipe2 (non versionné, droits 600), à transmettre hors Git.
 """
@@ -28,7 +28,7 @@ def main() -> None:
     ap.add_argument("--days", type=int, default=30)
     args = ap.parse_args()
     kubectl("apply", "-f", str(ROOT / "platform" / "k8s" / "namespaces.yaml"))
-    kubectl("apply", "-f", str(ROOT / "platform" / "k8s" / "team2-access.yaml"))
+    kubectl("apply", "-f", str(ROOT / "platform" / "k8s" / "restricted-access.yaml"))
     token = kubectl("-n", "b6g-core", "create", "token", "b6g-equipe2", f"--duration={args.days * 24}h").strip()
     ca = json.loads(kubectl("config", "view", "--raw", "--minify", "-o", "json"))["clusters"][0]["cluster"][
         "certificate-authority-data"]

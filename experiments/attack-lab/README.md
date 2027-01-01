@@ -68,4 +68,4 @@ seuls paquets du port d'attaque (hors ICMP de fond) pour qu'il ne puisse plus ê
 l'inondation (`iperf3 -B <adresse-tunnel>`) sert de référence.
 
 Tant que ce point n'est pas corrigé, les classes `udp_flood` et `reg_storm` du jeu D7 sont exploitables, la classe
-`scan` ne l'est pas, et le tag **`int4` reste en attente** (voir `docs/INT4.md`).
+`scan` ne l'est pas, et le tag **`int4` reste en attente** (voir `docs/validation/ledger-security.md`).

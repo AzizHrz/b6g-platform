@@ -7,7 +7,7 @@
 | Ce qui est réel | Le contrat I-06 ; la calibration Sionna (SINR par RT, BLER et latence radio par PHY) ; le recalage sur Prometheus |
 | Ce qui est simulé et pourquoi | La dynamique de file du plan de données (modèle M/M/1 recalé), en attendant une instrumentation fine du plan de données |
 | Interfaces utilisées | **I-06** (what-if, `:8091`), I-03 (snapshot) ; `whatif.csv` (fidélité) |
-| Comment lancer | `make twin-calibrate` (Sionna) ; `make up-twin` (service I-06) ; `make a20-fidelity` ; `make twin-sync` |
+| Comment lancer | `make twin-calibrate` (Sionna) ; `make up-twin` (service I-06) ; `make twin-fidelity` ; `make twin-sync` |
 | Résultat attendu | Service I-06 conforme remplaçant le mock ; fidélité < 15 % en régime stable ; décision validable avant application |
 | Résultat obtenu (source, date) | `calibration.yaml`, `experiments/digital-twin/results/whatif.csv`, `services/twin/sync_state.json`, 2026-12-08 |
 
@@ -55,7 +55,7 @@ moins de latence).
 
 ## Fidélité (T20.3)
 
-`make a20-fidelity` applique ≥ 10 modifications de débit, compare la prédiction du jumeau à l'observation et calcule
+`make twin-fidelity` applique ≥ 10 modifications de débit, compare la prédiction du jumeau à l'observation et calcule
 l'erreur (`experiments/digital-twin/results/whatif.csv` : `ts, action, regime, predicted_latency_ms_p95,
 observed_latency_ms_p95, error_pct`). En mode `replay` (hors plateforme), l'« observé » vient d'un **modèle de
 référence perturbé** (paramètres ±12 %, bruit 4 %) ; le mode `--live` utilise l'Actionneur et Prometheus.

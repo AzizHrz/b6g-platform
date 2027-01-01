@@ -13,7 +13,7 @@
 
 ## E01–E03 — Cœur, RAN et sessions (T03.1)
 
-Réalisé au jalon INT1 (`platform/core/`, `docs/INT1.md`) : 11 fonctions Open5GS dont une SMF et une UPF par slice,
+Réalisé au jalon INT1 (`platform/core/`, `docs/validation/platform.md`) : 11 fonctions Open5GS dont une SMF et une UPF par slice,
 1 gNB, 30 UEs, 30 sessions PDU (10 par slice), métrique `b6g_slice_sessions` = 10 pour chaque slice.
 
 ## E04–E07 — Mesures de référence (T03.2)

@@ -1,6 +1,6 @@
 # Jalon INT4 — registre Fabric réel, rejeu NTN, captures de sécurité D7
 
-**Passage :** CT-07 réel et `tests/integration/test_int4.py` verts (plan maître § 9.3). Résultat du 2026-11-22 sur M1 :
+**Passage :** CT-07 réel et `tests/integration/test_ledger_security.py` verts (plan maître § 9.3). Résultat du 2026-11-22 sur M1 :
 **5 tests réussis**. Réalisme : **ÉMULÉ** (plateforme et registre réels) ; le rejeu NTN est **SYNTHÉTIQUE** (échantillon,
 en attendant l'outil de l'équipe 2) et le jeu D7 est **ÉMULÉ** (laboratoire isolé).
 
@@ -10,7 +10,7 @@ en attendant l'outil de l'équipe 2) et le jeu D7 est **ÉMULÉ** (laboratoire i
 make up-core up-obs                               # plateforme et observabilité (INT1)
 make up-ledger                                    # réseau Fabric, canal b6g, chaincode eventlog, passerelle I-07 :8082
 B6G_LEDGER_URL=http://127.0.0.1:8082 make up-actuator   # Actionneur raccordé au registre
-.venv/bin/pytest -m int tests/integration/test_int4.py
+.venv/bin/pytest -m int tests/integration/test_ledger_security.py
 ```
 
 La campagne D7 (captures de sécurité) se lance à part, sur un réseau isolé dédié (voir `experiments/attack-lab/README.md`) :

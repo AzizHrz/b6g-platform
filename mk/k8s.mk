@@ -62,9 +62,12 @@ k8s-connect:
 
 # Espaces de noms des applications et kubeconfig restreint de l'équipe 2 (hors Git : platform/k8s/generated/)
 B6G_K8S_SERVER ?= https://b6g-plat:6443
-.PHONY: k8s-namespaces k8s-team2-kubeconfig
+.PHONY: k8s-namespaces k8s-restricted-kubeconfig k8s-team2-kubeconfig
 k8s-namespaces:
 	kubectl apply -f platform/k8s/namespaces.yaml
 
-k8s-team2-kubeconfig:
-	$(BIN)/python platform/k8s/team2_kubeconfig.py --server $(B6G_K8S_SERVER)
+k8s-restricted-kubeconfig:
+	$(BIN)/python platform/k8s/restricted_kubeconfig.py --server $(B6G_K8S_SERVER)
+
+# Ancien nom, conservé comme alias
+k8s-team2-kubeconfig: k8s-restricted-kubeconfig

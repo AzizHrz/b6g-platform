@@ -1,6 +1,6 @@
 # Jalon INT3 — cluster à trois niveaux, edge-infer, Actionneur v2
 
-**Passage :** CT-09, CT-10 et `tests/integration/test_int3.py` (plan maître § 9.3). Résultat du 2026-11-21 sur M1 :
+**Passage :** CT-09, CT-10 et `tests/integration/test_cluster.py` (plan maître § 9.3). Résultat du 2026-11-21 sur M1 :
 **12 tests réussis, 1 ignoré** (catalogue des données, livrable de l'équipe 2). Réalisme : ÉMULÉ, sauf l'image
 edge-infer (MAQUETTE, voir ci-dessous).
 
@@ -11,10 +11,10 @@ make up-core up-obs up-actuator up-probes up-registry      # plateforme INT1
 make up-k8s k8s-namespaces k8s-connect k8s-obs             # cluster, espaces de noms, UPF reliées, collecte
 kubectl apply -k platform/k8s/apps/echo-app
 kubectl apply -k platform/k8s/apps/edge-infer-edge
-.venv/bin/pytest -m int tests/integration/test_int3.py
+.venv/bin/pytest -m int tests/integration/test_cluster.py
 ```
 
-Attendre 30 s avant de relancer `test_int1.py` : `test_int3` arrête puis relance la slice miot, et l'instantané
+Attendre 30 s avant de relancer `test_platform.py` : `test_int3` arrête puis relance la slice miot, et l'instantané
 d'INT1 est une moyenne sur 30 s.
 
 ## Contenu intégré
@@ -25,7 +25,7 @@ d'INT1 est une moyenne sur 30 s.
 | Gabarit de déploiement I-11 (Kustomize, variables imposées dans `params.env`) | `platform/k8s/apps/_template/` |
 | edge-infer déployé par le gabarit sur l'Edge (NodePort 30092) et le Cloud (30093) | `platform/k8s/apps/edge-infer-edge/`, `edge-infer-cloud/` |
 | Actionneur v2 : `slice.state`, `link.netem`, `deployment.replicas`, `deployment.placement`, `ue.isolate`, `ue.release` | `platform/actuator/b6g_actuator/backends.py` (version 2.0.0) |
-| Accès restreint de l'équipe 2 (espaces `b6g-edge`, `b6g-fog`, `b6g-cloud`) | `platform/k8s/team2-access.yaml`, `make k8s-team2-kubeconfig` (fichier hors Git) |
+| Accès restreint de l'équipe 2 (espaces `b6g-edge`, `b6g-fog`, `b6g-cloud`) | `platform/k8s/restricted-access.yaml`, `make k8s-restricted-kubeconfig` (fichier hors Git) |
 | Atelier 10 (Edge / Fog / Cloud) | `experiments/edge-fog-cloud/` |
 
 ## Tests
