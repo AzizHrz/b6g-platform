@@ -1,0 +1,25 @@
+# T14.1 - Inventaire des sources de donnees (D1 a D8 + sources externes). Version 1.0.0.
+# Chaque source a un producteur, un format et une licence. `status` dit ce que contient datasets/raw/ aujourd'hui.
+version: 1.0.0
+sources:
+  D1: {name: kpi_timeseries, producer: I1.2, format: csv, licence: interne projet B6G, realism_cible: EMULE, consumers: [A12, A14, A24], period: "campagne trafficgen 2 h, pas 5 s", status: echantillon synthetique}
+  D2: {name: measure,        producer: I1.1, format: csv, licence: interne projet B6G, realism_cible: EMULE, consumers: [A14],           period: "campagnes de mesure E01-E06",     status: echantillon synthetique}
+  D3: {name: mobility_fcd,   producer: I2.1, format: csv, licence: interne projet B6G, realism_cible: SIMULE, consumers: [A15, A16, A18], period: "SUMO, pas 0,1 s, 3 itineraires x 3 densites", status: echantillon synthetique}
+  D4: {name: handover_log,   producer: I2.1, format: csv, licence: interne projet B6G, realism_cible: SIMULE, consumers: [A15, A18],       period: "3 strategies x 3 densites x 5 graines", status: echantillon synthetique}
+  D5: {name: v2x_results,    producer: I2.1, format: csv, licence: interne projet B6G, realism_cible: SIMULE, consumers: [A16],            period: "VaN3Twin, 3 technologies x densites", status: echantillon synthetique}
+  D6: {name: ntn_profile,    producer: I2.1, format: csv, licence: interne projet B6G, realism_cible: PRE-CALCULE, consumers: [A17],      period: "10 minutes, pas 1 s",              status: echantillon synthetique}
+  D7: {name: security_labels, producer: I1.1, format: csv, licence: interne projet B6G, realism_cible: EMULE, consumers: [A27],           period: "labo isole : normal, udp_flood, reg_storm, scan", status: echantillon synthetique}
+  D8: {name: actions_log,    producer: I1.1, format: csv, licence: interne projet B6G, realism_cible: REEL, consumers: [A24, A27],         period: "journal de l'Actionneur",           status: echantillon synthetique}
+external:
+  5G-NIDD:
+    producer: Universite d'Oulu (Samarakoon et al., 2022)
+    format: pcap + csv (flux etiquetes)
+    licence: a verifier sur la page officielle du jeu avant utilisation (usage de recherche, citation demandee)
+    use: A27 (detection d'intrusion), complete D7
+    status: non telecharge (acces Internet requis, taille importante)
+  Kaggle:
+    producer: depots communautaires Kaggle (a choisir et a citer au cas par cas)
+    format: csv
+    licence: "variable selon le depot (relever la licence de chaque jeu avant de l'inclure)"
+    use: comparaison d'un modele (A12/A24) sur des series publiques
+    status: aucun jeu retenu a ce stade

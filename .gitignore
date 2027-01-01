@@ -99,3 +99,7 @@ wallet/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Équipe 2 — état runtime et caches de la simulation
+intelligence/services/twin/sync_state.json
+**/__pycache__/

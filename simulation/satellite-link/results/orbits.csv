@@ -1,0 +1,5 @@
+orbite,altitude_km,delai_montant_zenith_ms,delai_montant_elev25_ms,rayon_couverture_elev25_km,periode_min,passage_max_s
+HAPS,20.0,0.07,0.16,42,quasi stationnaire,permanent (vol stationnaire)
+LEO,550.0,1.83,3.75,941,95.5,269
+MEO,8062.0,26.89,35.14,4605,287.6,3971
+GEO,35786.0,119.37,130.31,6352,1435.7,permanent

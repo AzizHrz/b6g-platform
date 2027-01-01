@@ -1,0 +1,3 @@
+t_s,from,to,kind,segment,interruption_ms
+200,terrestrial,leo-0,terrestrial_leo,periurbain,50
+425,leo-0,leo-1,leo_leo,rural,30

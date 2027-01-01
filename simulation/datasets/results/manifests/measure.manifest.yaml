@@ -1,0 +1,67 @@
+id: D2
+name: measure
+version: 1.0.0
+producer: I2.2 / intelligence/datasets/pipeline.py
+created_at: '2026-12-08T04:56:00Z'
+source: samples/measure.csv (producteur I1.1) - échantillon synthétique (graine 42),
+  à remplacer par le producteur
+realism: SYNTHETIQUE
+file: measure.parquet
+sha256: c2fa70a083823570aba86306d85873ca691c13afcc57006d5243d31fcfe5b75a
+rows: 100
+schema:
+- column: ts
+  type: timestamp
+- column: run_id
+  type: string
+- column: scenario
+  type: string
+- column: slice
+  type: category
+  values:
+  - embb
+  - v2x
+  - miot
+- column: ue_id
+  type: string
+- column: profile
+  type: string
+- column: tool
+  type: string
+- column: metric
+  type: category
+  values:
+  - throughput_mbps
+  - rtt_ms
+  - loss_ratio
+  - attach_time_ms
+- column: value
+  type: float
+- column: unit
+  type: string
+- column: value_z
+  type: float
+- column: split
+  type: category
+  values:
+  - train
+  - val
+  - test
+  - embargo
+time_range:
+  start: '2026-11-20T07:00:00.000Z'
+  end: '2026-11-20T07:01:39.000Z'
+split:
+  method: temporal
+  fractions:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  embargo_s: 0.0
+  train_end: 1795158.069
+  val_end: 1795158.084
+  counts:
+    train: 70
+    val: 15
+    test: 15
+    embargo: 0

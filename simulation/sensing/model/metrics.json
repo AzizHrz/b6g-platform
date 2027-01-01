@@ -1,0 +1,185 @@
+{
+  "all_features": {
+    "features": [
+      "peak_snr_db",
+      "abs_speed_est",
+      "doppler_spread_mps",
+      "range_spread_m",
+      "n_cells_above",
+      "peak_to_mean_db"
+    ],
+    "overall": {
+      "accuracy": 0.9752,
+      "n_train": 1984,
+      "n_test": 1010
+    },
+    "per_snr": {
+      "-50.0": {
+        "n": 265,
+        "accuracy": 0.9698,
+        "f1_macro": 0.9665,
+        "majority_baseline": 0.6491
+      },
+      "-42.0": {
+        "n": 321,
+        "accuracy": 0.9751,
+        "f1_macro": 0.9742,
+        "majority_baseline": 0.5794
+      },
+      "-34.0": {
+        "n": 424,
+        "accuracy": 0.9788,
+        "f1_macro": 0.9783,
+        "majority_baseline": 0.5778
+      }
+    },
+    "confusion_vehicle_pedestrian": [
+      [
+        452,
+        21
+      ],
+      [
+        4,
+        533
+      ]
+    ]
+  },
+  "without_amplitude": {
+    "features": [
+      "abs_speed_est",
+      "doppler_spread_mps",
+      "range_spread_m",
+      "n_cells_above"
+    ],
+    "overall": {
+      "accuracy": 0.9752,
+      "n_train": 1984,
+      "n_test": 1010
+    },
+    "per_snr": {
+      "-50.0": {
+        "n": 265,
+        "accuracy": 0.9698,
+        "f1_macro": 0.9662,
+        "majority_baseline": 0.6491
+      },
+      "-42.0": {
+        "n": 321,
+        "accuracy": 0.9751,
+        "f1_macro": 0.9742,
+        "majority_baseline": 0.5794
+      },
+      "-34.0": {
+        "n": 424,
+        "accuracy": 0.9788,
+        "f1_macro": 0.9783,
+        "majority_baseline": 0.5778
+      }
+    },
+    "confusion_vehicle_pedestrian": [
+      [
+        450,
+        23
+      ],
+      [
+        2,
+        535
+      ]
+    ]
+  },
+  "without_speed": {
+    "features": [
+      "peak_snr_db",
+      "doppler_spread_mps",
+      "range_spread_m",
+      "n_cells_above",
+      "peak_to_mean_db"
+    ],
+    "overall": {
+      "accuracy": 0.8733,
+      "n_train": 1984,
+      "n_test": 1010
+    },
+    "per_snr": {
+      "-50.0": {
+        "n": 265,
+        "accuracy": 0.8151,
+        "f1_macro": 0.8088,
+        "majority_baseline": 0.6491
+      },
+      "-42.0": {
+        "n": 321,
+        "accuracy": 0.8785,
+        "f1_macro": 0.8757,
+        "majority_baseline": 0.5794
+      },
+      "-34.0": {
+        "n": 424,
+        "accuracy": 0.9057,
+        "f1_macro": 0.9048,
+        "majority_baseline": 0.5778
+      }
+    },
+    "confusion_vehicle_pedestrian": [
+      [
+        413,
+        60
+      ],
+      [
+        68,
+        469
+      ]
+    ]
+  },
+  "shape_only": {
+    "features": [
+      "doppler_spread_mps",
+      "range_spread_m",
+      "n_cells_above"
+    ],
+    "overall": {
+      "accuracy": 0.8614,
+      "n_train": 1984,
+      "n_test": 1010
+    },
+    "per_snr": {
+      "-50.0": {
+        "n": 265,
+        "accuracy": 0.7698,
+        "f1_macro": 0.765,
+        "majority_baseline": 0.6491
+      },
+      "-42.0": {
+        "n": 321,
+        "accuracy": 0.891,
+        "f1_macro": 0.888,
+        "majority_baseline": 0.5794
+      },
+      "-34.0": {
+        "n": 424,
+        "accuracy": 0.8962,
+        "f1_macro": 0.8956,
+        "majority_baseline": 0.5778
+      }
+    },
+    "confusion_vehicle_pedestrian": [
+      [
+        406,
+        67
+      ],
+      [
+        73,
+        464
+      ]
+    ]
+  },
+  "importance": {
+    "peak_snr_db": 0.0304,
+    "abs_speed_est": 0.6972,
+    "doppler_spread_mps": 0.0751,
+    "range_spread_m": 0.0244,
+    "n_cells_above": 0.1379,
+    "peak_to_mean_db": 0.035
+  },
+  "seed": 0
+}

@@ -1,0 +1,110 @@
+id: D1
+name: kpi_timeseries
+version: 1.0.0
+producer: I2.2 / intelligence/datasets/pipeline.py
+created_at: '2026-12-08T04:56:00Z'
+source: samples/kpi_timeseries.csv (producteur I1.2) - échantillon synthétique (graine
+  42), à remplacer par le producteur
+realism: SYNTHETIQUE
+file: kpi_timeseries.parquet
+sha256: 6ee337e6f8f03b5bd9c43ae89686f3bb9d2c53323a1e37eb41f89ce6b9ccffcf
+rows: 100
+schema:
+- column: ts
+  type: timestamp
+- column: run_id
+  type: string
+- column: slice
+  type: category
+  values:
+  - embb
+  - v2x
+  - miot
+- column: throughput_mbps
+  type: float
+- column: latency_ms_p50
+  type: float
+- column: latency_ms_p95
+  type: float
+- column: loss_ratio
+  type: float
+- column: bw_limit_mbps
+  type: float
+- column: sessions
+  type: int
+- column: upf_cpu_ratio
+  type: float
+- column: upf_memory_bytes
+  type: int
+- column: util
+  type: float
+- column: p95_over_p50
+  type: float
+- column: p95_over_sla
+  type: float
+- column: thr_lag1
+  type: float
+- column: thr_lag3
+  type: float
+- column: p95_lag1
+  type: float
+- column: p95_lag3
+  type: float
+- column: p95_delta
+  type: float
+- column: p95_roll6
+  type: float
+- column: trend_idx
+  type: float
+- column: hour_sin
+  type: float
+- column: hour_cos
+  type: float
+- column: util_z
+  type: float
+- column: p95_over_p50_z
+  type: float
+- column: p95_over_sla_z
+  type: float
+- column: thr_lag1_z
+  type: float
+- column: thr_lag3_z
+  type: float
+- column: p95_lag1_z
+  type: float
+- column: p95_lag3_z
+  type: float
+- column: p95_delta_z
+  type: float
+- column: p95_roll6_z
+  type: float
+- column: trend_idx_z
+  type: float
+- column: hour_sin_z
+  type: float
+- column: hour_cos_z
+  type: float
+- column: split
+  type: category
+  values:
+  - train
+  - val
+  - test
+  - embargo
+time_range:
+  start: '2026-11-20T07:00:00.000Z'
+  end: '2026-11-20T07:02:45.000Z'
+split:
+  method: temporal
+  fractions:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  embargo_s: 0.0
+  train_end: 1795158.115
+  val_end: 1795158.14
+  counts:
+    train: 72
+    val: 15
+    test: 13
+    embargo: 0

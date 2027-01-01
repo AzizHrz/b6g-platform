@@ -1,0 +1,4 @@
+mode,slice_degradee,seeds,p95_mean_burst_ms,p95_max_burst_ms,violation_s_burst,time_to_detect_s,time_to_recover_s,n_actions,final_rate_v2x_mbps,violation_s_other_slices,gain_p95_vs_static_pct
+static,v2x,5,66.16,69.21,150,5,,0,20,0,0.0
+threshold,v2x,5,21.76,67.6,15,5,15,2,45.0,0,67.1
+qos-tree,v2x,5,17.53,67.6,15,5,15,6,28.5,0,73.5

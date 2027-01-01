@@ -1,0 +1,6 @@
+delai_demarrage_min,violations_proactif_min,violations_reactif_min,replicas_moyens_proactif,replicas_moyens_reactif
+0,0,0,2.16,2.11
+2,6,7,2.16,2.11
+5,27,28,2.16,2.11
+8,55,60,2.16,2.11
+10,71,77,2.15,2.11

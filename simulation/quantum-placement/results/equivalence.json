@@ -1,0 +1,51 @@
+{
+  "n_qubits": 9,
+  "n_decision": 6,
+  "classical_opt": 91.7,
+  "classical_y": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "qubo_min": 91.70000000000005,
+  "qubo_argmin_y": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "equivalent": true,
+  "min_infeasible_qubo_value": 156.82000000000016,
+  "penalty_margin": 65.12000000000012,
+  "n_states": 512,
+  "apps": [
+    "b6g-edge-infer",
+    "cam-relay",
+    "b6g-echo-app",
+    "video-analytics",
+    "map-service",
+    "batch-analytics"
+  ],
+  "units": [
+    3,
+    2,
+    1,
+    4,
+    3,
+    5
+  ],
+  "delta": [
+    -25.48,
+    -21.0,
+    -10.64,
+    -12.88,
+    -3.36,
+    1.4
+  ],
+  "capacity_units": 5
+}

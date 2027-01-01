@@ -1,0 +1,30 @@
+id: D6
+name: ntn_profile
+version: 1.0.0
+producer: I2.1 / intelligence/ntn/ntn_model.py
+created_at: '2026-12-08T05:37:22Z'
+source: modele orbital LEO 550 km, 2 satellites, parametres ntn.yaml
+realism: SIMULE
+file: ntn_profile.csv
+sha256: bccc368293ff070bee0dad502cd24d107a0fcd8795e3baa5f8cbc6ac823fcfdb
+rows: 600
+time_range:
+  start_s: 0.0
+  end_s: 599.0
+  step_s: 1
+schema:
+- column: t_s
+  type: float
+- column: segment
+  type: string
+- column: link
+  type: category
+  values:
+  - terrestrial
+  - leo
+- column: elevation_deg
+  type: float
+- column: delay_ms_oneway
+  type: float
+- column: loss_pct
+  type: float

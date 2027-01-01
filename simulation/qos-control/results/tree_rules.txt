@@ -1,0 +1,124 @@
+|--- lat_p50_ratio <= 0.33
+|   |--- is_embb <= 0.50
+|   |   |--- loss_ratio_norm <= 0.16
+|   |   |   |--- lat_ratio <= 0.77
+|   |   |   |   |--- lat_ratio <= 0.75
+|   |   |   |   |   |--- class: hold
+|   |   |   |   |--- lat_ratio >  0.75
+|   |   |   |   |   |--- class: hold
+|   |   |   |--- lat_ratio >  0.77
+|   |   |   |   |--- class: up
+|   |   |--- loss_ratio_norm >  0.16
+|   |   |   |--- rate_over_min <= 10.08
+|   |   |   |   |--- lat_p50_ratio <= 0.31
+|   |   |   |   |   |--- class: hold
+|   |   |   |   |--- lat_p50_ratio >  0.31
+|   |   |   |   |   |--- class: hold
+|   |   |   |--- rate_over_min >  10.08
+|   |   |   |   |--- lat_ratio <= 0.58
+|   |   |   |   |   |--- lat_p50_ratio <= 0.25
+|   |   |   |   |   |   |--- class: down
+|   |   |   |   |   |--- lat_p50_ratio >  0.25
+|   |   |   |   |   |   |--- class: down
+|   |   |   |   |--- lat_ratio >  0.58
+|   |   |   |   |   |--- util <= 0.10
+|   |   |   |   |   |   |--- class: down
+|   |   |   |   |   |--- util >  0.10
+|   |   |   |   |   |   |--- class: hold
+|   |--- is_embb >  0.50
+|   |   |--- rate_over_min <= 2.25
+|   |   |   |--- class: hold
+|   |   |--- rate_over_min >  2.25
+|   |   |   |--- embb_util <= 0.55
+|   |   |   |   |--- lat_p50_ratio <= 0.26
+|   |   |   |   |   |--- lat_ratio <= 0.58
+|   |   |   |   |   |   |--- class: down
+|   |   |   |   |   |--- lat_ratio >  0.58
+|   |   |   |   |   |   |--- class: down
+|   |   |   |   |--- lat_p50_ratio >  0.26
+|   |   |   |   |   |--- util <= 0.37
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- util >  0.37
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |--- embb_util >  0.55
+|   |   |   |   |--- rate_over_min <= 2.52
+|   |   |   |   |   |--- class: hold
+|   |   |   |   |--- rate_over_min >  2.52
+|   |   |   |   |   |--- class: hold
+|--- lat_p50_ratio >  0.33
+|   |--- util <= 1.04
+|   |   |--- util <= 0.27
+|   |   |   |--- util <= 0.17
+|   |   |   |   |--- embb_util <= 0.14
+|   |   |   |   |   |--- class: down
+|   |   |   |   |--- embb_util >  0.14
+|   |   |   |   |   |--- rate_over_min <= 17.35
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- rate_over_min >  17.35
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |--- util >  0.17
+|   |   |   |   |--- lat_ratio <= 1.10
+|   |   |   |   |   |--- lat_ratio <= 0.95
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- lat_ratio >  0.95
+|   |   |   |   |   |   |--- class: up
+|   |   |   |   |--- lat_ratio >  1.10
+|   |   |   |   |   |--- lat_p50_ratio <= 0.60
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- lat_p50_ratio >  0.60
+|   |   |   |   |   |   |--- class: hold
+|   |   |--- util >  0.27
+|   |   |   |--- util <= 1.01
+|   |   |   |   |--- lat_ratio <= 0.91
+|   |   |   |   |   |--- is_embb <= 0.50
+|   |   |   |   |   |   |--- class: up
+|   |   |   |   |   |--- is_embb >  0.50
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- lat_ratio >  0.91
+|   |   |   |   |   |--- util <= 0.38
+|   |   |   |   |   |   |--- class: up
+|   |   |   |   |   |--- util >  0.38
+|   |   |   |   |   |   |--- class: up
+|   |   |   |--- util >  1.01
+|   |   |   |   |--- headroom <= 0.02
+|   |   |   |   |   |--- rate_over_min <= 13.28
+|   |   |   |   |   |   |--- class: up
+|   |   |   |   |   |--- rate_over_min >  13.28
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- headroom >  0.02
+|   |   |   |   |   |--- lat_p50_ratio <= 0.76
+|   |   |   |   |   |   |--- class: up
+|   |   |   |   |   |--- lat_p50_ratio >  0.76
+|   |   |   |   |   |   |--- class: up
+|   |--- util >  1.04
+|   |   |--- headroom <= 0.07
+|   |   |   |--- rate_over_min <= 10.68
+|   |   |   |   |--- class: hold
+|   |   |   |--- rate_over_min >  10.68
+|   |   |   |   |--- headroom <= 0.04
+|   |   |   |   |   |--- class: hold
+|   |   |   |   |--- headroom >  0.04
+|   |   |   |   |   |--- rate_over_min <= 16.30
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- rate_over_min >  16.30
+|   |   |   |   |   |   |--- class: hold
+|   |   |--- headroom >  0.07
+|   |   |   |--- rate_over_min <= 18.18
+|   |   |   |   |--- embb_util <= 0.32
+|   |   |   |   |   |--- util <= 1.04
+|   |   |   |   |   |   |--- class: up
+|   |   |   |   |   |--- util >  1.04
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |--- embb_util >  0.32
+|   |   |   |   |   |--- rate_over_min <= 5.03
+|   |   |   |   |   |   |--- class: hold
+|   |   |   |   |   |--- rate_over_min >  5.03
+|   |   |   |   |   |   |--- class: up
+|   |   |   |--- rate_over_min >  18.18
+|   |   |   |   |--- rate_over_min <= 18.43
+|   |   |   |   |   |--- class: up
+|   |   |   |   |--- rate_over_min >  18.43
+|   |   |   |   |   |--- embb_util <= 0.39
+|   |   |   |   |   |   |--- class: up
+|   |   |   |   |   |--- embb_util >  0.39
+|   |   |   |   |   |   |--- class: hold

@@ -1,0 +1,4 @@
+strategie,minutes_en_violation,pourcentage_minutes,episodes_de_violation,replicas_minutes,replicas_moyens,nb_actions,util_max
+proactive,6,0.14,4,9317,2.16,114,1.02
+reactive,7,0.16,5,9118,2.11,108,1.02
+static,197,4.56,5,12960,3.00,0,2.16

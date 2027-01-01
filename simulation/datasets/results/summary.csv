@@ -1,0 +1,9 @@
+id,name,origin,realism,rows_in,duplicates,missing,bad_category,clipped,rows_out,features,train,val,test,embargo
+D1,kpi_timeseries,samples,SYNTHETIQUE,100,0,0,0,0,100,12,72,15,13,0
+D2,measure,samples,SYNTHETIQUE,100,0,0,0,0,100,0,70,15,15,0
+D3,mobility_fcd,samples,SIMULE,100,0,0,0,0,100,2,70,20,10,0
+D4,handover_log,samples,SIMULE,100,0,0,0,0,100,2,70,15,15,0
+D5,v2x_results,samples,SIMULE,100,10,0,0,0,90,0,,,,
+D6,ntn_profile,samples,SIMULE,100,0,0,0,0,100,0,70,15,15,0
+D7,security_labels,samples,SYNTHETIQUE,100,0,0,0,0,100,0,70,15,15,0
+D8,actions_log,samples,SYNTHETIQUE,100,0,0,0,0,100,0,70,15,15,0

@@ -1,0 +1,70 @@
+id: D8
+name: actions_log
+version: 1.0.0
+producer: I2.2 / intelligence/datasets/pipeline.py
+created_at: '2026-12-08T04:56:01Z'
+source: samples/actions_log.csv (producteur I1.1) - échantillon synthétique (graine
+  42), à remplacer par le producteur
+realism: SYNTHETIQUE
+file: actions_log.parquet
+sha256: c6f7bcba69c52063eb272e33c1ae25409ca952cfb3e4b23da9f785c9dadb752c
+rows: 100
+schema:
+- column: ts
+  type: timestamp
+- column: action_id
+  type: string
+- column: caller
+  type: string
+- column: type
+  type: category
+  values:
+  - slice.bandwidth
+  - slice.state
+  - link.netem
+  - deployment.replicas
+  - deployment.placement
+  - ue.isolate
+  - ue.release
+  - noop
+- column: target
+  type: string
+- column: params_json
+  type: string
+- column: status
+  type: category
+  values:
+  - applied
+  - dry_run
+  - rejected
+  - failed
+- column: decision_id
+  type: string
+- column: sla_ok_before
+  type: bool
+- column: sla_ok_after
+  type: bool
+- column: split
+  type: category
+  values:
+  - train
+  - val
+  - test
+  - embargo
+time_range:
+  start: '2026-11-20T07:00:00.000Z'
+  end: '2026-11-20T07:16:30.000Z'
+split:
+  method: temporal
+  fractions:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  embargo_s: 0.0
+  train_end: 1795158.69
+  val_end: 1795158.84
+  counts:
+    train: 70
+    val: 15
+    test: 15
+    embargo: 0

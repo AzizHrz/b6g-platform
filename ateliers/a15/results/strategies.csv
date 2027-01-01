@@ -1,0 +1,10 @@
+strategy,event,hysteresis_db,ttt_ms,density,handovers_mean,pingpong_ratio_mean,outage_ratio_mean,interrupt_ratio_mean
+A3-conservateur,A3,4.0,320,5,98.2,0.099,0.0,0.00573
+A3-conservateur,A3,4.0,320,15,297.2,0.1078,0.0,0.00578
+A3-conservateur,A3,4.0,320,30,578.4,0.0894,0.0,0.00562
+A3-agressif,A3,1.0,40,5,139.0,0.0893,0.0,0.00811
+A3-agressif,A3,1.0,40,15,413.0,0.0936,0.0,0.00803
+A3-agressif,A3,1.0,40,30,822.6,0.0858,0.0,0.008
+A2-A4,A2A4,0.0,160,5,1.8,0.0,0.0,0.00011
+A2-A4,A2A4,0.0,160,15,6.2,0.0,0.0,0.00012
+A2-A4,A2A4,0.0,160,30,11.8,0.0,0.0,0.00012

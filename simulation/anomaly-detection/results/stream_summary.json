@@ -1,0 +1,26 @@
+{
+  "n_episodes_attaque": 70,
+  "n_detectes": 57,
+  "n_deja_isoles": 13,
+  "n_non_detectes": 0,
+  "rappel_episodes_hors_deja_isoles": 1.0,
+  "delai_median_fenetres": 0.0,
+  "delai_max_fenetres": 15,
+  "part_delai_0": 0.86,
+  "n_isolations_a_tort": 2,
+  "isolations_a_tort": [
+    [
+      "ue-v2x-07",
+      155.0
+    ],
+    [
+      "ue-v2x-04",
+      605.0
+    ]
+  ],
+  "ue_isoles_actionneur": 30,
+  "traitement_ms_p50": 61.8,
+  "traitement_ms_max": 141.0,
+  "evenements_alert_security": 59,
+  "registre": "MOCK (mocks/platform/mock_ledger.py)"
+}
