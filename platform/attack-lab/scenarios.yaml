@@ -1,4 +1,4 @@
-# Scénarios du laboratoire isolé b6g-lab (M11, T27.2). Exécutés par platform/attack-lab/run_scenarios.py,
+# Scénarios du laboratoire isolé b6g-lab. Exécutés par platform/attack-lab/run_scenarios.py,
 # uniquement sur le réseau Docker « b6g-lab » (internal: true, aucune route externe).
 # Trafic normal de fond : chaque UE envoie un ping par seconde vers le serveur victime pendant toute la campagne.
 # Étiquettes D7 : normal | udp_flood | reg_storm | scan (contracts/datasets.yaml).

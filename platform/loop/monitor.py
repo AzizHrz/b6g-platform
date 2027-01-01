@@ -1,4 +1,4 @@
-"""Boucle autonome MAPE-K — Monitor (M10, T26.1) : observation de l'état du réseau.
+"""Boucle autonome MAPE-K — Monitor : observation de l'état du réseau.
 
 Construit un MetricSnapshot (I-03) à partir de Prometheus (`b6g_common.snapshot.build`). Aucune action.
 """

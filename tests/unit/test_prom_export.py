@@ -1,4 +1,4 @@
-"""W1.4 : export Prometheus -> D1, contre une API Prometheus factice (aucune plateforme nécessaire)."""
+"""Export Prometheus -> D1, contre une API Prometheus factice (aucune plateforme nécessaire)."""
 import importlib.util
 from pathlib import Path
 

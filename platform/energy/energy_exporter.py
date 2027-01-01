@@ -1,4 +1,4 @@
-"""Exporteur de consommation énergétique (M09, T25.2). Réalisme : SIMULÉ.
+"""Exporteur de consommation énergétique. Réalisme : SIMULÉ.
 
 Toutes les `period` secondes, lit la charge CPU de chaque composant (`b6g_nf_cpu_ratio`, I-02) dans Prometheus et
 calcule une puissance P = P_idle + (P_max - P_idle) × charge (platform/energy/power_model.yaml), puis intègre l'énergie.
@@ -83,7 +83,7 @@ class EnergyModel:
 
 
 def create_app(period: float = 5, prom: str = PROM, model: dict | None = None) -> FastAPI:
-    app = FastAPI(title="B6G exporteur énergie (M09)", version="1.0.0")
+    app = FastAPI(title="B6G exporteur énergie", version="1.0.0")
     app.state.model = EnergyModel(model or load_model(), prom)
 
     def loop() -> None:

@@ -1,4 +1,4 @@
-# Laboratoire d'attaque isolé b6g-lab (M11, T27.2) : cœur, RAN et outils d'attaque sur un réseau sans route externe.
+# Laboratoire d'attaque isolé b6g-lab : cœur, RAN et outils d'attaque sur un réseau sans route externe.
 LAB_COMPOSE := docker compose -f platform/attack-lab/generated/compose.yaml
 
 .PHONY: up-lab down-lab lab-status lab-run

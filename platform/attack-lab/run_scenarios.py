@@ -1,4 +1,4 @@
-"""Campagne étiquetée du laboratoire isolé (M11, T27.2) : captures et étiquettes du jeu D7 `security_labels`.
+"""Campagne étiquetée du laboratoire isolé : captures et étiquettes du jeu D7 `security_labels`.
 
     .venv/bin/python platform/attack-lab/run_scenarios.py        (make lab-run ; prérequis : make up-lab)
 

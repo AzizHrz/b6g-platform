@@ -1,4 +1,4 @@
-# Sondes trafficgen (M02, T03.2) : latence et perte par slice -> Pushgateway.
+# Sondes trafficgen : latence et perte par slice -> Pushgateway.
 .PHONY: up-probes stop-probes
 
 up-probes:

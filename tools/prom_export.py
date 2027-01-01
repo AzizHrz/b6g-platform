@@ -1,4 +1,4 @@
-"""W1.4 : export Prometheus -> jeu D1 `kpi_timeseries` (I-09) avec son manifeste.
+"""Export Prometheus -> jeu D1 `kpi_timeseries` (I-09) avec son manifeste.
 
     .venv/bin/python tools/prom_export.py --run-id campagne-01 --since 30m [--step 5] [--format csv|parquet]
     .venv/bin/python tools/prom_export.py --run-id essai --start 2026-11-21T15:00:00Z --end 2026-11-21T15:30:00Z

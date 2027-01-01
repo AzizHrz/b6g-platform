@@ -1,4 +1,4 @@
-# M01 — Cœur 5G Open5GS et RAN UERANSIM (T03.1)
+# Cœur 5G Open5GS et RAN UERANSIM
 
 Réalisme : **ÉMULÉ** (logiciels et paquets réels, sans couche radio).
 

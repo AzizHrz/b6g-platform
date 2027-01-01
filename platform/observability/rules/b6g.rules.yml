@@ -1,5 +1,5 @@
 # Règles d'enregistrement I-02 : noms natifs (Open5GS, cAdvisor, Actionneur) -> noms b6g_*.
-# Les consommateurs n'interrogent que les noms b6g_* (plan maître § 6.4).
+# Les consommateurs n'interrogent que les noms b6g_*.
 # Publiées directement, sans règle : b6g_slice_bw_limit_mbps, b6g_link_delay_ms, b6g_actions_total (Actionneur),
 # b6g_slice_latency_ms, b6g_slice_loss_ratio (sondes trafficgen -> Pushgateway).
 groups:

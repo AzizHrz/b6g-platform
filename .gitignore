@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# B6G — fichiers exclus du dépôt (§ 9.2.7 du plan maître)
+# B6G — fichiers exclus du dépôt
 # Règle : rien de lourd, rien de généré, rien de secret, rien de personnel.
 # ─────────────────────────────────────────────────────────────
 
@@ -100,6 +100,6 @@ wallet/
 Thumbs.db
 desktop.ini
 
-# Équipe 2 — état runtime et caches de la simulation
+# Volet simulation et IA — état runtime et caches de la simulation
 intelligence/services/twin/sync_state.json
 **/__pycache__/

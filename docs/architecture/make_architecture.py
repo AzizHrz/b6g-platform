@@ -1,10 +1,10 @@
-"""Génère le schéma d'architecture B6G (T02.1) à partir de config/scenario.yaml.
+"""Génère le schéma d'architecture B6G à partir de config/scenario.yaml.
 
     .venv/bin/python docs/architecture/make_architecture.py
 
 Produit docs/architecture/b6g-architecture.drawio (modifiable dans draw.io / diagrams.net) et b6g-architecture.png.
-Couches et répartition physique : plan maître § 4.1. Chaque NF, slice, niveau et lien du scénario apparaît.
-Les calques IA / sécurité (T02.2) et jumeau / ISAC (T02.3) sont complétés par l'équipe 2.
+Couches et répartition physique : chaque NF, slice, niveau et lien du scénario apparaît.
+Les calques IA / sécurité et jumeau / ISAC sont complétés par le volet simulation et IA.
 """
 from __future__ import annotations
 
@@ -32,10 +32,10 @@ def boxes(sc: dict) -> tuple[list[dict], list[tuple]]:
 
     p = sc["ports"]
     # Cadres de machines et de couches
-    add("m2", "M2 « b6g-intel » — équipe 2", 20, 20, W - 40, 250, "layer", True)
+    add("m2", "M2 « b6g-intel » — simulation et IA", 20, 20, W - 40, 250, "layer", True)
     add("l4", "Couche 4 — Intelligence (modélisé)", 40, 55, W - 80, 95, "intel", True)
     add("l3", "Couche 3 — Simulation (simulé, hors ligne)", 40, 160, W - 80, 95, "sim", True)
-    add("m1", "M1 « b6g-plat » — équipe 1", 20, 300, W - 40, 600, "layer", True)
+    add("m1", "M1 « b6g-plat » — plateforme", 20, 300, W - 40, 600, "layer", True)
     add("l2", "Couche 2 — Observabilité", 40, 335, W - 80, 85, "obs", True)
     add("l1", "Couche 1 — Émulation (Open5GS + UERANSIM, Docker, KVM, k3d)", 40, 430, W - 80, 455, "core", True)
     # Couche 4
@@ -81,7 +81,7 @@ def boxes(sc: dict) -> tuple[list[dict], list[tuple]]:
     for k, (tier, t) in enumerate(sc["tiers"].items()):
         add(f"tier-{tier}", f"{tier.capitalize()} — {t['k8s_node']}\n+{t['added_rtt_ms']} ms (lien tier-{tier})",
             930 + (k % 2) * 210, 765 + (k // 2) * 55, 200, 46, "infra")
-    add("vm", "VM QEMU/KVM\n(UPF miot, atelier 7)", 60, 835, 200, 40, "infra")
+    add("vm", "VM QEMU/KVM\n(UPF miot virtualisée)", 60, 835, 200, 40, "infra")
     add("deploys", "Déploiements k3d : " + ", ".join(sc.get("deployments", [])), 300, 835, 420, 40, "infra")
     # Flux principaux entre couches (interfaces I-xx)
     e += [("prom", "nf-amf", ""), ("act", "prom", "I-02", 0.6), ("probes", "push", ""),

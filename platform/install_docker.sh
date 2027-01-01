@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Docker Engine, Compose v2 et registre local (T01.5).
+# Docker Engine, Compose v2 et registre local.
 # Vérifie l'installation ; si Docker manque, affiche les commandes officielles (dépôt download.docker.com) à lancer
 # avec sudo. Le registre local (registry:2, port 5000) se démarre ensuite avec « make up-registry ».
 set -euo pipefail

@@ -1,12 +1,12 @@
-"""Simulation de mobilité et de handover sur le corridor (M12, atelier 15) — réalisme : SIMULÉ.
+"""Simulation de mobilité et de handover sur le corridor (expérience handover) — réalisme : SIMULÉ.
 
 Moteur indépendant de Sionna : il consomme la carte radio produite par `rem_sionna.py`
 (`rsrp_grid.npz` : grille x/y et RSRP en dBm de chaque cellule) et déroule la mobilité des UEs le long du
 corridor, puis la machine à états des handovers 3GPP (événements A3 et A2-A4, hystérésis, Time-To-Trigger).
 
 Sorties :
-  - `ateliers/a15/results/strategies.csv` : 3 stratégies × 3 densités × 5 graines.
-  - `ateliers/a15/results/sweep.csv`       : balayage hystérésis × TTT (stratégie A3).
+  - `experiments/handover/results/strategies.csv` : 3 stratégies × 3 densités × 5 graines.
+  - `experiments/handover/results/sweep.csv`       : balayage hystérésis × TTT (stratégie A3).
   - `datasets/raw/handover_log.csv` (D4)   : un enregistrement par handover.
 """
 from __future__ import annotations
@@ -20,9 +20,9 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-CFG = ROOT / "ateliers" / "a15" / "config" / "handover.yaml"
-GRID = ROOT / "ateliers" / "a15" / "results" / "rsrp_grid.npz"
-OUT = ROOT / "ateliers" / "a15" / "results"
+CFG = ROOT / "experiments" / "handover" / "config" / "handover.yaml"
+GRID = ROOT / "experiments" / "handover" / "results" / "rsrp_grid.npz"
+OUT = ROOT / "experiments" / "handover" / "results"
 D4 = ROOT / "datasets" / "raw" / "handover_log.csv"
 
 
@@ -237,7 +237,7 @@ def main() -> None:
         w.writeheader()
         w.writerows(sweep)
 
-    print(f"A15 : {len(rows)} lignes stratégies, {len(d4)} handovers (D4), {len(sweep)} points de balayage")
+    print(f"Handover : {len(rows)} lignes stratégies, {len(d4)} handovers (D4), {len(sweep)} points de balayage")
 
 
 if __name__ == "__main__":

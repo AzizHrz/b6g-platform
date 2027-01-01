@@ -1,4 +1,4 @@
-# Énergie (M09) : exporteur de consommation conteneurisé (T25.2) et politique de sobriété (T25.3), par l'API Actionneur.
+# Énergie : exporteur de consommation conteneurisé et politique de sobriété, par l'API Actionneur.
 OBS_COMPOSE := docker compose -f platform/observability/compose.yaml
 .PHONY: up-energy stop-energy up-green stop-green
 

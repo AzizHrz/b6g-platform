@@ -1,10 +1,10 @@
-# Virtualisation (M05) : vérification des outils (T01.4). Les cibles de la VM UPF arrivent avec l'atelier 7.
+# Virtualisation : vérification des outils. Les cibles de la VM UPF arrivent avec l'expérience upf-virtualization.
 .PHONY: vm-check
 
 vm-check:
 	bash platform/vm/install_vm_tools.sh
 
-# UPF miot en VM (T07.2) : le conteneur upf-miot est arrêté (même adresse N4 / N3), puis la VM est créée par libvirt
+# UPF miot en VM : le conteneur upf-miot est arrêté (même adresse N4 / N3), puis la VM est créée par libvirt
 VIRSH := virsh -c qemu:///system
 VCPUS ?= 1
 .PHONY: up-vm down-vm vm-status migration-lab
@@ -23,7 +23,7 @@ vm-status:
 	$(VIRSH) list --all
 	$(VIRSH) domstats upf-miot-vm --cpu-total --balloon --vcpu 2>/dev/null | grep -E 'cpu.time|balloon.rss|vcpu.current' || true
 
-# Migration à chaud entre deux hyperviseurs QEMU locaux (T07.4)
+# Migration à chaud entre deux hyperviseurs QEMU locaux
 migration-lab:
 	docker build -q -t b6g/qemu-lab:0.1.0 platform/vm/qemu-lab
-	bash ateliers/a07/run_migration.sh
+	bash experiments/upf-virtualization/run_migration.sh

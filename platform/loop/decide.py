@@ -1,11 +1,11 @@
-"""Boucle autonome MAPE-K — Decide (M10, T26.3) : décision par l'API Décision, validée par l'API Jumeau.
+"""Boucle autonome MAPE-K — Decide : décision par l'API Décision, validée par l'API Jumeau.
 
 Appelle l'API Décision (I-05, `POST /v1/decide`) pour obtenir des actions à partir de l'instantané ; au plus 3, et
 `noop` si pas de réponse en 2 s. Chaque action candidate est validée par l'API Jumeau (I-06, `POST /v1/whatif`) :
 le jumeau joue un rôle de **sécurité** — une action n'est retenue que si elle **n'introduit aucune nouvelle violation
 de SLA** (par exemple prélever trop de capacité sur une autre slice). Une action qui améliore la situation sans en
 créer d'autre est appliquée, même si elle ne rétablit pas le SLA en une seule étape : la boucle converge en plusieurs
-itérations. Jusqu'à INT5, Décision et Jumeau sont les mocks de l'équipe 2 (`mock_decision`, `mock_twin`).
+itérations. En attendant les services réels, Décision et Jumeau sont des mocks (`mock_decision`, `mock_twin`).
 """
 from __future__ import annotations
 

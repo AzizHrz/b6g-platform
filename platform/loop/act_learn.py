@@ -1,4 +1,4 @@
-"""Boucle autonome MAPE-K — Act + Learn et orchestration (M10, T26.4).
+"""Boucle autonome MAPE-K — Act + Learn et orchestration.
 
 Boucle Monitor → Analyze → Decide → Act → Learn, toutes les `period` secondes :
   - Monitor : instantané (I-03) ;

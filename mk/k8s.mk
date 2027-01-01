@@ -1,4 +1,4 @@
-# Kubernetes léger k3d (M06, atelier 8). Outils installés hors du dépôt dans ~/b6g-ext/bin (k3d, kubectl, helm).
+# Kubernetes léger k3d (expérience kubernetes-core). Outils installés hors du dépôt dans ~/b6g-ext/bin (k3d, kubectl, helm).
 K8S_BIN := $(HOME)/b6g-ext/bin
 export PATH := $(K8S_BIN):$(PATH)
 
@@ -15,7 +15,7 @@ k8s-status:
 	kubectl get nodes -L b6g/tier
 	kubectl get pods -A -o wide
 
-# Observabilité du cluster (T08.3) : kube-state-metrics (Helm), compte de lecture seule, collecte par l'API k8s
+# Observabilité du cluster : kube-state-metrics (Helm), compte de lecture seule, collecte par l'API k8s
 KSM_CHART_VERSION ?= 5.25.1
 .PHONY: k8s-obs k8s-obs-off
 k8s-obs:
@@ -37,7 +37,7 @@ k8s-obs-off:
 	-docker network disconnect k3d-b6g prometheus
 	curl -s -X POST http://127.0.0.1:9090/-/reload && echo "Prometheus rechargé (collecte k8s retirée)"
 
-# Cœur Open5GS et gNB / UE UERANSIM dans k3d (T08.2) : charts Gradiant, versions figées, valeurs du scénario
+# Cœur Open5GS et gNB / UE UERANSIM dans k3d : charts Gradiant, versions figées, valeurs du scénario
 OPEN5GS_CHART_VERSION ?= 2.2.5
 GNB_CHART_VERSION ?= 0.2.6
 .PHONY: k8s-core k8s-core-down k8s-core-status
@@ -55,16 +55,19 @@ k8s-core-status:
 k8s-core-down:
 	-helm -n b6g-5gc uninstall ueransim-gnb open5gs
 
-# Raccorde les UPF au réseau du cluster (atelier 10) : trafic des UEs -> nœuds k3d par la sortie N6 de chaque UPF
+# Raccorde les UPF au réseau du cluster (expérience edge-fog-cloud) : trafic des UEs -> nœuds k3d par la sortie N6 de chaque UPF
 .PHONY: k8s-connect
 k8s-connect:
 	@for s in upf-embb upf-v2x upf-miot; do docker network connect k3d-b6g $$s 2>/dev/null && echo "$$s raccordée" || echo "$$s déjà raccordée"; done
 
-# Espaces de noms des applications et kubeconfig restreint de l'équipe 2 (hors Git : platform/k8s/generated/)
+# Espaces de noms des applications et kubeconfig à droits restreints (hors Git : platform/k8s/generated/)
 B6G_K8S_SERVER ?= https://b6g-plat:6443
-.PHONY: k8s-namespaces k8s-team2-kubeconfig
+.PHONY: k8s-namespaces k8s-restricted-kubeconfig k8s-team2-kubeconfig
 k8s-namespaces:
 	kubectl apply -f platform/k8s/namespaces.yaml
 
-k8s-team2-kubeconfig:
-	$(BIN)/python platform/k8s/team2_kubeconfig.py --server $(B6G_K8S_SERVER)
+k8s-restricted-kubeconfig:
+	$(BIN)/python platform/k8s/restricted_kubeconfig.py --server $(B6G_K8S_SERVER)
+
+# Ancien nom, conservé comme alias
+k8s-team2-kubeconfig: k8s-restricted-kubeconfig

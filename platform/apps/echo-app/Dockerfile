@@ -1,4 +1,4 @@
-# b6g-echo-app (T09.1) : image multi-étapes.
+# b6g-echo-app : image multi-étapes.
 # Étape 1 : compilation du code en bytecode (vérifie la syntaxe à la construction).
 FROM python:3.12-alpine AS build
 WORKDIR /src

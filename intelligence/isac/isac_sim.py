@@ -1,4 +1,4 @@
-"""Atelier 19 (T19.2) — radar OFDM monostatique gNB-RSU (ISAC) par Sionna PHY. SIMULÉ.
+"""Radar OFDM monostatique gNB-RSU (ISAC) par Sionna PHY. SIMULÉ.
 
 À lancer dans le venv Sionna :
     ~/b6g-sim/sionna-venv/bin/python intelligence/isac/isac_sim.py
@@ -9,8 +9,8 @@ sur symboles connus (Ĥ = Y/X) puis carte distance-Doppler (FFT 2D). Détection 
 
 Sorties :
   - `datasets/raw/isac_obs.parquet` (t_s, target_id, class, range/speed vrai+estimé, snr_db, caractéristiques)
-  - `ateliers/a19/figures/rd_snr{0,10,20}.png` (cartes distance-Doppler pour 3 SNR)
-  - `ateliers/a19/results/perf.csv` (RMSE distance/vitesse par SNR, débit perdu pour le sensing)
+  - `experiments/sensing/figures/rd_snr{0,10,20}.png` (cartes distance-Doppler pour 3 SNR)
+  - `experiments/sensing/results/perf.csv` (RMSE distance/vitesse par SNR, débit perdu pour le sensing)
 """
 from __future__ import annotations
 
@@ -22,10 +22,10 @@ import pandas as pd
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-CFG = ROOT / "ateliers" / "a19" / "config" / "isac.yaml"
+CFG = ROOT / "experiments" / "sensing" / "config" / "isac.yaml"
 OBS = ROOT / "datasets" / "raw" / "isac_obs.parquet"
-FIG = ROOT / "ateliers" / "a19" / "figures"
-RES = ROOT / "ateliers" / "a19" / "results"
+FIG = ROOT / "experiments" / "sensing" / "figures"
+RES = ROOT / "experiments" / "sensing" / "results"
 C = 299_792_458.0
 
 
@@ -156,7 +156,7 @@ def main() -> None:
             p["comm_throughput_loss"] = sensing_duty
             w.writerow(p)
     summary = [(p["snr_db"], p["rmse_range_m"], p["rmse_speed_mps"]) for p in perf]
-    print(f"A19 ISAC : {len(df_obs)} observations ({OBS.name}), perf (snr, rmse_dist, rmse_vit) par SNR {summary}")
+    print(f"ISAC : {len(df_obs)} observations ({OBS.name}), perf (snr, rmse_dist, rmse_vit) par SNR {summary}")
 
 
 if __name__ == "__main__":

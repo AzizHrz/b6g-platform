@@ -1,4 +1,4 @@
-# M08 — Registre Hyperledger Fabric (atelier 21)
+# Registre Hyperledger Fabric (expérience `event-ledger`)
 
 Réalisme : **ÉMULÉ** (Fabric 2.5.16 réel : deux organisations, un ordonnanceur Raft, sur M1).
 
@@ -16,5 +16,5 @@ make down-ledger    # arrête la passerelle et le réseau (efface les données d
 ```
 
 Chaîne avec l'Actionneur : `B6G_LEDGER_URL=http://127.0.0.1:8082 make up-actuator` ; chaque action appliquée est
-inscrite de façon asynchrone (l'action n'attend pas le registre). Résultats, coûts et limites : `ateliers/a21/README.md`.
+inscrite de façon asynchrone (l'action n'attend pas le registre). Résultats, coûts et limites : `experiments/event-ledger/README.md`.
 Compilation du chaincode sans Go sur l'hôte : enveloppe `~/b6g-ext/fabric/gowrap/go` (image `fabric-ccenv`).

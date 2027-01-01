@@ -1,4 +1,4 @@
-# B6G — commandes communes. INT0 : `make setup && make test`
+# B6G — commandes communes. Pour commencer : `make setup && make test`
 PY      ?= python3
 VENV    := .venv
 BIN     := $(VENV)/bin
@@ -11,8 +11,8 @@ export B6G_ROOT := $(CURDIR)
 
 help:
 	@echo "make setup           crée .venv et installe les dépendances (rien n'est installé hors du dépôt)"
-	@echo "make check           vérifie l'environnement (INT0 obligatoire, INT1 indicatif)"
-	@echo "make test-contracts  lance CT-01 à CT-08 contre les mocks (passage d'INT0)"
+	@echo "make check           vérifie l'environnement (base obligatoire, plateforme indicative)"
+	@echo "make test-contracts  lance CT-01 à CT-08 contre les mocks (validation des contrats)"
 	@echo "make test            lint + tous les tests"
 	@echo "make samples         régénère contracts/examples/ et datasets/samples/"
 	@echo "make run-mocks       démarre fake_exporter, actionneur, registre, décision, jumeau en local"

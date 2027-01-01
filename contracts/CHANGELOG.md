@@ -1,6 +1,6 @@
 # Contrats B6G — journal des versions
 
-Règles (§ 6.14 du plan maître) : toute modification de `contracts/` ou de `config/scenario.yaml` passe par une
+Règles : toute modification de `contracts/` ou de `config/scenario.yaml` passe par une
 branche `common/<sujet>` et une *pull request*, avec une entrée ici. Ajout compatible = version mineure ;
 changement incompatible = version majeure, annoncée 48 h avant, ancienne version servie une semaine.
 Tag Git correspondant : `contracts-<version>`.
@@ -9,7 +9,7 @@ Tag Git correspondant : `contracts-<version>`.
 
 <!-- Une ligne par pull request : « - <interface> : <changement> (#PR) ». En cas de conflit, garder toutes les lignes. -->
 
-## 1.0.0 — 2026-11-17 (INT0)
+## 1.0.0 — 2026-11-17
 
 Première version gelée.
 
@@ -26,7 +26,7 @@ Première version gelée.
 | I-09 Jeux de données | `dataset-manifest.schema.json`, `datasets.yaml` | Manifeste et colonnes de D1 à D8 |
 | I-10 Inférence Edge | `openapi/edge-infer.yaml` | `POST /v1/infer` |
 
-Précisions apportées par rapport au plan maître :
+Précisions apportées par rapport à la conception initiale :
 
 - `scenario.yaml` gagne `capacity.total_rate_mbps_max` (150), `nfs`, `deployments` et le port `fake_exporter` (9100), pour que les contrôles de l'Actionneur ne codent rien en dur.
 - Le CPU d'un niveau (`tiers.<niveau>.cpu_ratio` du snapshot) est lu dans `b6g_nf_cpu_ratio{nf="<nœud k3d du niveau>"}` : aucune 17e métrique n'est ajoutée.

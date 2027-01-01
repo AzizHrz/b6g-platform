@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Outils de virtualisation de l'atelier 7 (T01.4) : vérification de QEMU/KVM et libvirt.
+# Outils de virtualisation (expérience upf-virtualization) : vérification de QEMU/KVM et libvirt.
 # Le script n'installe rien : il affiche la commande sudo à lancer si un élément manque.
 # Usage : bash platform/vm/install_vm_tools.sh   (ou make vm-check)
 set -euo pipefail
@@ -35,7 +35,7 @@ else
   miss "accès à qemu:///system sans sudo"
 fi
 
-# 4. Réseau libvirt « default » (NAT 192.168.122.0/24), utilisé par les VM de l'atelier 7
+# 4. Réseau libvirt « default » (NAT 192.168.122.0/24), utilisé par les VM de l'expérience upf-virtualization
 state=$(virsh -c qemu:///system net-info default 2>/dev/null | awk '/^Active:/{print $2}')
 if [ "${state:-}" = "yes" ]; then ok "réseau libvirt default actif"; else
   printf '[INFO] réseau libvirt default inactif : virsh -c qemu:///system net-start default\n'
@@ -46,4 +46,4 @@ if [ ${#missing_pkgs[@]} -gt 0 ]; then
   printf 'puis : sudo usermod -aG libvirt,kvm "$USER" et reconnexion.\n'
   exit 1
 fi
-echo "Outils de virtualisation prêts. Le démarrage d'une VM de test est réalisé à l'atelier 7 (T07.2)."
+echo "Outils de virtualisation prêts. Le démarrage d'une VM de test est réalisé dans l'expérience upf-virtualization."

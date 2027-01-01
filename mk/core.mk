@@ -1,4 +1,4 @@
-# Cœur Open5GS + RAN UERANSIM (M01, T03.1). Configurations générées depuis config/scenario.yaml.
+# Cœur Open5GS + RAN UERANSIM. Configurations générées depuis config/scenario.yaml.
 CORE_COMPOSE := docker compose -f platform/core/generated/compose.yaml
 
 .PHONY: core-render up-core down-core core-subscribers core-status core-logs

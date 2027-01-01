@@ -2,7 +2,7 @@
 
 Uses an OFDM communication signal as a radar to detect road users, then classifies them as vehicle or pedestrian.
 
-**Status: simulated.** Echoes are synthetic. There is no multipath and no real radar data. This is a separate study from the Sionna-based one in [`ateliers/a19`](../../ateliers/a19/README.md), and the two sets of figures must not be compared directly.
+**Status: simulated.** Echoes are synthetic. There is no multipath and no real radar data. This is a separate study from the Sionna-based one in [`experiments/sensing`](../../experiments/sensing/README.md), and the two sets of figures must not be compared directly.
 
 | Reference SNR | Detection rate | Range error (RMSE) | Speed error (RMSE) |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 """Mock I-05 : service Décision à règles de seuils, réponses conformes au contrat.
 
-Le module expose aussi `decide(snapshot)` (interface « politique » du plan MVP) : la boucle peut
+Le module expose aussi `decide(snapshot)` (interface « politique ») : la boucle peut
 l'appeler directement sans HTTP. Les vraies politiques (arbre scikit-learn, etc.) prendront sa place
 dans intelligence/policies/ avec la même signature.
 
@@ -19,7 +19,7 @@ from fastapi.responses import JSONResponse
 
 MODEL_VERSION = "mock-threshold-1.0.0"
 POLICIES = {
-    "qos-tree": "Seuils SLA par slice → slice.bandwidth (remplacé par l'arbre de décision en S2)",
+    "qos-tree": "Seuils SLA par slice → slice.bandwidth (remplaçable par un arbre de décision)",
     "placement": "Latence edge-infer → deployment.replicas sur l'Edge",
     "anomaly-reaction": "Taux de perte anormal → ue.isolate (cible fictive tant que D7 n'existe pas)",
 }
