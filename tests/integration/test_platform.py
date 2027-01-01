@@ -3,7 +3,8 @@
 Critère de passage (plan maître § 9.3) : CT-02 contre le vrai Prometheus et une action slice.bandwidth appliquée.
 Demande la plateforme démarrée (make up-core up-obs up-actuator up-probes) :
 
-    B6G_PROM_URL=http://b6g-plat:9090 B6G_ACTUATOR_URL=http://b6g-plat:8081 .venv/bin/pytest -m int tests/integration/test_platform.py
+    B6G_PROM_URL=http://b6g-plat:9090 B6G_ACTUATOR_URL=http://b6g-plat:8081 \\
+        .venv/bin/pytest -m int tests/integration/test_platform.py
 
 Sans variable : 127.0.0.1 (lancement depuis M1). Réalisme des valeurs mesurées : ÉMULÉ.
 """
