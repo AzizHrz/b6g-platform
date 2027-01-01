@@ -90,19 +90,22 @@ Grafana is then at http://127.0.0.1:3000.
 | `platform/observability` | Prometheus and Grafana |
 | `contracts`, `tests` | API contracts and automated tests |
 | `ateliers` | Measured experiments, with method, results and limits |
+| `simulation` | Results of the simulation and AI studies (simulated or synthetic data) |
 
 The detailed documentation is in French for now. English versions are being added.
 
-## Roadmap
+## Versions
 
-- [ ] Three slices on Kubernetes
-- [ ] GitOps deployment with Argo CD
-- [ ] Alerts and incident runbooks
-- [ ] Hardened manifests and full CI, including image scanning
-- [ ] Machine setup with Ansible
+**Version 1.0**, the first complete version, covers the three-slice 5G core, per-slice monitoring, automatic bandwidth control, a first Kubernetes deployment, and the simulation and AI studies. See the [releases](https://github.com/AzizHrz/b6g-platform/releases).
+
+**Version 2**, in progress, goes further: full multi-slice operation on Kubernetes, GitOps delivery, alerting and incident response, security hardening, and automated installation.
 
 ## Limits
 
 - The radio access network is emulated: no radio channel, interference or handover.
 - Everything runs on one machine, so there is no physical network between nodes.
 - This is a test platform, not a production deployment.
+
+## Contributors
+
+Aziz Harzallah, Mohamed Aziz Omri, Wiem Harbaoui and Nermine Latrous.
